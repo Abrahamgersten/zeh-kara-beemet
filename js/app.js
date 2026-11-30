@@ -1260,7 +1260,7 @@ const CATEGORIES = [
         title: "למה האוכל שלנו מתקלקל, ואיך זה מציל את העולם?",
         description: "תפוח שאף אחד לא נגע בו מתקלקל בכל זאת. מי האשמים? ולמה בלי החיידקים והפטריות לא היו יכולים להיות חיים בעולם? ונפתלי החקלאי, ששומר כל קליפה כמו אוצר, מסביר למה הוא בכלל לא אומר איכס.",
         image: "assets/images/food-spoilage.jpeg",
-        audio: "assets/audio/food-spoilage-sfx4.mp3",
+        audio: "assets/audio/food-spoilage-sfx5.mp3",
       },
     ],
   },
