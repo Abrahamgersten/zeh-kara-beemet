@@ -133,6 +133,18 @@ const CATEGORIES = [
         image: "assets/images/chesed-without-limits.jpeg",
         audio: "assets/audio/chesed-without-limits-sfx4.mp3",
       },
+      {
+        title: "מי ישלם לחייט?",
+        description: "סיפור אמיתי על רבי זושה מאניפולי: הרבנית מעניקה לחייט עני את השמלה החדשה שלה, לכבוד החתונה של בתו. רבי זושה מתפעל מהחסד, אבל שואל אותה שאלה אחת קטנה. מה הוא שאל, ומה הוא לימד אותנו על חסד אמיתי?",
+        image: "assets/images/who-pays-the-tailor.jpeg",
+        audio: "assets/audio/who-pays-the-tailor-sfx4.mp3",
+      },
+      {
+        title: "המלאך של מנדלה שואב המים",
+        description: "סיפור אמיתי על החפץ חיים כשהיה ילד בן תשע: ילדי העיירה השובבים ממלאים בכל ערב את הדליים של מנדלה שואב המים, כדי שיקפאו בקור של הלילה. אבל בבוקר המים לא קפואים. מי יוצא בכל לילה בסתר לשפוך אותם?",
+        image: "assets/images/water-carrier-angel.jpeg",
+        audio: "assets/audio/water-carrier-angel-sfx4.mp3",
+      },
     ],
   },
   {
