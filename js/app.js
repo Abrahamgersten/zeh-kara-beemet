@@ -147,7 +147,7 @@ const CATEGORIES = [
     serial: true,
     niches: [
       { id: "diamond-island", name: "אי היהלומים", icon: "💎", theme: "island", image: "assets/images/serials/diamond-island.jpg", blurb: "משה, אבא עני, מפליג לאי רחוק שכולו יהלומים, ושם מגלה מה באמת שווה בחיים. סיפור הרפתקאות בשנים-עשר פרקים." },
-      { id: "hidden-power", name: "הכוח הנסתר", icon: "💪", theme: "power", image: "assets/images/serials/hidden-power-v2.jpg", blurb: "משה וצילה חיכו שנים לילד. כשאמיץ נולד, הוא נראה כמו כל תינוק, עד שרעשן ממתכת התעקם לו בידיים. סיפור מצחיק ומפתיע על ילד עם כוח עצום. שבעה פרקים כבר כאן, והפרק האחרון בדרך." },
+      { id: "hidden-power", name: "הכוח הנסתר", icon: "💪", theme: "power", image: "assets/images/serials/hidden-power-v2.jpg", blurb: "משה וצילה חיכו שנים לילד. כשאמיץ נולד, הוא נראה כמו כל תינוק, עד שרעשן ממתכת התעקם לו בידיים. סיפור מצחיק ומפתיע על ילד עם כוח עצום. כל שמונת הפרקים כבר כאן." },
       { id: "lazy-sleeper", name: "העצלן שרצה רק לישון", icon: "😴", theme: "field", image: "assets/images/serials/lazy-sleeper.jpg", blurb: "ברוך אוהב לנוח יותר מכל דבר אחר, עד שאבא שלו מציע לו עסקה: שדה חיטה שלם, שכולו שלו. סיפור מצחיק בארבעה פרקים, על מי שזרע ולא קצר." },
       { id: "wondrous-map", name: "המפה המופלאה", icon: "🗺️", theme: "map", image: "assets/images/serials/wondrous-map.jpg", blurb: "מלך טוב לב, ילד סקרן בשם פרדינן, ומפה אחת ענקית שנעלמת ברגע אחד. משל של רבי נחמן מברסלב, בעשרה פרקים." },
     ],
@@ -303,6 +303,14 @@ const CATEGORIES = [
         description: "מול עיני השכנים הנדהמים אמיץ מרים קורת בטון ענקית ומפנה את הדרך למקלט. הוא משלשל חבל לחיים, מושך, והילד עף החוצה כמעט כמו טיל. אבל ההפתעה הגדולה ביותר עדיין לפנינו.",
         image: "assets/images/hidden-power-ch07.jpeg",
         audio: "assets/audio/hidden-power-ch07-sfx5.mp3",
+      },
+      {
+        niche: "hidden-power",
+        eyebrow: "הכוח הנסתר · פרק 8",
+        title: "פרק 8: הכוח שנמצא אצל כולנו",
+        description: "אמיץ נולד עם כוח עצום בידיים. אבל מה אם גם לכם יש כוח נסתר, כוח עצום שאתם אפילו לא יודעים עליו? לא בידיים, אלא בפה: כוח הדיבור והתפילה. מה מלמדת אותנו התולעת הקטנה, ואיך שומרים על הכוח הזה ומשתמשים בו לדברים טובים?",
+        image: "assets/images/hidden-power-ch08.jpeg",
+        audio: "assets/audio/hidden-power-ch08-sfx4.mp3",
       },
       {
         niche: "lazy-sleeper",
