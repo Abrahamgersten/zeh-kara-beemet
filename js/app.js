@@ -309,7 +309,7 @@ const CATEGORIES = [
         eyebrow: "הכוח הנסתר · פרק 8",
         title: "פרק 8: הכוח שנמצא אצל כולנו",
         description: "אמיץ נולד עם כוח עצום בידיים. אבל מה אם גם לכם יש כוח נסתר, כוח עצום שאתם אפילו לא יודעים עליו? לא בידיים, אלא בפה: כוח הדיבור והתפילה. מה מלמדת אותנו התולעת הקטנה, ואיך שומרים על הכוח הזה ומשתמשים בו לדברים טובים?",
-        image: "assets/images/hidden-power-ch08.jpeg",
+        image: "assets/images/hidden-power-ch08-v2.jpeg",
         audio: "assets/audio/hidden-power-ch08-sfx4.mp3",
       },
       {
@@ -1186,6 +1186,15 @@ const CATEGORIES = [
         pdf: "assets/pdf/parasha-idea-vayeshev.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
+      {
+        title: "רעיון לפרשת מקץ",
+        parasha: "מקץ",
+        description: "ידעני ניצח בחידון על פרשת השבוע, ומספר על זה שוב ושוב. אבא מספר לו מה ענה יוסף לפרעה, כשיכול היה להגיד שהוא הכי חכם במצרים: \"בלעדי\", החכמה לא שלי. ומה חנוכה מלמד אותנו על מי שנותן לנו את הכוח להצליח?",
+        image: "assets/images/parasha-idea-miketz.jpeg",
+        audio: "assets/audio/parasha-idea-miketz-sfx6.mp3",
+        pdf: "assets/pdf/parasha-idea-miketz.pdf",
+        pointsItemKey: "parasha-report-weekly",
+      },
     ],
   },
   {
@@ -1259,7 +1268,7 @@ const CATEGORIES = [
       {
         title: "למה האוכל שלנו מתקלקל, ואיך זה מציל את העולם?",
         description: "תפוח שאף אחד לא נגע בו מתקלקל בכל זאת. מי האשמים? ולמה בלי החיידקים והפטריות לא היו יכולים להיות חיים בעולם? ונפתלי החקלאי, ששומר כל קליפה כמו אוצר, מסביר למה הוא בכלל לא אומר איכס.",
-        image: "assets/images/food-spoilage.jpeg",
+        image: "assets/images/food-spoilage-v2.jpeg",
         audio: "assets/audio/food-spoilage-sfx5.mp3",
       },
     ],
@@ -1510,6 +1519,18 @@ const CATEGORIES = [
         description: "ידעני רץ לאכול אחרי משחק בחצר, וטוביה הטבח עוצר אותו. למה ידיים שנראות נקיות מלאות בחיידקים, למה מים לבד לא מספיקים, כמה זמן משפשפים, ומתי חייבים לשטוף.",
         image: "assets/images/hand-washing-v2.jpeg",
         audio: "assets/audio/hand-washing-sfx6.mp3",
+      },
+      {
+        title: "איך לשמור על חום הגוף כשקר?",
+        description: "בוקר חורפי, וידעני רועד בדרך לבית הספר. פישל הדוור, שנמצא בחוץ כל היום, מגלה לו איך הגוף מחמם את עצמו, למה עדיף כמה שכבות דקות ממעיל אחד עבה, ולמה כדאי לנשום דרך האף. ומה עושים עם אף אדום?",
+        image: "assets/images/keeping-warm.jpeg",
+        audio: "assets/audio/keeping-warm-sfx6.mp3",
+      },
+      {
+        title: "יתרונות השינה הטובה",
+        description: "ידעני מחליט להישאר ער כל הלילה עם ספר ההרפתקאות החדש שלו, כמו יענקל, שומר הלילה. אבל יענקל מסביר לו מה קורה לגוף ולמוח בזמן השינה, למה מי שישן מספיק כועס פחות וחולה פחות, ואיך נרדמים מהר. וידעני מנסה להיות שומר לילה, רק לדקה אחת.",
+        image: "assets/images/good-sleep.jpeg",
+        audio: "assets/audio/good-sleep-sfx6.mp3",
       },
     ],
   },
