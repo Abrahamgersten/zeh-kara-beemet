@@ -19,13 +19,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+html, body { min-height: 100%; margin: 0; }
+html { height: 100%; }
 body {
   font-family: "Heebo", system-ui, sans-serif;
   color: #23343a;
   background: #fbf3df;
   display: grid;
-  place-items: center;
+  place-items: safe center;
   padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
 }
 main { width: 100%; max-width: 26rem; text-align: center; }
@@ -55,7 +56,10 @@ button[disabled] { opacity: 0.8; cursor: progress; }
 .where ul { list-style: none; margin: 0 auto; padding: 0; display: inline-grid; gap: 0.3rem; text-align: start; }
 .where li { font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
 .where li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.55rem; border-radius: 50%; background: #0f8793; vertical-align: 0.12em; }
-#note { min-height: 3.4em; margin: 1.2rem 0 0; font-weight: 600; font-size: 1.08rem; line-height: 1.6; white-space: pre-line; }
+.second__lead { margin: 0.4rem 0 0.8rem; padding-top: 1.3rem; border-top: 2px solid rgba(35, 52, 58, 0.12); font-weight: 800; font-size: 1.12rem; text-wrap: balance; }
+button.second { color: #fff; background: linear-gradient(135deg, #0f8793, #0b6f79); box-shadow: 0 14px 30px -10px rgba(15, 135, 147, 0.8); }
+button.second:focus-visible { outline-color: #d99a2b; }
+.note { min-height: 1.7em; margin: 0.9rem 0 0; font-weight: 600; font-size: 1.08rem; line-height: 1.6; white-space: pre-line; }
 </style>
 </head>
 <body>
@@ -66,16 +70,18 @@ button[disabled] { opacity: 0.8; cursor: progress; }
   <div class="where">
     <p class="where__lead" id="where-lead">לאן אפשר לשלוח את ההזמנה?</p>
     <ul aria-labelledby="where-lead">
-      <li>לסטטוס שלכם</li>
       <li>לקבוצת הוואטסאפ הכיתתית</li>
       <li>לקבוצת הוואטסאפ המשפחתית</li>
       <li>לקבוצת הוואטסאפ הקהילתית</li>
     </ul>
   </div>
-  <button type="button" id="go">שיתוף בסטטוס ובקבוצות</button>
-  <p id="note" role="status" aria-live="polite"></p>
+  <button type="button" id="go-groups">שליחת ההזמנה לקבוצות</button>
+  <p class="note" id="note-groups" role="status" aria-live="polite"></p>
+  <p class="second__lead">ואפשר גם להעלות את הסיפור של השבוע לסטטוס:</p>
+  <button type="button" class="second" id="go-status">העלאה לסטטוס</button>
+  <p class="note" id="note-status" role="status" aria-live="polite"></p>
 </main>
 <script type="application/json" id="share-config">{"serial":"wondrous-map","kind":"groups","invite":{"video":"https://abrahamgersten.github.io/zeh-kara-beemet-audio/map/group-invite-lite.mp4?v=2","text":"*🌙 אבא אימא רק עוד סיפור אחד לפני השינה...*\n\n*😴 מכירים את הערבים האלה* שבהם אתם כבר  *עייפים ורוצים לסיים את היום, אבל לילדים יש תוכניות אחרות?*\n\n*הכירו את זה קרה באמת!*\n\n *סיפורי צדיקים לילדים בהקלטות קצרות מרתקות ונעימות*\n\n*📖 בכל שבוע סיפור חדש שמחכה לכם בקבוצה!*\n\n*🔕 קהילת whatsapp שקטה לחלוטין וחינמית*\n\nמבית *תלמוד תורה 'מעוז חיים' בירושלים*\n\n*להצטרפות לקבוצת הwhatsapp לחצו: 👇🏻*\n\nhttps://abrahamgersten.github.io/zeh-kara-beemet/whatsapp/?c=map-share"},"statusFallback":{"image":"https://abrahamgersten.github.io/zeh-kara-beemet/assets/images/serials/wondrous-map.jpg","text":"🌙 סיפור לפני השינה: סיפורי צדיקים לילדים, בהקלטות קצרות ונעימות\nלהצטרפות לקבוצה השקטה:\nhttps://abrahamgersten.github.io/zeh-kara-beemet/whatsapp/?c=map-status"}}</script>
-<script src="../js/map-share.js?v=3"></script>
+<script src="../js/map-share.js?v=4"></script>
 </body>
 </html>

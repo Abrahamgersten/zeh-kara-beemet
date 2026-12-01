@@ -26,13 +26,14 @@ const ID = "wondrous-map";
 const FIRST_AT = 2600; // chapter k opens at FIRST_AT + 100 * (k - 1): chapter 2 at 2,700 ... chapter 10 at 3,500
 const GOAL = 3500; // Avraham's goal (26.11: not "the whole story is open" there, the chapters open at round hundreds from the day the campaign starts)
 // Avraham, 25.11 evening: "a very simple link, one very clear button and nothing else" for each of the two shares
-// Avraham, 1.12: "one button that invites to share both in the status and in the groups, unite the two links".
-// One share of the invitation; in WhatsApp's own list a person marks "My status" and chats together. status/ stays as
-// a page that sends on to share/, because the old link is already out there.
+// Avraham, 1.12: ONE link (share/) with TWO buttons in it: the invitation to groups, still with the ideas of where
+// to send it, and the weekly status (Bezalel's trailer of the weekly story, the light copy). status/ stays as a page
+// that sends on to share/, because the old link is already out there.
 const SHARE_PAGES = {
-  groups: { dir: "share", title: "הזמינו עוד משפחות לסיפור לפני השינה", button: "שיתוף בסטטוס ובקבוצות",
+  groups: { dir: "share", title: "הזמינו עוד משפחות לסיפור לפני השינה", button: "שליחת ההזמנה לקבוצות",
     // Avraham, 26.11: say where the invitation can be sent
-    where: ["לסטטוס שלכם", "לקבוצת הוואטסאפ הכיתתית", "לקבוצת הוואטסאפ המשפחתית", "לקבוצת הוואטסאפ הקהילתית"] },
+    where: ["לקבוצת הוואטסאפ הכיתתית", "לקבוצת הוואטסאפ המשפחתית", "לקבוצת הוואטסאפ הקהילתית"],
+    statusLead: "ואפשר גם להעלות את הסיפור של השבוע לסטטוס:", statusButton: "העלאה לסטטוס" },
 };
 const OLD_STATUS_DIR = "status";
 const CHAPTERS_OUT = path.resolve(REPO, "..", "רוני המתכנת", "Tools", "map_campaign", "chapters.json");
@@ -201,7 +202,7 @@ ${MARKER}
         <div class="map-bar" id="map-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="כמה התקדמנו אל הפרק הבא" hidden><div class="map-bar__fill"></div></div>
         <p class="map-box__text" id="map-left">הפרקים נפתחים כאן אחד אחרי השני, לכל המשפחות ביחד.</p>
         <div class="map-actions">
-          <a class="btn btn--primary" href="${up}${SHARE_PAGES.groups.dir}/" data-step="to-share">להזמין עוד משפחות: בסטטוס ובקבוצות</a>
+          <a class="btn btn--primary" href="${up}${SHARE_PAGES.groups.dir}/" data-step="to-share">להזמין עוד משפחות: בקבוצות ובסטטוס</a>
         </div>
       </div>
 
@@ -270,13 +271,14 @@ for (const [kind, sp] of Object.entries(SHARE_PAGES)) {
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+html, body { min-height: 100%; margin: 0; }
+html { height: 100%; }
 body {
   font-family: "Heebo", system-ui, sans-serif;
   color: #23343a;
   background: #fbf3df;
   display: grid;
-  place-items: center;
+  place-items: safe center;
   padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
 }
 main { width: 100%; max-width: 26rem; text-align: center; }
@@ -306,7 +308,10 @@ button[disabled] { opacity: 0.8; cursor: progress; }
 .where ul { list-style: none; margin: 0 auto; padding: 0; display: inline-grid; gap: 0.3rem; text-align: start; }
 .where li { font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
 .where li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.55rem; border-radius: 50%; background: #0f8793; vertical-align: 0.12em; }
-#note { min-height: 3.4em; margin: 1.2rem 0 0; font-weight: 600; font-size: 1.08rem; line-height: 1.6; white-space: pre-line; }
+.second__lead { margin: 0.4rem 0 0.8rem; padding-top: 1.3rem; border-top: 2px solid rgba(35, 52, 58, 0.12); font-weight: 800; font-size: 1.12rem; text-wrap: balance; }
+button.second { color: #fff; background: linear-gradient(135deg, #0f8793, #0b6f79); box-shadow: 0 14px 30px -10px rgba(15, 135, 147, 0.8); }
+button.second:focus-visible { outline-color: #d99a2b; }
+.note { min-height: 1.7em; margin: 0.9rem 0 0; font-weight: 600; font-size: 1.08rem; line-height: 1.6; white-space: pre-line; }
 </style>
 </head>
 <body>
@@ -320,11 +325,14 @@ ${MARKER}
       <li>${esc(w)}</li>`).join("")}
     </ul>
   </div>` : ""}
-  <button type="button" id="go">${esc(sp.button)}</button>
-  <p id="note" role="status" aria-live="polite"></p>
+  <button type="button" id="go-groups">${esc(sp.button)}</button>
+  <p class="note" id="note-groups" role="status" aria-live="polite"></p>
+  <p class="second__lead">${esc(sp.statusLead)}</p>
+  <button type="button" class="second" id="go-status">${esc(sp.statusButton)}</button>
+  <p class="note" id="note-status" role="status" aria-live="polite"></p>
 </main>
 <script type="application/json" id="share-config">${json(shareConfig(kind))}</script>
-<script src="../js/map-share.js?v=3"></script>
+<script src="../js/map-share.js?v=4"></script>
 </body>
 </html>
 `;
