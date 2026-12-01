@@ -26,12 +26,15 @@ const ID = "wondrous-map";
 const FIRST_AT = 2600; // chapter k opens at FIRST_AT + 100 * (k - 1): chapter 2 at 2,700 ... chapter 10 at 3,500
 const GOAL = 3500; // Avraham's goal (26.11: not "the whole story is open" there, the chapters open at round hundreds from the day the campaign starts)
 // Avraham, 25.11 evening: "a very simple link, one very clear button and nothing else" for each of the two shares
+// Avraham, 1.12: "one button that invites to share both in the status and in the groups, unite the two links".
+// One share of the invitation; in WhatsApp's own list a person marks "My status" and chats together. status/ stays as
+// a page that sends on to share/, because the old link is already out there.
 const SHARE_PAGES = {
-  groups: { dir: "share", title: "הזמינו עוד משפחה לסיפור לפני השינה", button: "שליחת ההזמנה בוואטסאפ",
+  groups: { dir: "share", title: "הזמינו עוד משפחות לסיפור לפני השינה", button: "שיתוף בסטטוס ובקבוצות",
     // Avraham, 26.11: say where the invitation can be sent
-    where: ["לקבוצת הוואטסאפ הכיתתית", "לקבוצת הוואטסאפ המשפחתית", "לקבוצת הוואטסאפ הקהילתית"] },
-  status: { dir: "status", title: "העלו את הסיפור של השבוע לסטטוס", button: "העלאה לסטטוס" },
+    where: ["לסטטוס שלכם", "לקבוצת הוואטסאפ הכיתתית", "לקבוצת הוואטסאפ המשפחתית", "לקבוצת הוואטסאפ הקהילתית"] },
 };
+const OLD_STATUS_DIR = "status";
 const CHAPTERS_OUT = path.resolve(REPO, "..", "רוני המתכנת", "Tools", "map_campaign", "chapters.json");
 
 const esc = (s) =>
@@ -166,7 +169,6 @@ const html = `<!DOCTYPE html>
 .map-bar__fill { height: 100%; width: 0; border-radius: inherit; background: var(--gold-400); transition: width 0.8s ease-out; }
 @media (prefers-reduced-motion: reduce) { .map-bar__fill { transition: none; } }
 .map-actions { display: grid; gap: 0.7rem; max-width: 30rem; margin: 0 auto; }
-@media (min-width: 620px) { .map-actions { grid-template-columns: 1fr 1fr; } }
 .map-actions .btn { width: 100%; min-height: 3.1rem; }
 .serial-page .story-share { margin-top: 1rem; }
 </style>
@@ -199,8 +201,7 @@ ${MARKER}
         <div class="map-bar" id="map-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="כמה התקדמנו אל הפרק הבא" hidden><div class="map-bar__fill"></div></div>
         <p class="map-box__text" id="map-left">הפרקים נפתחים כאן אחד אחרי השני, לכל המשפחות ביחד.</p>
         <div class="map-actions">
-          <a class="btn btn--primary" href="${up}${SHARE_PAGES.groups.dir}/" data-step="to-share">להזמין עוד משפחה</a>
-          <a class="btn btn--outline" href="${up}${SHARE_PAGES.status.dir}/" data-step="to-status">להעלות לסטטוס</a>
+          <a class="btn btn--primary" href="${up}${SHARE_PAGES.groups.dir}/" data-step="to-share">להזמין עוד משפחות: בסטטוס ובקבוצות</a>
         </div>
       </div>
 
@@ -323,7 +324,7 @@ ${MARKER}
   <p id="note" role="status" aria-live="polite"></p>
 </main>
 <script type="application/json" id="share-config">${json(shareConfig(kind))}</script>
-<script src="../js/map-share.js?v=2"></script>
+<script src="../js/map-share.js?v=3"></script>
 </body>
 </html>
 `;
@@ -334,6 +335,31 @@ ${MARKER}
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, page);
   console.log(`wrote ${path.relative(REPO, file)} -> ${url}`);
+}
+{
+  const to = new URL(`${SHARE_PAGES.groups.dir}/`, SITE_URL).href;
+  const file = path.join(REPO, OLD_STATUS_DIR, "index.html");
+  if (fs.existsSync(file) && !fs.readFileSync(file, "utf8").includes(MARKER)) {
+    throw new Error(`${path.relative(REPO, file)} exists and was not made by this script - not overwriting`);
+  }
+  fs.writeFileSync(file, `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(SHARE_PAGES.groups.title)} - ${BRAND}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${to}">
+<script>location.replace("../${SHARE_PAGES.groups.dir}/" + location.search);</script>
+<meta http-equiv="refresh" content="0; url=../${SHARE_PAGES.groups.dir}/">
+</head>
+<body>
+${MARKER}
+<p style="font-family:system-ui,sans-serif;text-align:center;margin-top:3rem"><a href="../${SHARE_PAGES.groups.dir}/">להזמנת עוד משפחות</a></p>
+</body>
+</html>
+`);
+  console.log(`wrote ${path.relative(REPO, file)} (sends on to ${to})`);
 }
 console.log(`wrote ${path.relative(REPO, out)} (${n} chapters in the story) -> ${pageUrl}`);
 console.log(`wrote ${CHAPTERS_OUT}`);

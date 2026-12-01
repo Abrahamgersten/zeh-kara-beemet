@@ -52,7 +52,6 @@
 .map-bar__fill { height: 100%; width: 0; border-radius: inherit; background: var(--gold-400); transition: width 0.8s ease-out; }
 @media (prefers-reduced-motion: reduce) { .map-bar__fill { transition: none; } }
 .map-actions { display: grid; gap: 0.7rem; max-width: 30rem; margin: 0 auto; }
-@media (min-width: 620px) { .map-actions { grid-template-columns: 1fr 1fr; } }
 .map-actions .btn { width: 100%; min-height: 3.1rem; }
 .serial-page .story-share { margin-top: 1rem; }
 </style>
@@ -85,8 +84,7 @@
         <div class="map-bar" id="map-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="כמה התקדמנו אל הפרק הבא" hidden><div class="map-bar__fill"></div></div>
         <p class="map-box__text" id="map-left">הפרקים נפתחים כאן אחד אחרי השני, לכל המשפחות ביחד.</p>
         <div class="map-actions">
-          <a class="btn btn--primary" href="../../share/" data-step="to-share">להזמין עוד משפחה</a>
-          <a class="btn btn--outline" href="../../status/" data-step="to-status">להעלות לסטטוס</a>
+          <a class="btn btn--primary" href="../../share/" data-step="to-share">להזמין עוד משפחות: בסטטוס ובקבוצות</a>
         </div>
       </div>
 
