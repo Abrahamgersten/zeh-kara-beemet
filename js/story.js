@@ -440,7 +440,10 @@
         window.open(whatsappUrl, "_blank", "noopener");
         return;
       }
-      for (const data of imageFile ? [{ files: [imageFile], text }, { text }] : [{ text }]) {
+      // Avraham 2026-12-02: from his wife's phone the share sent only the picture, without the text and the link. Some
+      // Android phones drop the text when a file goes with it, so a message is the text alone (as iPhones always got);
+      // WhatsApp shows the episode's picture by itself, from the link.
+      for (const data of [{ text }]) {
         try {
           await navigator.share(data);
           return;
