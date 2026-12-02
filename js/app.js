@@ -1576,7 +1576,7 @@ const CATEGORIES = [
         title: "פרק 3: הצנצנת של סבא",
         description: "איך מאמינים שאני מסוגל? סבא מעמיד על השולחן צנצנת ריקה ומודיע: היום אתה מכין מלפפונים חמוצים, ואני לא מגלה איך. ידעני לומד להשיג ידע: לקרוא, לשאול, ולמצוא את מי שיודע.",
         image: "assets/images/dream-ch03.jpeg",
-        audio: "assets/audio/dream-ch03-sfx4.mp3",
+        audio: "assets/audio/dream-ch03-sfx5.mp3",
       },
       {
         eyebrow: "ידעני והחלום הגדול · פרק 4",
