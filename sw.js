@@ -1,4 +1,4 @@
-const SHELL_CACHE = "zkb-shell-v87";
+const SHELL_CACHE = "zkb-shell-v88";
 const MEDIA_CACHE = "zkb-media-v45";
 
 const SHELL_ASSETS = [
