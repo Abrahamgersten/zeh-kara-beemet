@@ -1,0 +1,117 @@
+/* ידעני והחלום הגדול: what this site adds to the island's sheet (base.css). Night sky, notebook paper, one gold accent. */
+:root {
+  --gold-ink: #8a5a10;
+  --teal-heading: var(--teal-800);
+  --teal-ink: var(--teal-800);
+}
+
+.brand__star { color: var(--gold-400); font-size: 1.15em; line-height: 1; }
+
+/* ---------- Hero: the title beside a picture taped into the notebook ---------- */
+.hero {
+  min-height: min(100dvh, 760px);
+  padding: 5.5rem 1.25rem 4rem;
+  text-align: start;
+}
+.hero__bg {
+  background:
+    radial-gradient(55% 50% at 18% 12%, rgba(243, 191, 95, 0.16), transparent 62%),
+    radial-gradient(70% 60% at 88% 92%, rgba(169, 180, 230, 0.2), transparent 60%),
+    linear-gradient(165deg, var(--teal-950) 0%, var(--teal-900) 50%, var(--teal-700) 100%);
+}
+.hero__content {
+  max-width: var(--container-w);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.hero__title { font-size: clamp(2.5rem, 6.2vw, 4.4rem); }
+.hero__title::after { margin-inline: 0; }
+.hero__subtitle { margin-inline: 0; }
+.hero__cta-row { justify-content: flex-start; }
+.hero__photo {
+  position: relative;
+  margin: 0;
+  padding: 0.7rem 0.7rem 1rem;
+  background: var(--sand-50);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+  transform: rotate(-3deg);
+}
+.hero__photo img { width: 100%; height: auto; border-radius: 3px; }
+.hero__photo::before {   /* the strip of tape */
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(243, 191, 95, 0.82);
+  border-radius: 2px;
+}
+@media (max-width: 819px) {
+  .hero { text-align: center; padding-top: 5rem; }
+  .hero__content { grid-template-columns: 1fr; }
+  .hero__title::after { margin-inline: auto; }
+  .hero__subtitle { margin-inline: auto; }
+  .hero__cta-row { justify-content: center; }
+  .hero__photo { max-width: 300px; margin: 0.5rem auto 0; order: 2; }
+}
+
+/* ---------- Chapter card: the questions and the notebook ---------- */
+.chapter-card__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
+.btn--quiz,
+.btn--print {
+  padding: 0.7em 1.3em;
+  font-size: 0.98rem;
+  background: var(--sand-50);
+  color: var(--teal-800);
+  border: 2px solid var(--gold-400);
+  box-shadow: none;
+}
+.btn--quiz:hover,
+.btn--print:hover { background: var(--gold-100); }
+.btn--print { background: var(--gold-400); color: var(--teal-950); }
+.btn:focus-visible,
+.player__btn:focus-visible,
+.site-nav a:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+
+/* ---------- The notebook ---------- */
+.pinkas {
+  padding: clamp(3rem, 8vw, 5.5rem) 1.25rem;
+  background: linear-gradient(170deg, var(--teal-900), var(--teal-800));
+  color: var(--sand-50);
+}
+.pinkas__inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+}
+.pinkas__cover {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.65);
+  transform: rotate(2.5deg);
+}
+.pinkas .section-title { color: var(--sand-50); }
+.pinkas__text { color: var(--teal-200); font-size: 1.08rem; line-height: 1.75; margin: 0.9rem 0 1.6rem; max-width: 46ch; }
+@media (max-width: 719px) {
+  .pinkas__inner { grid-template-columns: 1fr; text-align: center; }
+  .pinkas__cover { max-width: 230px; }
+  .pinkas__text { margin-inline: auto; }
+}
+
+.site-footer__mother { color: var(--teal-200); font-size: 0.95rem; }
+.site-footer__mother a { color: var(--gold-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__photo, .pinkas__cover { transform: none; }
+}
