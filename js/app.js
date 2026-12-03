@@ -1604,7 +1604,7 @@ const CATEGORIES = [
         title: "פרק 7: מרוץ המשוכות",
         description: "ידעני בטוח שמעכשיו הוא כבר לא ייכשל אף פעם. אבא לוקח אותו מוקדם בבוקר למסלול ריצה מלא בגדרות לבנות, ומגלה לו מה עושים כשנופלים. וביום חמישי ידעני מרים את היד, ומבקש דבר שאף אחד בכיתה לא ציפה לו.",
         image: "assets/images/dream-ch07.jpeg",
-        audio: "assets/audio/dream-ch07-sfx4.mp3",
+        audio: "assets/audio/dream-ch07-sfx5.mp3",
       },
       {
         eyebrow: "ידעני והחלום הגדול · פרק 8",
