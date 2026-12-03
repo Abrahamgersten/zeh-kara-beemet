@@ -361,7 +361,11 @@ function setupPlayers() {
     showPlaying(c, false);
     c.seek.value = 0;
     c.current.textContent = "0:00";
+    const inRow = continuousPlan !== null;
     continueChainFrom(c.idx);
+    // a chapter played on its own: Sava's questions come up at its end; never in "play in a row" (Avraham, 2026-12-03)
+    const ch = CHAPTERS[c.idx];
+    if (!inRow && ch.quiz && window.ZkbQuiz) window.ZkbQuiz.open({ title: `פרק ${ch.id}: ${ch.title}`, quiz: ch.quiz, autoplay: true, onShare: null });
   });
 
   chapters.forEach((c) => {

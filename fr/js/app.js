@@ -642,12 +642,12 @@ function setupStoryShare() {
   // chained = "play in a row" already started the next episode (Avraham, 2026-11-18, as on the Hebrew site): the
   // question is read aloud and stops the episode under it, so in a row it waits on its card's button and opens at the
   // end of the last episode of the row; the share invite, which makes no sound, still shows.
-  window.zkbInviteShare = (playerEl, chained) => {
+  window.zkbInviteShare = (playerEl, inRow) => {
     const card = playerEl && playerEl.closest(".content-card");
     const btn = card && card.querySelector("[data-share-slug]");
     if (!btn || !window.ZkbShareSheet) return;
     if (card.closest("#cat-jokes") && !zkbJokeInviteDue()) return; // a joke: once in 10 jokes
-    if (!chained && card.querySelector("[data-quiz-slug]") && window.zkbOpenQuiz) { window.zkbOpenQuiz(card, false); return; }
+    if (!inRow && card.querySelector("[data-quiz-slug]") && window.zkbOpenQuiz) { window.zkbOpenQuiz(card, false); return; }
     const slug = btn.dataset.shareSlug;
     const titleEl = card.querySelector(".content-card__title");
     return; /* French: no share invite before the story pages exist */
@@ -1374,7 +1374,8 @@ function setupPlayers() {
     showPlaying(ep, false);
     ep.seek.value = 0;
     ep.current.textContent = "0:00";
-    const chained = continueChainFrom(ep);
+    const inRow = continuousPlan !== null; // no questions in a row (Avraham, 2026-12-03)
+    continueChainFrom(ep);
     // the gift link (Avraham, 2026-11-17, as on the Hebrew site): js/guest.js brings up its window ("leave your
     // details") at the end of the gift episode; with "check yourself", when the questions are closed. His recorded
     // invitations are Hebrew, so nothing is played before or after the episode here.
@@ -1387,7 +1388,7 @@ function setupPlayers() {
     }
     // at the end of every episode: "enjoyed it? share it" - as a message or to status (Avraham, 2026-10-21);
     // a continuing chain keeps playing underneath
-    if (window.zkbInviteShare) window.zkbInviteShare(ep.el, chained);
+    if (window.zkbInviteShare) window.zkbInviteShare(ep.el, inRow);
   });
 
   episodes.forEach((ep) => {

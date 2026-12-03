@@ -2776,15 +2776,15 @@ function setupStoryShare() {
 
   // the popup at the end of an episode (called by the player): the same two choices, after EVERY playback - Avraham,
   // 2026-10-21: "I want it to pop up after every listen" (no once-per-load, no skipping what was already shared)
-  // chained = "play in a row" already started the next episode (Avraham, 2026-11-18: "it often stops after a few
-  // episodes"): the question is read aloud and stops the episode under it, so in a row it waits on its card's button
-  // and opens at the end of the last episode of the row; the share invite, which makes no sound, still shows.
-  window.zkbInviteShare = (playerEl, chained) => {
+  // inRow = the episode was played in "play in a row" (Avraham, 2026-12-03: no questions at the end of each episode,
+  // so it keeps playing; only when an episode is played on its own). In a row, also at its last episode, the questions
+  // wait on the card's button; the share invite, which makes no sound, still shows.
+  window.zkbInviteShare = (playerEl, inRow) => {
     const card = playerEl && playerEl.closest(".content-card");
     const btn = card && card.querySelector("[data-share-slug]");
     if (!btn || !window.ZkbShareSheet) return;
     if (card.closest("#cat-jokes") && !zkbJokeInviteDue()) return; // a joke: once in 10 jokes
-    if (!chained && card.querySelector("[data-quiz-slug]") && window.zkbOpenQuiz) { // Avraham, 2026-11-04: the "check yourself" question
+    if (!inRow && card.querySelector("[data-quiz-slug]") && window.zkbOpenQuiz) { // Avraham, 2026-11-04: the "check yourself" question
       window.zkbOpenQuiz(card, false);
       return;
     }
@@ -3572,7 +3572,9 @@ function setupPlayers() {
     showPlaying(ep, false);
     ep.seek.value = 0;
     ep.current.textContent = "0:00";
-    const chained = continueChainFrom(ep);
+    // an episode of a row, the last one too: no questions pop up (Avraham, 2026-12-03)
+    const inRow = continuousPlan !== null;
+    continueChainFrom(ep);
     // the gift link (Avraham, 2026-11-17): b hears the invitation to the subscription now, and js/guest.js brings up
     // its window ("leave your details"). An episode with "check yourself": the question first - after the invitation,
     // so they do not talk over each other - and the window when the questions are closed.
@@ -3594,7 +3596,7 @@ function setupPlayers() {
     }
     // at the end of every episode: "enjoyed it? share it" - as a message or to status (Avraham, 2026-10-21);
     // a continuing chain keeps playing underneath
-    if (window.zkbInviteShare) window.zkbInviteShare(ep.el, chained);
+    if (window.zkbInviteShare) window.zkbInviteShare(ep.el, inRow);
   });
 
   episodes.forEach((ep) => {
