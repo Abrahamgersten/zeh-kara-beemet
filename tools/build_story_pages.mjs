@@ -364,7 +364,8 @@ ${MARKER}
             </div>
             <p class="story-player-error" role="alert" hidden>${esc(L.loadError)}</p>
           </div>${quiz ? `
-          <div class="content-card__quiz"><button class="btn btn--primary content-card__quiz-btn" type="button" data-quiz>${esc(L.quiz)}</button></div>` : ""}
+          <div class="content-card__quiz"><button class="btn btn--primary content-card__quiz-btn" type="button" data-quiz>${esc(L.quiz)}</button></div>` : ""}${ep.printable ? `
+          <div class="content-card__pdf"><a class="btn btn--outline content-card__pdf-btn" href="${esc(up + ep.printable.href)}" target="_blank" download>${esc(ep.printable.label)}</a></div>` : ""}
         </div>
       </article>
 

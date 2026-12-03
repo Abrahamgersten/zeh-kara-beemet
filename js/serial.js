@@ -89,6 +89,18 @@
   let seeking = false;
   let lastSave = 0;
 
+  // "check yourself" (js/quiz.js) from a chapter's button; the chapter that plays stops while the question is read.
+  // At a chapter's end the next chapter starts, so the questions wait on the button (as "play in a row" on the site).
+  window.zkbPauseMain = () => {
+    if (!audio.paused) audio.pause();
+  };
+  document.querySelectorAll("[data-quiz-chapter]").forEach((btn) => btn.addEventListener("click", () => {
+    const quiz = (DATA.quizzes || {})[btn.dataset.quizChapter];
+    const card = btn.closest(".serial-chapter");
+    const title = card && card.querySelector(".content-card__title");
+    if (quiz && window.ZkbQuiz) window.ZkbQuiz.open({ title: title ? title.textContent : "", quiz, autoplay: true, onShare: null });
+  }));
+
   track(DATA.serial, "open");
   document.querySelectorAll("[data-join]").forEach((a) => a.addEventListener("click", () => track(DATA.serial, "join")));
   document.querySelectorAll("[data-share]").forEach((a) => a.addEventListener("click", () => track(DATA.serial, "share")));

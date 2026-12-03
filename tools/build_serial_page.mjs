@@ -7,8 +7,13 @@
 // login. Its own marker, so tools/build_story_pages.mjs (which removes s/<folder>/ pages of ITS marker that left the
 // catalog) never touches this page; a chapter slug is always <niche>-chNN, so the folder never collides with one.
 //
+// A section that is itself one serial (serial: true, no niches: "ללמוד לחלום, ללמוד להגשים", Avraham 2026-12-03: "a link of
+// its own through which one enters only this section") is built the same way from the section's id: s/dream/. Its chapters
+// keep their "check yourself" questions (js/quiz.js) and the file to print (ep.printable) after the last chapter.
+//
 // Usage (from the site folder), after a chapter of that serial is added or changed:
 //   node tools/build_serial_page.mjs lazy-sleeper [--campaign=story-page]
+//   node tools/build_serial_page.mjs dream
 
 import fs from "node:fs";
 import path from "node:path";
@@ -61,10 +66,13 @@ const slugOf = (audio) => {
 };
 
 const cats = loadCategories(path.join(REPO, "js/app.js"));
-const cat = cats.find((c) => c.serial && (c.niches || []).some((n) => n.id === id));
+const whole = cats.find((c) => c.serial && !c.niches && c.id === id);
+const cat = whole || cats.find((c) => c.serial && (c.niches || []).some((n) => n.id === id));
 if (!cat) throw new Error(`no serial niche "${id}" in js/app.js`);
-const niche = cat.niches.find((n) => n.id === id);
-const chapters = (cat.episodes || []).filter((e) => e.niche === id && e.audio && !e.sample);
+const niche = whole
+  ? { id, name: whole.name, blurb: whole.pageBlurb || whole.tagline, image: whole.image || (whole.episodes.find((e) => e.image) || {}).image }
+  : cat.niches.find((n) => n.id === id);
+const chapters = (cat.episodes || []).filter((e) => (whole || e.niche === id) && e.audio && !e.sample);
 if (!chapters.length) throw new Error(`"${id}" has no chapters`);
 for (const ep of chapters) {
   for (const rel of [ep.audio, ep.image].filter(Boolean)) {
@@ -78,11 +86,18 @@ const n = chapters.length;
 const description = niche.blurb || "";
 const shareText = `🎧 *${niche.name}*\nסיפור בהמשכים לילדים, ${n} פרקים להאזנה בחינם:\n${pageUrl}`;
 const saveText = `🎧 ${niche.name}: כל ${n} הפרקים בקישור אחד\n${pageUrl}`;
-const data = JSON.stringify({
+const quizzes = {};
+for (const ep of chapters) {
+  if (!ep.quiz) continue;
+  quizzes[slugOf(ep.audio)] = [].concat(ep.quiz).map((q) =>
+    Object.assign({}, q, q.audio ? { audio: up + q.audio } : {}, q.audioOk ? { audioOk: up + q.audioOk } : {}));
+}
+const hasQuiz = Object.keys(quizzes).length > 0;
+const data = JSON.stringify(Object.assign({
   serial: id,
   lang: "he",
   chapters: chapters.map((ep) => slugOf(ep.audio)),
-}).replace(/</g, "\\u003c");
+}, hasQuiz ? { quizzes } : {})).replace(/</g, "\\u003c");
 
 const chapterHTML = chapters
   .map((ep, i) => {
@@ -111,7 +126,9 @@ const chapterHTML = chapters
               </div>
             </div>
             <p class="story-player-error" role="alert" hidden>לא הצלחנו לטעון את ההקלטה. בדקו את החיבור לאינטרנט ונסו שוב.</p>
-          </div>
+          </div>${ep.quiz ? `
+          <div class="content-card__quiz"><button class="btn btn--primary content-card__quiz-btn" type="button" data-quiz-chapter="${esc(slug)}">📖 בדוק את עצמך</button></div>` : ""}${ep.printable ? `
+          <div class="content-card__pdf"><a class="btn btn--outline content-card__pdf-btn" href="${esc(up + ep.printable.href)}" target="_blank" download>${esc(ep.printable.label)}</a></div>` : ""}
         </div>
       </article>`;
   })
@@ -228,7 +245,8 @@ ${chapterHTML}
 </footer>
 
 <script type="application/json" id="serial-data">${data}</script>
-<script src="${up}js/progress.js" defer></script>
+<script src="${up}js/progress.js" defer></script>${hasQuiz ? `
+<script src="${up}js/quiz.js" defer></script>` : ""}
 <script src="${up}js/serial.js" defer></script>
 </body>
 </html>

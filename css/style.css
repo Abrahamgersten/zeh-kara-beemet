@@ -1709,6 +1709,7 @@ body.auth-pending { visibility: hidden; }
   --art-size: clamp(40px, 12vw, 52px);
   position: relative;
   isolation: isolate;
+  pointer-events: none; /* decoration only: it must never cover the close button */
   display: flex;
   align-items: flex-end;
   gap: 0.5rem;
