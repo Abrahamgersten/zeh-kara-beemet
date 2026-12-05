@@ -55,6 +55,7 @@
 .next-band__img {
   width: 100%;
   max-width: 300px;
+  height: auto; /* without it the height attribute (400) stays while the width shrinks, and the square picture is cut */
   aspect-ratio: 1;
   object-fit: cover;
   margin-inline: auto;
