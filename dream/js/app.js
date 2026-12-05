@@ -5,6 +5,10 @@
 // The chapters come from js/data.js, which tools/build_dream_site.mjs writes from the mother site's js/app.js
 // (titles, pictures, recordings, Sava's questions, the notebook), so the two never drift apart.
 const CHAPTERS = (window.DREAM || {}).chapters || [];
+// The taste site (chalom/, 2026-12-04): the same app with only chapter 1 open. A chapter marked "locked" has no recording
+// in the data; it is drawn as a small card that leads to the sales page. The full site has no locked chapters.
+const OPEN_COUNT = CHAPTERS.filter((c) => !c.locked).length;
+const BUY_HREF = ((window.DREAM_OFFER || {}).buyHref) || "buy/";
 
 /* ---------------------------------------------------------------
    Utilities
@@ -191,7 +195,7 @@ function chapterCardHTML(ch, idx) {
             </div>
           </div>
         </div>
-        ${continuousSelectHTML(ch, idx, CHAPTERS.length)}
+        ${continuousSelectHTML(ch, idx, OPEN_COUNT)}
       </div>
       <div class="chapter-card__actions">
         ${ch.quiz ? `<button class="btn btn--quiz" type="button" data-quiz="${idx}">📖 בדקו את עצמכם: שלוש שאלות של סבא</button>` : ""}
@@ -201,9 +205,26 @@ function chapterCardHTML(ch, idx) {
   </article>`;
 }
 
+function lockedCardHTML(ch) {
+  return `
+  <a class="locked-card" href="${BUY_HREF}?from=${ch.id}" data-locked="${ch.id}" aria-label="פרק ${ch.id}: ${ch.title}. הפרק נפתח עם הסדרה המלאה">
+    <span class="locked-card__media">
+      <img src="${ch.image.src}" alt="" loading="lazy">
+      <span class="locked-card__lock" aria-hidden="true">🔒</span>
+    </span>
+    <span class="locked-card__body">
+      <span class="locked-card__eyebrow">פרק ${ch.id}</span>
+      <span class="locked-card__title">${ch.title}</span>
+      <span class="locked-card__teaser">${ch.teaser}</span>
+    </span>
+  </a>`;
+}
+
 function renderChapters() {
   const list = document.getElementById("chapters-list");
-  list.innerHTML = CHAPTERS.map(chapterCardHTML).join("");
+  list.innerHTML = CHAPTERS.filter((c) => !c.locked).map(chapterCardHTML).join("");
+  const locked = document.getElementById("locked-list");
+  if (locked) locked.innerHTML = CHAPTERS.filter((c) => c.locked).map(lockedCardHTML).join("");
 }
 
 /* ---------------------------------------------------------------
@@ -365,7 +386,13 @@ function setupPlayers() {
     continueChainFrom(c.idx);
     // a chapter played on its own: Sava's questions come up at its end; never in "play in a row" (Avraham, 2026-12-03)
     const ch = CHAPTERS[c.idx];
-    if (!inRow && ch.quiz && window.ZkbQuiz) window.ZkbQuiz.open({ title: `פרק ${ch.id}: ${ch.title}`, quiz: ch.quiz, autoplay: true, onShare: null });
+    const asks = !inRow && ch.quiz && window.ZkbQuiz;
+    if (asks) window.ZkbQuiz.open({ title: `פרק ${ch.id}: ${ch.title}`, quiz: ch.quiz, autoplay: true, onShare: null });
+    // the taste site waits for this to invite to the full series (chalom/js/taste.js); nobody listens on the full site
+    document.dispatchEvent(new CustomEvent("dream-chapter-ended", { detail: { id: ch.id, quiz: Boolean(asks), inRow } }));
+  });
+  audio.addEventListener("playing", () => {
+    if (active) document.dispatchEvent(new CustomEvent("dream-chapter-playing", { detail: { id: CHAPTERS[active.idx].id } }));
   });
 
   chapters.forEach((c) => {
@@ -473,6 +500,7 @@ function setupScrollReveal() {
 --------------------------------------------------------------- */
 function setupInstallBanner() {
   const banner = document.getElementById("install-banner");
+  if (!banner) return; // the taste site has no install banner
   const actionBtn = document.getElementById("install-banner-action");
   const closeBtn = document.getElementById("install-banner-close");
   const subEl = document.getElementById("install-banner-sub");
@@ -579,6 +607,7 @@ function setupInstallBanner() {
    Service worker
 --------------------------------------------------------------- */
 function setupServiceWorker() {
+  if ((window.DREAM || {}).noServiceWorker) return;
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js").catch(() => {});

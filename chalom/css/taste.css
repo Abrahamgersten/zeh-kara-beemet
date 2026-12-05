@@ -1,0 +1,229 @@
+/* ידעני והחלום הגדול, אתר הטעימה (chalom/): מה שנוסף על גיליונות האתר המלא (../dream/css). אותם צבעים, אותו כתב. */
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6em 1em;
+  border-radius: 0 0 12px 12px;
+  background: var(--gold-400);
+  color: var(--teal-950);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------- Header: one way forward ---------- */
+.site-nav a.site-nav__buy {
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  background: var(--gold-400);
+  color: var(--teal-950);
+  font-weight: 700;
+  opacity: 1;
+}
+.site-nav a.site-nav__buy:hover { background: var(--gold-300); color: var(--teal-950); }
+@media (max-width: 599px) {
+  .site-nav { gap: 0.9rem; }
+  .site-nav a:not(.site-nav__buy) { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero__subtitle { max-width: 34em; margin-bottom: 1.6em; }
+.hero__fine { margin: 1rem 0 0; color: var(--teal-300); font-size: 0.95rem; }
+.taste .chapters { padding-bottom: 3.5rem; }
+.taste .chapters__head { margin-bottom: 2.2rem; }
+
+/* ---------- "And what does Sava's invitation say?": the band under chapter 1 ---------- */
+.next-band {
+  max-width: var(--container-w);
+  margin: 2.4rem auto 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--teal-900), var(--teal-700));
+  color: var(--sand-50);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.next-band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+}
+.next-band__img {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-inline: auto;
+  border-radius: 6px;
+  border: 0.55rem solid var(--sand-50);
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.7);
+  transform: rotate(2.5deg);
+}
+.next-band__eyebrow { display: block; color: var(--gold-300); font-weight: 700; margin-bottom: 0.5em; }
+.next-band__title { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; color: var(--sand-50); }
+.next-band__lead { color: var(--teal-200); font-size: 1.08rem; line-height: 1.75; margin: 0.9rem 0 1.5rem; max-width: 44ch; }
+.next-band__price { margin: 0.9rem 0 0; color: var(--teal-200); font-size: 0.98rem; }
+@media (max-width: 719px) {
+  .next-band__inner { grid-template-columns: 1fr; text-align: center; }
+  .next-band__img { max-width: 200px; }
+  .next-band__lead { margin-inline: auto; }
+}
+
+/* ---------- The 14 chapters that open with the full series ---------- */
+.locked {
+  padding: clamp(3rem, 8vw, 5rem) 1.25rem;
+  background: var(--sand-50);
+}
+.locked__head { max-width: var(--container-w); margin: 0 auto 2.2rem; text-align: center; }
+.locked__hint { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+.locked__list {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.3rem;
+}
+@media (max-width: 539px) {
+  .locked__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+}
+.locked-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.locked-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+.locked-card:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 3px; }
+.locked-card__media { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--teal-900); }
+.locked-card__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) brightness(0.8); transition: filter 0.2s ease; }
+.locked-card:hover .locked-card__media img { filter: saturate(0.95) brightness(0.92); }
+.locked-card__lock {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(11, 16, 48, 0.78);
+  font-size: 1.05rem;
+}
+.locked-card__body { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 1rem 1.1rem; }
+.locked-card__eyebrow { color: var(--gold-ink); font-weight: 700; font-size: 0.88rem; }
+.locked-card__title { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.3; color: var(--teal-900); }
+.locked-card__teaser {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 539px) {
+  .locked-card__teaser { display: none; }
+  .locked-card__title { font-size: 1.05rem; }
+  .locked-card__body { padding: 0.7rem 0.8rem 0.9rem; }
+}
+.locked__cta { text-align: center; margin-top: 2.4rem; }
+
+/* ---------- The bar that waits at the bottom once chapter 1 was heard ---------- */
+.sticky-buy {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: rgba(19, 27, 69, 0.97);
+  color: var(--sand-50);
+  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.5);
+  animation: sticky-in 0.25s ease-out;
+}
+.sticky-buy[hidden] { display: none; }
+.sticky-buy__text { font-weight: 600; }
+.sticky-buy__btn { padding: 0.65em 1.3em; font-size: 0.98rem; }
+@keyframes sticky-in { from { transform: translateY(100%); } }
+body.has-sticky .site-footer { padding-bottom: 6.5rem; }
+@media (max-width: 419px) { .sticky-buy__text { font-size: 0.92rem; } }
+
+/* ---------- The invitation after chapter 1 (uses the .lightbox overlay) ---------- */
+.invite { padding: 1rem; }
+.invite__card {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: var(--sand-50);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem 1.4rem 1.3rem;
+  color: var(--ink);
+  text-align: center;
+  animation: invite-in 0.22s ease-out;
+}
+@keyframes invite-in { from { opacity: 0; transform: translateY(14px); } }
+.invite__close {
+  position: absolute;
+  top: 0.6rem;
+  inset-inline-end: 0.6rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.invite__close:hover { background: var(--sand-200); }
+.invite__close:focus-visible,
+.invite__later:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 2px; }
+.invite .invite__img {
+  width: 132px;
+  height: 132px;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  margin: 0.2rem auto 1rem;
+  border-radius: 50%;
+  border: 4px solid var(--gold-400);
+  box-shadow: none;
+}
+.invite__eyebrow { display: block; color: var(--gold-ink); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.invite__title { font-size: 1.6rem; line-height: 1.25; color: var(--teal-900); }
+.invite__text { margin: 0.8rem 0 0; line-height: 1.7; color: var(--ink); }
+.invite__list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.35rem; text-align: start; }
+.invite__list li { padding-inline-start: 1.5rem; position: relative; line-height: 1.55; }
+.invite__list li::before { content: "★"; position: absolute; inset-inline-start: 0; color: var(--gold-600); }
+.invite__actions { display: grid; gap: 0.5rem; margin-top: 1.3rem; }
+.invite__price { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.invite__later {
+  border: none;
+  background: none;
+  padding: 0.6em;
+  color: var(--ink-soft);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-band__img { transform: none; }
+  .sticky-buy, .invite__card { animation: none; }
+  .locked-card, .locked-card__media img { transition: none; }
+}

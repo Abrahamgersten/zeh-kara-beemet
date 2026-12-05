@@ -1,0 +1,224 @@
+/* ידעני והחלום הגדול, דף המכירה (chalom/buy/). נשען על ../../dream/css ועל taste.css. */
+
+.buy-inner { max-width: var(--container-w); margin: 0 auto; }
+.buy-inner--narrow { max-width: 760px; }
+.buy section { padding: clamp(3rem, 8vw, 5rem) 1.25rem; }
+.buy .section-title { text-wrap: balance; }
+
+/* ---------- Hero ---------- */
+.buy .buy-hero { min-height: 0; padding: 4.5rem 1.25rem 4rem; }
+.buy-hero .hero__title { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.18; text-wrap: balance; }
+.buy-hero .hero__photo { max-width: 400px; justify-self: center; }
+@media (max-width: 819px) {
+  .buy-hero .hero__photo { max-width: 240px; }
+}
+
+/* ---------- What the child learns ---------- */
+.skills { background: var(--sand-50); }
+.skills__list {
+  list-style: none;
+  counter-reset: skill;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.1rem 2.2rem;
+}
+.skills__list li {
+  counter-increment: skill;
+  position: relative;
+  padding-block: 0.3rem;
+  padding-inline-start: 3.4rem;
+  min-height: 2.6rem;
+}
+.skills__list li::before {
+  content: counter(skill);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: var(--teal-950);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.skills__list strong { display: block; color: var(--teal-900); font-size: 1.12rem; line-height: 1.4; }
+.skills__list span { display: block; color: var(--ink-soft); line-height: 1.65; margin-top: 0.15rem; }
+.skills__more { margin: 2rem 0 0; font-weight: 600; color: var(--teal-800); font-size: 1.08rem; }
+
+/* ---------- What you get ---------- */
+.gets { background: linear-gradient(180deg, var(--sand-100), var(--sand-200)); }
+.gets__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.gets__item {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.3rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+.gets__num { display: block; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--gold-700); }
+.gets__item h3 { font-size: 1.25rem; color: var(--teal-900); margin: 0.5rem 0 0.4rem; }
+.gets__item p { margin: 0; color: var(--ink-soft); line-height: 1.65; }
+.strip {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+  padding-bottom: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.strip img {
+  flex: 0 0 auto;
+  width: 168px;
+  height: 126px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Real words of real listeners (shown only when the list in offer.config.js is not empty) ---------- */
+.voices { background: var(--sand-50); }
+.voices__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+.voices__item { margin: 0; padding: 1.3rem; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); border-inline-start: 5px solid var(--gold-400); }
+.voices__item p { margin: 0 0 0.6rem; line-height: 1.7; }
+.voices__item footer { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ---------- The plans ---------- */
+.plans { background: linear-gradient(165deg, var(--teal-950), var(--teal-900) 55%, var(--teal-800)); color: var(--sand-50); text-align: center; scroll-margin-top: 4rem; }
+.plans .section-title { color: var(--sand-50); }
+.plans .section-eyebrow { color: var(--gold-300); }
+.plans .section-eyebrow:empty { display: none; }
+.plans__lead { margin: 0 auto; max-width: 44ch; color: var(--teal-200); font-size: 1.08rem; line-height: 1.7; }
+.plans__switch {
+  display: inline-flex;
+  margin: 1.8rem auto 0;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.plans__tab {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6em 1.4em;
+  min-height: 44px;
+  background: transparent;
+  color: var(--sand-100);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.plans__tab[aria-pressed="true"] { background: var(--gold-400); color: var(--teal-950); }
+.plans__tab:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 340px));
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2rem;
+  text-align: start;
+}
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--sand-50);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 1.5rem 1.6rem;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+  border: 3px solid transparent;
+}
+.plan[hidden] { display: none; }
+.plan--lead { border-color: var(--gold-400); }
+.plan__badge {
+  position: absolute;
+  top: -0.95rem;
+  inset-inline-start: 1.3rem;
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  background: var(--gold-400);
+  color: var(--teal-950);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.plan__name { font-size: 1.5rem; color: var(--teal-900); }
+.plan__price { display: flex; align-items: baseline; gap: 0.35rem; margin: 0.7rem 0 0; font-family: var(--font-display); color: var(--teal-900); line-height: 1; }
+.plan__price b { font-size: 3.4rem; font-weight: 400; }
+.plan__price span { font-size: 1.5rem; }
+.plan__unit { margin: 0.5rem 0 0; color: var(--ink-soft); }
+.plan__perk { margin: 0.5rem 0 0; color: var(--gold-ink); font-weight: 700; }
+.plan__points { list-style: none; margin: 1.2rem 0 1.5rem; padding: 1.2rem 0 0; border-top: 1px solid var(--sand-200); display: grid; gap: 0.6rem; flex: 1; }
+.plan__points li { position: relative; padding-inline-start: 1.6rem; line-height: 1.55; }
+.plan__points li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--gold-700); font-weight: 800; }
+.plan .btn { width: 100%; }
+.plans__note { margin: 2rem auto 0; max-width: 52ch; color: var(--teal-200); line-height: 1.7; }
+.plans__note a { color: var(--gold-300); }
+
+/* ---------- How it works ---------- */
+.steps { background: var(--sand-50); }
+.steps__list {
+  list-style: none;
+  counter-reset: step;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+.steps__list li { counter-increment: step; padding-top: 0.9rem; border-top: 4px solid var(--gold-400); }
+.steps__list li::before { content: counter(step); display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--gold-700); margin-bottom: 0.5rem; }
+.steps__list strong { display: block; color: var(--teal-900); font-size: 1.12rem; }
+.steps__list span { display: block; color: var(--ink-soft); line-height: 1.65; margin-top: 0.2rem; }
+
+/* ---------- Questions ---------- */
+.faq { background: linear-gradient(180deg, var(--sand-100), var(--sand-200)); }
+.faq details { background: var(--white); border-radius: var(--radius-sm); margin-top: 0.8rem; box-shadow: var(--shadow-soft); }
+.faq summary { cursor: pointer; padding: 1rem 1.2rem; font-weight: 700; color: var(--teal-900); font-size: 1.05rem; line-height: 1.5; min-height: 44px; }
+.faq summary:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 2px; border-radius: var(--radius-sm); }
+.faq details p { margin: 0; padding: 0 1.2rem 1.2rem; line-height: 1.75; color: var(--ink); }
+
+/* ---------- Closing ---------- */
+.closing { background: var(--teal-950); color: var(--sand-50); text-align: center; }
+.closing .section-title { color: var(--sand-50); }
+.closing__text { color: var(--teal-200); font-size: 1.1rem; line-height: 1.7; margin: 0 0 1.6rem; }
+
+/* ---------- The order sheet ---------- */
+.order__card { text-align: start; }
+.order__card .invite__title, .order__card .invite__eyebrow { padding-inline-end: 2.6rem; }
+.order__form { display: grid; gap: 0.35rem; margin-top: 1.1rem; }
+.order__label { font-weight: 700; color: var(--teal-900); margin-top: 0.5rem; }
+.order__input {
+  width: 100%;
+  padding: 0.75em 0.9em;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--teal-300);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+.order__input[dir="ltr"] { text-align: right; }
+.order__input:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 1px; border-color: var(--teal-700); }
+.order__input[aria-invalid="true"] { border-color: #b3261e; }
+.order__note { margin: 0.5rem 0 0; min-height: 1.5em; color: #8c1d18; font-weight: 600; }
+.order__submit { margin-top: 0.4rem; width: 100%; }
+.order__submit[disabled] { opacity: 0.6; cursor: default; transform: none; }
+.order__fine { margin: 0.7rem 0 0; color: var(--ink-soft); font-size: 0.9rem; text-align: center; }
+.order__done { text-align: center; }
+.order__done .btn { margin-top: 1.3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
