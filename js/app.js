@@ -724,7 +724,7 @@ const CATEGORIES = [
         title: "פרק 13: מי שכבר הלך בדרך",
         description: "אחרי שבועיים של מחלה יש לידעני חוב גדול של משניות, וחמש שיטות שהמציא ולא עבדו. סבא שואל למה להמציא את הגלגל מחדש, ורבי שמחה שולח אותו אל אלחנן, בחור שכבר סיים את כל ששת הסדרים. וגדי מספר שהוא עובר לעיר אחרת.",
         image: "assets/images/dream-ch13-b.jpeg",
-        audio: "assets/audio/dream-ch13-sfx4.mp3",
+        audio: "assets/audio/dream-ch13-sfx5.mp3",
         quiz: [
           {
             host: "sava",
