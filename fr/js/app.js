@@ -639,9 +639,9 @@ function setupStoryShare() {
     if (q) window.zkbOpenQuiz(q.closest(".content-card"), true);
   });
 
-  // chained = "play in a row" already started the next episode (Avraham, 2026-11-18, as on the Hebrew site): the
-  // question is read aloud and stops the episode under it, so in a row it waits on its card's button and opens at the
-  // end of the last episode of the row; the share invite, which makes no sound, still shows.
+  // inRow = the episode was played in "play in a row" (Avraham, 2026-12-03: no questions at the end of each episode,
+  // so it keeps playing; only when an episode is played on its own). In a row, also at its last episode, the questions
+  // wait on the card's button; the share invite, which makes no sound, still shows.
   window.zkbInviteShare = (playerEl, inRow) => {
     const card = playerEl && playerEl.closest(".content-card");
     const btn = card && card.querySelector("[data-share-slug]");
@@ -1126,6 +1126,7 @@ function setupPlayers() {
   let active = null; // the episode whose file is loaded in the shared element
   let pendingSeek = 0; // where to start an episode that was resumed or scrubbed before its file loaded
   let continuousPlan = null; // { remaining } while a chain is in progress
+  let held = null; // the plan of the episode the user paused, until it is continued
 
   const sectionLists = new Map();
   const episodes = players.map((el) => {
@@ -1374,7 +1375,8 @@ function setupPlayers() {
     showPlaying(ep, false);
     ep.seek.value = 0;
     ep.current.textContent = "0:00";
-    const inRow = continuousPlan !== null; // no questions in a row (Avraham, 2026-12-03)
+    // an episode of a row, the last one too: no questions pop up (Avraham, 2026-12-03)
+    const inRow = continuousPlan !== null;
     continueChainFrom(ep);
     // the gift link (Avraham, 2026-11-17, as on the Hebrew site): js/guest.js brings up its window ("leave your
     // details") at the end of the gift episode; with "check yourself", when the questions are closed. His recorded
@@ -1394,7 +1396,10 @@ function setupPlayers() {
   episodes.forEach((ep) => {
     ep.btn.addEventListener("click", () => {
       if (active === ep && !audio.paused) {
-        continuousPlan = null; // the user's own pause: the chain stops here
+        // the user's own pause: the chain stops here, and is kept for "continue" on the same episode (2026-12-05:
+        // an episode of a row that was paused and continued became an episode on its own, and the row ended there)
+        held = { ep, plan: continuousPlan, choice: ep.dd ? ep.dd.dataset.value : "1" };
+        continuousPlan = null;
         audio.pause();
         return;
       }
@@ -1413,7 +1418,9 @@ function setupPlayers() {
         return;
       }
       const choice = ep.dd ? ep.dd.dataset.value : "1";
-      continuousPlan = choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
+      const back = held && held.ep === ep && active === ep && held.choice === choice ? held : null;
+      held = null;
+      continuousPlan = back ? back.plan : choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
       start(ep);
     });
 

@@ -298,6 +298,7 @@ function setupPlayers() {
   let active = null; // the chapter whose file is loaded in the shared element
   let pendingSeek = 0; // where to start a chapter that was resumed or scrubbed before its file loaded
   let continuousPlan = null; // { remaining } while a multi-chapter chain is in progress
+  let held = null; // the plan of the chapter the user paused, until it is continued
 
   const chapters = players.map((el, idx) => ({
     el,
@@ -398,12 +399,17 @@ function setupPlayers() {
   chapters.forEach((c) => {
     c.btn.addEventListener("click", () => {
       if (active === c && !audio.paused) {
-        continuousPlan = null; // the user's own pause: the chain stops here
+        // the user's own pause: the chain stops here, and is kept for "continue" on the same chapter (2026-12-05:
+        // a chapter of a row that was paused and continued became a chapter on its own, and the row ended there)
+        held = { c, plan: continuousPlan, choice: c.dd ? c.dd.dataset.value : "1" };
+        continuousPlan = null;
         audio.pause();
         return;
       }
       const choice = c.dd ? c.dd.dataset.value : "1";
-      continuousPlan = choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
+      const back = held && held.c === c && active === c && held.choice === choice ? held : null;
+      held = null;
+      continuousPlan = back ? back.plan : choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
       start(c);
     });
 

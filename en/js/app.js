@@ -2363,6 +2363,7 @@ function setupPlayers() {
   let active = null; // the episode whose file is loaded in the shared element
   let pendingSeek = 0; // where to start an episode that was resumed or scrubbed before its file loaded
   let continuousPlan = null; // { remaining } while a chain is in progress
+  let held = null; // the plan of the episode the user paused, until it is continued
 
   const sectionLists = new Map();
   const episodes = players.map((el) => {
@@ -2632,7 +2633,10 @@ function setupPlayers() {
   episodes.forEach((ep) => {
     ep.btn.addEventListener("click", () => {
       if (active === ep && !audio.paused) {
-        continuousPlan = null; // the user's own pause: the chain stops here
+        // the user's own pause: the chain stops here, and is kept for "continue" on the same episode (2026-12-05:
+        // an episode of a row that was paused and continued became an episode on its own, and the row ended there)
+        held = { ep, plan: continuousPlan, choice: ep.dd ? ep.dd.dataset.value : "1" };
+        continuousPlan = null;
         audio.pause();
         return;
       }
@@ -2651,7 +2655,9 @@ function setupPlayers() {
         return;
       }
       const choice = ep.dd ? ep.dd.dataset.value : "1";
-      continuousPlan = choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
+      const back = held && held.ep === ep && active === ep && held.choice === choice ? held : null;
+      held = null;
+      continuousPlan = back ? back.plan : choice === "1" ? null : { remaining: choice === "all" ? Infinity : Number(choice) - 1 };
       start(ep);
     });
 

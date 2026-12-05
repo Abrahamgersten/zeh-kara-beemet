@@ -17,6 +17,8 @@
    אברהם, 2026-11-09 בערב: (1) אחרי תשובה נכונה, כשהרב מסיים לומר "נכון מאוד", עוברים לבד לשאלה הבאה (הכפתור נשאר למי
    שממהר, בלי החץ). (2) בזמן שידעני קורא "א'... ב'..." התשובה שהוא קורא מודגשת: cues = [א, ב, ג, ד, סוף הקריאה] בשניות
    בתוך קובץ השאלה (Tools/brachot_quiz/quiz_lines.py, quiz_cues.json).
+   "ללמוד לחלום, ללמוד להגשים" (אברהם, 2026-12-03: "שידעני לא יהיה בשאלות, רק סבא ישאל"): שאלה עם host: "sava" מציגה את סבא
+   במקום את ידעני, ועל תשובה לא נכונה או מצחיקה עונה סבא (assets/audio/quiz/sava-wrong.mp3, sava-funny.mp3).
 --------------------------------------------------------------- */
 (function () {
   const EN = document.documentElement.lang !== "he";
@@ -244,7 +246,8 @@
     card.innerHTML = `
       <button class="share-sheet__close" type="button" data-act="close" aria-label="${T.close}">✕</button>
       <div class="quiz-sheet__stage" aria-hidden="true">
-        <img class="quiz-sheet__yedani" src="${ROOT}assets/images/quiz/yedani.webp" alt="" width="239" height="420">
+        ${q.host === "sava" ? `<img class="quiz-sheet__yedani" src="${ROOT}assets/images/quiz/sava.webp" alt="" width="259" height="420">`
+          : `<img class="quiz-sheet__yedani" src="${ROOT}assets/images/quiz/yedani.webp" alt="" width="239" height="420">`}
         <span class="quiz-sheet__art">${(q.art || []).filter((k) => /^[a-z-]+$/.test(k)).map((k, i) => `<img src="${ROOT}assets/images/quiz/art/${k}.webp" alt="" width="160" height="160" style="--i:${i}">`).join("")}</span>
       </div>
       <p class="quiz-sheet__eyebrow">${T.title}${total > 1 ? `<span class="quiz-sheet__step"> · ${T.step(current.at + 1, total)}</span>` : ""}</p>
@@ -303,7 +306,10 @@
     btn.classList.add("is-wrong");
     btn.disabled = true;
     note.textContent = i === q.funny ? T.funny : T.no;
-    if (q.audio) playClip(i === q.funny ? FUNNY : WRONG, "react"); // Yedani, only on the questions he reads
+    if (q.audio) { // Yedani, only on the questions he reads; Sava on the questions he asks
+      const sava = q.host === "sava" ? ROOT + "assets/audio/quiz/sava-" : "";
+      playClip(sava ? sava + (i === q.funny ? "funny.mp3" : "wrong.mp3") : (i === q.funny ? FUNNY : WRONG), "react");
+    }
     const next = card.querySelector("[data-act='answer']:not([disabled])");
     if (next) next.focus();
   }

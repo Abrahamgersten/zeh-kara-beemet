@@ -340,9 +340,9 @@
     document.head.appendChild(css);
     window.addEventListener("load", () => {
       const invite = window.zkbInviteShare;
-      window.zkbInviteShare = (el) => {
+      window.zkbInviteShare = (el, inRow) => {
         const root = document.documentElement.classList;
-        if (!root.contains("gift-mode")) return invite && invite(el);
+        if (!root.contains("gift-mode")) return invite && invite(el, inRow);
         const c = el && el.closest(".content-card");
         if (c && c.querySelector("[data-quiz-slug]") && invite) invite(el);
       };

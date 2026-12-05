@@ -16,8 +16,10 @@ const src = fs.readFileSync(path.join(REPO, "js/app.js"), "utf8");
 const start = src.indexOf("const CATEGORIES = [");
 const end = src.indexOf("\n];", start);
 const cats = vm.runInNewContext(`(${src.slice(start + "const CATEGORIES = ".length, end + 2)})`, {});
-const cat = cats.find((c) => c.id === "dream");
-if (!cat) throw new Error('no category "dream" in js/app.js');
+// since 2026-12-05 the story is a card of "סיפורים בהמשכים": its chapters are the serials' episodes with niche "dream"
+const serials = cats.find((c) => c.id === "serials");
+const cat = { episodes: ((serials || {}).episodes || []).filter((e) => e.niche === "dream") };
+if (!cat.episodes.length) throw new Error('no chapters with niche "dream" in the serials category of js/app.js');
 const up = (p) => "../" + p;
 let notebook = "";
 const chapters = cat.episodes.filter((e) => e.audio && !e.sample).map((ep, i) => {
