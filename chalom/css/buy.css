@@ -165,6 +165,8 @@
 .plan .btn { width: 100%; }
 .plans__note { margin: 2rem auto 0; max-width: 52ch; color: var(--teal-200); line-height: 1.7; }
 .plans__note a { color: var(--gold-300); }
+.plans__promise { color: var(--gold-300); font-weight: 600; font-size: 1.08rem; }
+.plans__promise + .plans__note { margin-top: 0.8rem; }
 
 /* ---------- How it works ---------- */
 .steps { background: var(--sand-50); }

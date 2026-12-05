@@ -52,7 +52,10 @@
       hero.textContent = C.AUDIENCE === "school"
         ? `${klass.price} ₪ לכיתה, ${school.price} ₪ למוסד שלם. תשלום אחד, בלי מנוי.`
         : `${family.price} ₪ לכל המשפחה. תשלום אחד, בלי מנוי.`;
+      if (OFFER.ages) hero.textContent += " " + OFFER.ages;
     }
+    const promise = document.querySelector("[data-guarantee]");
+    if (promise && OFFER.guarantee) { promise.textContent = OFFER.guarantee; promise.hidden = false; }
   }
 
   /* ---------- pictures, questions, real words ---------- */
