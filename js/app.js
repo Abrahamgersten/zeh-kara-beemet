@@ -172,7 +172,7 @@ const CATEGORIES = [
         title: "פרק 1: המתנה של סבא",
         description: "ביום הולדתו העשירי ידעני מקבל מסבא שישה סדרי משנה, ומכריז שיסיים את כולם עד הבר מצווה. כולם צוחקים, ובלילה גם הוא כבר לא מאמין בזה. ואז נופל מתוך הספרים פנקס ישן, ובו הזמנה מסתורית מסבא.",
         image: "assets/images/dream-ch01.jpeg",
-        audio: "assets/audio/dream-ch01-sfx7.mp3",
+        audio: "assets/audio/dream-ch01-sfx8.mp3",
         quiz: [
           {
             host: "sava",
@@ -218,7 +218,7 @@ const CATEGORIES = [
         title: "פרק 2: המסננת שבראש",
         description: "אלף פעמים ידעני עבר ליד המכולת של זלמן, ואף פעם לא ראה מה מצויר על השלט. סבא מגלה לו את הסוד הראשון: בראש של כל אחד יש מסננת, ומה שאנחנו מאמינים שהוא שלנו, אנחנו מתחילים לראות.",
         image: "assets/images/dream-ch02.jpeg",
-        audio: "assets/audio/dream-ch02-sfx7.mp3",
+        audio: "assets/audio/dream-ch02-sfx8.mp3",
         quiz: [
           {
             host: "sava",
@@ -264,7 +264,7 @@ const CATEGORIES = [
         title: "פרק 3: הצנצנת של סבא",
         description: "איך מאמינים שאני מסוגל? סבא מעמיד על השולחן צנצנת ריקה ומודיע: היום אתה מכין מלפפונים חמוצים, ואני לא מגלה איך. ידעני לומד להשיג ידע: לקרוא, לשאול, ולמצוא את מי שיודע.",
         image: "assets/images/dream-ch03.jpeg",
-        audio: "assets/audio/dream-ch03-sfx8.mp3",
+        audio: "assets/audio/dream-ch03-sfx9.mp3",
         quiz: [
           {
             host: "sava",
@@ -310,7 +310,7 @@ const CATEGORIES = [
         title: "פרק 4: הספה בקומה השנייה",
         description: "ספה ענקית תקועה במדרגות, ושכן חדש שלא מצליח להזיז אותה. ידעני מגלה שלא צריך לעשות הכול לבד, ושמי שבא לעזור יוצא לפעמים עם תשובה שלא ציפה לה. וגם: מה קרה למלפפונים?",
         image: "assets/images/dream-ch04-b.jpeg",
-        audio: "assets/audio/dream-ch04-sfx7.mp3",
+        audio: "assets/audio/dream-ch04-sfx8.mp3",
         quiz: [
           {
             host: "sava",
@@ -356,7 +356,7 @@ const CATEGORIES = [
         title: "פרק 5: יום חמישי",
         description: "ידעני וגדי נבחנים על הפרק הראשון מול כל הכיתה, ופתאום כל המילים נעלמות. ידעני מחביא את הספרים של סבא במדף הכי גבוה. אבל אבא שולח אותו עם כיסא שבור אל מנדל הנגר, ושם מחכה מגירה מוזרה מאוד.",
         image: "assets/images/dream-ch05.jpeg",
-        audio: "assets/audio/dream-ch05-sfx7.mp3",
+        audio: "assets/audio/dream-ch05-sfx8.mp3",
         quiz: [
           {
             host: "sava",
@@ -402,7 +402,7 @@ const CATEGORIES = [
         title: "פרק 6: מגירת הכישלונות",
         description: "למה מנדל הנגר שומר מגירה מלאה ברגליים עקומות ובקופסאות שלא נסגרות, וקורא לה האוצר שלו? ומה נשאר לו אחרי שכל הנגרייה נשרפה? ידעני מגלה מה הוא יודע היום שלא ידע לפני המבחן, וחוזר הביתה עם אוצר קטן משלו.",
         image: "assets/images/dream-ch06.jpeg",
-        audio: "assets/audio/dream-ch06-sfx7.mp3",
+        audio: "assets/audio/dream-ch06-sfx8.mp3",
         quiz: [
           {
             host: "sava",
@@ -448,7 +448,7 @@ const CATEGORIES = [
         title: "פרק 7: מרוץ המשוכות",
         description: "ידעני בטוח שמעכשיו הוא כבר לא ייכשל אף פעם. אבא לוקח אותו מוקדם בבוקר למסלול ריצה מלא בגדרות לבנות, ומגלה לו מה עושים כשנופלים. וביום חמישי ידעני מרים את היד, ומבקש דבר שאף אחד בכיתה לא ציפה לו.",
         image: "assets/images/dream-ch07-b.jpeg",
-        audio: "assets/audio/dream-ch07-sfx6.mp3",
+        audio: "assets/audio/dream-ch07-sfx7.mp3",
         quiz: [
           {
             host: "sava",
@@ -494,7 +494,7 @@ const CATEGORIES = [
         title: "פרק 8: השמיים הם הגבול",
         description: "על הגג, מתחת לכוכב הראשון, סבא מוציא דף משבצות ומפתיע את ידעני: החלום שלך קטן מדי. למה ההתחלה תמיד איטית, מי צייר לנו את המשבצות, ומה ידעני באמת רוצה להיות כשיגדל?",
         image: "assets/images/dream-ch08.jpeg",
-        audio: "assets/audio/dream-ch08-sfx5.mp3",
+        audio: "assets/audio/dream-ch08-sfx6.mp3",
         quiz: [
           {
             host: "sava",
@@ -540,7 +540,7 @@ const CATEGORIES = [
         title: "פרק 9: הסוכרייה שעל השולחן",
         description: "רבי שמחה מניח סוכריית טופי על כל שולחן ויוצא מהכיתה. מי שיחכה ולא ייגע בה, יקבל שתיים. ידעני מגלה איך מחכים בלי להשתגע, ומה הקשר בין הסוכרייה לבין הכדור שמחכה לו כל יום בחצר.",
         image: "assets/images/dream-ch09-b.jpeg",
-        audio: "assets/audio/dream-ch09-sfx5.mp3",
+        audio: "assets/audio/dream-ch09-sfx6.mp3",
         quiz: [
           {
             host: "sava",
@@ -586,7 +586,7 @@ const CATEGORIES = [
         title: "פרק 10: זה לא הם, זה אני",
         description: "שלוימי תופף על סיר, גדי איחר, וירד גשם. ידעני בטוח שזה באמת לא תלוי בו. רבי שמחה מספר לו סיפור על עצמו, מהשנה הראשונה שלו בתור מלמד, וידעני חוזר הביתה עם משפט אחד חדש ועם מטרייה.",
         image: "assets/images/dream-ch10.jpeg",
-        audio: "assets/audio/dream-ch10-sfx5.mp3",
+        audio: "assets/audio/dream-ch10-sfx6.mp3",
         quiz: [
           {
             host: "sava",
@@ -632,7 +632,7 @@ const CATEGORIES = [
         title: "פרק 11: המפה והלווייתן",
         description: "אבא פורש על הרצפה גליל נייר ענקי ומוציא מחשבון. איך מחלקים חלום גבוה לתחנות, כמה משניות צריך ללמוד כל יום, ומה אוכל הלווייתן הכחול, החיה הכי גדולה בעולם, כדי להיות ענק כזה?",
         image: "assets/images/dream-ch11-b.jpeg",
-        audio: "assets/audio/dream-ch11-sfx4.mp3",
+        audio: "assets/audio/dream-ch11-sfx5.mp3",
         quiz: [
           {
             host: "sava",
@@ -678,7 +678,7 @@ const CATEGORIES = [
         title: "פרק 12: לוח השעם",
         description: "ידעני יודע בדיוק מה צריך לעשות, ובכל זאת הוא דוחה למחר. סבא ואבא לוקחים אותו לנסיעה קצרה, וחוזרים עם לוח שעם, קופסת נעצים ושלוש שאלות לפני השינה. ומה עושים כשפתאום בא פחד?",
         image: "assets/images/dream-ch12.jpeg",
-        audio: "assets/audio/dream-ch12-sfx4.mp3",
+        audio: "assets/audio/dream-ch12-sfx5.mp3",
         quiz: [
           {
             host: "sava",
@@ -724,7 +724,7 @@ const CATEGORIES = [
         title: "פרק 13: מי שכבר הלך בדרך",
         description: "אחרי שבועיים של מחלה יש לידעני חוב גדול של משניות, וחמש שיטות שהמציא ולא עבדו. סבא שואל למה להמציא את הגלגל מחדש, ורבי שמחה שולח אותו אל אלחנן, בחור שכבר סיים את כל ששת הסדרים. וגדי מספר שהוא עובר לעיר אחרת.",
         image: "assets/images/dream-ch13-b.jpeg",
-        audio: "assets/audio/dream-ch13-sfx5.mp3",
+        audio: "assets/audio/dream-ch13-sfx6.mp3",
         quiz: [
           {
             host: "sava",
@@ -770,7 +770,7 @@ const CATEGORIES = [
         title: "פרק 14: הפינה השקטה",
         description: "גדי נסע, מסכת כלאים קשה מדי, וידעני תקוע ולבד. על הגג, מתחת לכוכבים, סבא מגלה לו את הסוד שהוא שמר לסוף, הגדול מכולם. ולמחרת בערב, מישהו דופק על הדלת.",
         image: "assets/images/dream-ch14.jpeg",
-        audio: "assets/audio/dream-ch14-sfx4.mp3",
+        audio: "assets/audio/dream-ch14-sfx5.mp3",
         quiz: [
           {
             host: "sava",
@@ -816,7 +816,7 @@ const CATEGORIES = [
         title: "פרק 15: הסיום",
         description: "עברו שלוש שנים, ועל המפה נשארה משבצת אחת לבנה. בערב הבר מצווה בית הכנסת מלא, וכולם שם. ידעני קורא את המשנה האחרונה, וכותב בפנקס את הסוד השלושה עשר. ובסוף הפרק מחכה לכם הפנקס של ידעני, להדפסה.",
         image: "assets/images/dream-ch15-b.jpeg",
-        audio: "assets/audio/dream-ch15-sfx4.mp3",
+        audio: "assets/audio/dream-ch15-sfx5.mp3",
         quiz: [
           {
             host: "sava",
