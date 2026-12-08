@@ -1,0 +1,97 @@
+/* Fast, smooth loading of the recordings (Avraham, 2026-12-08: "it takes time to load and it loads in pieces,
+   especially when reception is weak ... lower the quality a little for everyone, and the light one for whoever
+   gets stuck"). The recordings themselves (MP3 192 kbps) are not touched. Next to them, in repos of their own, sit
+   two lighter copies of each, made by רוני המתכנת/Tools/light_audio/sync.py:
+     mid    MP3 112 kbps  what everyone hears                         (a little over half the weight)
+     light  Opus 48 kbps  weak reception, or playback that got stuck  (about a quarter), on phones that play Opus
+   A player asks pick(src) for the address to play. A copy that is not there (a recording newer than the last sync)
+   is reported with failed(url) and the player goes one step up, in the end to the recording itself.
+   watch(audio, reload): playback that waits for the network twice in two minutes, or for 5 seconds on end, moves
+   this visit to the light copy, and reload() goes on from the same second.
+   Only on the live site. For a check anywhere: ?tier=mid | light | full in the address. */
+window.ZkbTier = (() => {
+  const BASE = "https://abrahamgersten.github.io/";
+  const MID = { he: "zeh-kara-beemet-audio-mid/", en: "zeh-kara-beemet-audio-mid-en/", links: "zeh-kara-beemet-audio-mid-links/" };
+  const LIGHT = "zeh-kara-beemet-audio-light/";
+  const asked = new URLSearchParams(location.search).get("tier");
+  let opus = false;
+  try {
+    opus = !!document.createElement("audio").canPlayType('audio/ogg; codecs="opus"');
+  } catch (e) {
+    // no audio element: nothing to choose
+  }
+  const net = navigator.connection;
+  const slow = !!net && (net.saveData === true || /^(slow-2g|2g|3g)$/.test(net.effectiveType || ""));
+  let kept = null;
+  try {
+    kept = sessionStorage.getItem("zkbTier");
+  } catch (e) {
+    // private mode
+  }
+  let level = /^(mid|light|full)$/.test(asked || "")
+    ? asked
+    : !location.hostname.endsWith("github.io")
+      ? "full"
+      : slow || kept === "light"
+        ? "light"
+        : "mid";
+  if (level === "light" && !opus) level = "mid";
+  const bad = new Set(); // copies that did not load in this visit
+
+  function parse(src) {
+    const s = String(src || "");
+    let m = /zeh-kara-beemet-audio\/links\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
+    if (m) return { key: "links", name: m[1], q: m[2] || "" };
+    m = /(?:^|\/)assets\/audio\/(en\/)?([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
+    return m ? { key: m[1] ? "en" : "he", name: m[2], q: m[3] || "" } : null;
+  }
+  function pick(src) {
+    const p = parse(src);
+    if (!p || level === "full") return null;
+    const light = BASE + LIGHT + p.key + "/" + p.name + ".ogg" + p.q;
+    const mid = BASE + MID[p.key] + p.name + ".mp3" + p.q;
+    if (level === "light" && !bad.has(light)) return light;
+    return bad.has(mid) ? null : mid;
+  }
+  function failed(url) {
+    const u = String(url || "").replace(/([?&])row=1$/, "").replace(/[?&]$/, "");
+    if (u.indexOf(BASE + LIGHT) !== 0 && u.indexOf(BASE + "zeh-kara-beemet-audio-mid") !== 0) return false;
+    if (bad.has(u)) return false;
+    bad.add(u);
+    return true;
+  }
+  function watch(audio, reload) {
+    let timer = null;
+    let waits = [];
+    const clear = () => {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    };
+    const down = () => {
+      clear();
+      if (level !== "mid" || !opus) return;
+      level = "light";
+      try {
+        sessionStorage.setItem("zkbTier", "light");
+      } catch (e) {
+        // private mode
+      }
+      reload();
+    };
+    audio.addEventListener("waiting", () => {
+      if (level !== "mid" || !opus) return;
+      if (!timer) timer = setTimeout(down, 5000);
+      if (audio.seeking || !(audio.currentTime > 1)) return; // the start and a jump along the bar are not a stall
+      const now = Date.now();
+      waits = waits.filter((t) => now - t < 120000);
+      waits.push(now);
+      if (waits.length >= 2) down();
+    });
+    // a press on play that brings no sound for 5 seconds is the same weak reception
+    audio.addEventListener("play", () => {
+      if (level === "mid" && opus && audio.readyState < 3 && !timer) timer = setTimeout(down, 5000);
+    });
+    ["playing", "pause", "ended", "emptied"].forEach((e) => audio.addEventListener(e, clear));
+  }
+  return { pick, failed, watch, level: () => level };
+})();

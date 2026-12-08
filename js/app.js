@@ -3258,6 +3258,8 @@ function setupPlayers() {
   //    that is already playing is allowed.
   const audio = new Audio();
   audio.preload = "none";
+  // the lighter copy of a recording when there is one (js/tier.js), otherwise the recording itself
+  const tierUrl = (src) => (window.ZkbTier && window.ZkbTier.pick(src)) || src;
   // the "check yourself" question (js/quiz.js) stops the episode while it is read, and a chain with it
   window.zkbPauseMain = () => {
     continuousPlan = null;
@@ -3350,7 +3352,7 @@ function setupPlayers() {
     }
     active = ep;
     pendingSeek = ep.pos;
-    audio.src = ep.ready || ep.src;
+    audio.src = ep.ready || tierUrl(ep.src);
   }
 
   /* "Play in a row" with the screen off (Avraham, 2026-11-23: "it still often stops after a few episodes, especially
@@ -3368,7 +3370,8 @@ function setupPlayers() {
     const next = active.list[active.posInList + 1];
     if (!next || next.ready || next.fetching || Date.now() - (next.failedAt || 0) < 20000) return;
     next.fetching = true;
-    const u = new URL(next.src, document.baseURI);
+    const from = tierUrl(next.src);
+    const u = new URL(from, document.baseURI);
     u.searchParams.set("row", "1");
     fetch(u.href)
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("http " + r.status))))
@@ -3378,7 +3381,8 @@ function setupPlayers() {
       })
       .catch(() => {
         next.fetching = false;
-        next.failedAt = Date.now();
+        // a lighter copy that is not there: the next try takes the recording itself, at once
+        next.failedAt = window.ZkbTier && window.ZkbTier.failed(from) ? 0 : Date.now();
       });
   }
   // a row whose next episode the phone refused to start in the background goes on when the page is seen again
@@ -3480,13 +3484,20 @@ function setupPlayers() {
     // in a row" stopping): twice more from the same place, then a row goes on to the next episode instead of stopping
     const ep = active;
     if (!ep || !audio.error || audio.error.code === 1) return; // 1: aborted, another file was set
-    ep.retries = (ep.retries || 0) + 1;
     const at = audio.currentTime || ep.pos;
+    // a lighter copy that is missing or does not play on this phone: one step up, from the same place
+    if (audio.error.code >= 3 && window.ZkbTier && window.ZkbTier.failed(audio.currentSrc)) {
+      pendingSeek = at;
+      audio.src = tierUrl(ep.src);
+      audio.play().catch(() => showPlaying(ep, false));
+      return;
+    }
+    ep.retries = (ep.retries || 0) + 1;
     if (ep.retries <= 2) {
       setTimeout(() => {
         if (active !== ep) return;
         pendingSeek = at;
-        audio.src = ep.src;
+        audio.src = tierUrl(ep.src);
         audio.play().catch(() => showPlaying(ep, false));
       }, 1500 * ep.retries);
       return;
@@ -3495,6 +3506,18 @@ function setupPlayers() {
     showPlaying(ep, false);
     continueChainFrom(ep);
   });
+
+  // playback that keeps waiting for the network moves to the light copy, from the same second (js/tier.js)
+  if (window.ZkbTier) {
+    window.ZkbTier.watch(audio, () => {
+      const ep = active;
+      if (!ep || clip || (ep.ready && audio.currentSrc === ep.ready)) return;
+      const going = !audio.paused;
+      pendingSeek = audio.currentTime || ep.pos;
+      audio.src = tierUrl(ep.src);
+      if (going) audio.play().catch(() => showPlaying(ep, false));
+    });
+  }
 
   function setMediaSession(ep) {
     if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;

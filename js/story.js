@@ -129,7 +129,19 @@
     const audio = new Audio();
     audio.preload = "auto"; // the page is for listening: the recording starts loading when the page opens (Avraham 2026-12-08: slow, choppy loading)
     // with the gift invitation (INVITE) the story plays as it is on the site, and the invitation comes before or after it
-    audio.src = (fromStatus && el.dataset.srcStatus) || (INVITE ? INVITE.plain : el.dataset.src);
+    // the lighter copy of the recording when there is one (js/tier.js), otherwise the recording itself
+    const tierUrl = (src) => (window.ZkbTier && window.ZkbTier.pick(src)) || src;
+    const storySrc = (fromStatus && el.dataset.srcStatus) || (INVITE ? INVITE.plain : el.dataset.src);
+    audio.src = tierUrl(storySrc);
+    let backTo = 0; // where to go on after the file was changed for a lighter or a heavier copy
+    const swap = () => {
+      if (clip) return;
+      const going = !audio.paused;
+      backTo = audio.currentTime || 0;
+      audio.src = tierUrl(storySrc);
+      if (going) audio.play().catch(() => {});
+    };
+    if (window.ZkbTier) window.ZkbTier.watch(audio, swap);
     // the invitation that is playing now on this same element: "intro" (before the story) or "outro" (after it). One
     // element for all of it, so a phone with its screen locked goes from one file to the next (as "play in a row" does).
     let clip = null;
@@ -149,7 +161,7 @@
       clip = null;
       seek.disabled = false;
       if (played) ab("invite");
-      audio.src = INVITE.plain;
+      audio.src = tierUrl(INVITE.plain);
       if (kind === "intro") {
         introDone = true;
         audio.play().catch((e) => {
@@ -206,7 +218,9 @@
       if (clip) return; // the bar and the times belong to the story
       seek.max = audio.duration || 0;
       duration.textContent = formatTime(audio.duration);
-      if (resumeAt > 0 && resumeAt < audio.duration) audio.currentTime = resumeAt;
+      if (backTo > 0 && backTo < audio.duration) audio.currentTime = backTo;
+      else if (resumeAt > 0 && resumeAt < audio.duration) audio.currentTime = resumeAt;
+      backTo = 0;
       resumeAt = 0;
     });
     audio.addEventListener("timeupdate", () => {
@@ -281,6 +295,7 @@
     });
     audio.addEventListener("error", () => {
       if (clip) endClip(false); // the invitation did not load: on with the story
+      else if (audio.error && audio.error.code >= 3 && window.ZkbTier && window.ZkbTier.failed(audio.currentSrc)) swap(); // no lighter copy: one step up
       else showError();
     });
 

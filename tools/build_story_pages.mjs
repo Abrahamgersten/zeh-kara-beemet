@@ -397,6 +397,7 @@ ${MARKER}
 <script type="application/json" id="story-data">${storyData}</script>${status || video ? `
 <script src="${root}js/share-sheet.js" defer></script>` : ""}${quiz ? `
 <script src="${root}js/quiz.js" defer></script>` : ""}
+<script src="${root}js/tier.js" defer></script>
 <script src="${root}js/progress.js" defer></script>
 <script src="${root}js/story.js" defer></script>
 </body>

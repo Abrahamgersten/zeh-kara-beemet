@@ -1,4 +1,4 @@
-const SHELL_CACHE = "zkb-shell-v95";
+const SHELL_CACHE = "zkb-shell-v96";
 const MEDIA_CACHE = "zkb-media-v45";
 
 const SHELL_ASSETS = [
@@ -11,6 +11,7 @@ const SHELL_ASSETS = [
   "./js/quiz.js",
   "./js/gift.js",
   "./js/guest.js",
+  "./js/tier.js",
   "./js/progress.js",
   "./js/push.js",
   "./manifest.json",
