@@ -26,6 +26,8 @@ create policy "last two weeks" on daily_plan_episodes for select to authenticate
   using (day <= (now() at time zone 'Asia/Jerusalem')::date
      and day >  (now() at time zone 'Asia/Jerusalem')::date - 14);
 
+grant select on daily_plan_episodes to authenticated;
+
 -- הענקת גישה לפי תוכנית. שתי הפונקציות הישנות מוחלפות באותן פונקציות עם target_plan (ברירת מחדל: הכול).
 drop function if exists admin_grant_subscriber(text, text);
 create or replace function admin_grant_subscriber(target_email text, target_provider text default 'manual_admin', target_plan text default 'full')
