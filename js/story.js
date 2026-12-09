@@ -455,16 +455,17 @@
         window.open(whatsappUrl, "_blank", "noopener");
         return;
       }
-      // Avraham 2026-12-02: from his wife's phone the share sent only the picture, without the text and the link. Some
-      // Android phones drop the text when a file goes with it, so a message is the text alone (as iPhones always got);
-      // WhatsApp shows the episode's picture by itself, from the link.
-      for (const data of [{ text }]) {
-        try {
-          await navigator.share(data);
-          return;
-        } catch (e) {
-          if (e && e.name === "AbortError") return; // המשתמש סגר את התפריט
-        }
+      // the story's picture goes with the text again (Avraham 2026-12-09); a phone that loses the text when a file goes
+      // with it (his wife's, 2026-12-02) is switched to the text alone by one tap: js/share-sheet.js, shareMessage
+      if (window.ZkbShareSheet && window.ZkbShareSheet.shareMessage) {
+        window.ZkbShareSheet.shareMessage({ text, file: imageFile, url: whatsappUrl });
+        return;
+      }
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return; // המשתמש סגר את התפריט
       }
       location.href = whatsappUrl; // תפריט השיתוף נכשל; חלון חדש כבר ייחסם אחרי ההמתנה
     }

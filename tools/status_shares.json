@@ -877,5 +877,801 @@
       "caption": "סיפור אמיתי ומפתיע ✨\nהמלאך של מנדלה שואב המים: ילד קטן יצא בכל לילה בקור המקפיא לעשות חסד שאף אחד לא ראה. הוא גדל להיות החפץ חיים.\n🎧 להאזנה, גם עם הילדים:\n{url}",
       "popup": true
     }
+  },
+  "ktav-sofer-lost-coin": {
+    "he": {
+      "hook": "סיפור אמיתי על הכתב סופר: בכינוס חגיגי של גדולי הונגריה הוא מעביר בין המסובים מטבע נדיר מזמן בית המקדש, ופתאום המטבע נעלם.",
+      "caption": "סיפור אמיתי ומפתיע ✨\nהכתב סופר והמטבע שנעלמה\nסיפור אמיתי על הכתב סופר: בכינוס חגיגי של גדולי הונגריה הוא מעביר בין המסובים מטבע נדיר מזמן בית המקדש, ופתאום המטבע נעלם. מדוע תלמיד חכם זקן מבקש שוב ושוב לחכות עוד רבע שעה, ומה למדו כולם על לדון לכף זכות?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true
+    },
+    "en": {
+      "hook": "A true story about the Ksav Sofer: at a festive gathering of the great rabbis of Hungary he passes around a rare coin from the time of…",
+      "caption": "A true and surprising story ✨\nThe Ksav Sofer and the Coin That Disappeared\nA true story about the Ksav Sofer: at a festive gathering of the great rabbis of Hungary he passes around a rare coin from the time of the Beis Hamikdash, and suddenly the coin is gone. Why does an old Torah scholar keep asking to wait another quarter of an hour, and what did everyone learn about judging others favorably?\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true
+    }
+  },
+  "chesed-without-limits": {
+    "he": {
+      "hook": "שלושה סיפורים אמיתיים על רבי אריה לוין, הצדיק הירושלמי: למה הקפיד לבקר אלמנות דווקא בחול המועד…",
+      "caption": "סיפור אמיתי ומפתיע ✨\nחסד בלי גבולות\nשלושה סיפורים אמיתיים על רבי אריה לוין, הצדיק הירושלמי: למה הקפיד לבקר אלמנות דווקא בחול המועד, איך הפך ל'קרוב משפחה' של חולה בודד שאף אחד לא שמר עליו, ולמה סירב בזקנותו למכונית שתסיע אותו לביקור חולים.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true
+    },
+    "en": {
+      "hook": "Three true stories about Rabbi Aryeh Levin, the tzaddik of Jerusalem: why he made a point of visiting widows on Chol Hamoed…",
+      "caption": "A true and surprising story ✨\nKindness Without Limits\nThree true stories about Rabbi Aryeh Levin, the tzaddik of Jerusalem: why he made a point of visiting widows on Chol Hamoed, how he became the 'relative' of a lonely patient nobody was looking out for, and why, in his old age, he refused a car that would drive him to visit the sick.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true
+    }
+  },
+  "dream-ch01": {
+    "he": {
+      "hook": "ביום הולדתו העשירי ידעני מקבל מסבא שישה סדרי משנה, ומכריז שיסיים את כולם עד הבר מצווה.\nכולם צוחקים, ובלילה גם הוא כבר לא מאמין בזה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 1: המתנה של סבא\nביום הולדתו העשירי ידעני מקבל מסבא שישה סדרי משנה, ומכריז שיסיים את כולם עד הבר מצווה. כולם צוחקים, ובלילה גם הוא כבר לא מאמין בזה. ואז נופל מתוך הספרים פנקס ישן, ובו הזמנה מסתורית מסבא.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch02": {
+    "he": {
+      "hook": "אלף פעמים ידעני עבר ליד המכולת של זלמן, ואף פעם לא ראה מה מצויר על השלט.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 2: המסננת שבראש\nאלף פעמים ידעני עבר ליד המכולת של זלמן, ואף פעם לא ראה מה מצויר על השלט. סבא מגלה לו את הסוד הראשון: בראש של כל אחד יש מסננת, ומה שאנחנו מאמינים שהוא שלנו, אנחנו מתחילים לראות.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch03": {
+    "he": {
+      "hook": "איך מאמינים שאני מסוגל?\nסבא מעמיד על השולחן צנצנת ריקה ומודיע: היום אתה מכין מלפפונים חמוצים, ואני לא מגלה איך.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 3: הצנצנת של סבא\nאיך מאמינים שאני מסוגל? סבא מעמיד על השולחן צנצנת ריקה ומודיע: היום אתה מכין מלפפונים חמוצים, ואני לא מגלה איך. ידעני לומד להשיג ידע: לקרוא, לשאול, ולמצוא את מי שיודע.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch04": {
+    "he": {
+      "hook": "ספה ענקית תקועה במדרגות, ושכן חדש שלא מצליח להזיז אותה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 4: הספה בקומה השנייה\nספה ענקית תקועה במדרגות, ושכן חדש שלא מצליח להזיז אותה. ידעני מגלה שלא צריך לעשות הכול לבד, ושמי שבא לעזור יוצא לפעמים עם תשובה שלא ציפה לה. וגם: מה קרה למלפפונים?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch05": {
+    "he": {
+      "hook": "ידעני וגדי נבחנים על הפרק הראשון מול כל הכיתה, ופתאום כל המילים נעלמות.\nידעני מחביא את הספרים של סבא במדף הכי גבוה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 5: יום חמישי\nידעני וגדי נבחנים על הפרק הראשון מול כל הכיתה, ופתאום כל המילים נעלמות. ידעני מחביא את הספרים של סבא במדף הכי גבוה. אבל אבא שולח אותו עם כיסא שבור אל מנדל הנגר, ושם מחכה מגירה מוזרה מאוד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch06": {
+    "he": {
+      "hook": "למה מנדל הנגר שומר מגירה מלאה ברגליים עקומות ובקופסאות שלא נסגרות, וקורא לה האוצר שלו?\nומה נשאר לו אחרי שכל הנגרייה נשרפה?",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 6: מגירת הכישלונות\nלמה מנדל הנגר שומר מגירה מלאה ברגליים עקומות ובקופסאות שלא נסגרות, וקורא לה האוצר שלו? ומה נשאר לו אחרי שכל הנגרייה נשרפה? ידעני מגלה מה הוא יודע היום שלא ידע לפני המבחן, וחוזר הביתה עם אוצר קטן משלו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch07": {
+    "he": {
+      "hook": "ידעני בטוח שמעכשיו הוא כבר לא ייכשל אף פעם.\nאבא לוקח אותו מוקדם בבוקר למסלול ריצה מלא בגדרות לבנות, ומגלה לו מה עושים כשנופלים.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 7: מרוץ המשוכות\nידעני בטוח שמעכשיו הוא כבר לא ייכשל אף פעם. אבא לוקח אותו מוקדם בבוקר למסלול ריצה מלא בגדרות לבנות, ומגלה לו מה עושים כשנופלים. וביום חמישי ידעני מרים את היד, ומבקש דבר שאף אחד בכיתה לא ציפה לו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch08": {
+    "he": {
+      "hook": "על הגג, מתחת לכוכב הראשון, סבא מוציא דף משבצות ומפתיע את ידעני: החלום שלך קטן מדי.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 8: השמיים הם הגבול\nעל הגג, מתחת לכוכב הראשון, סבא מוציא דף משבצות ומפתיע את ידעני: החלום שלך קטן מדי. למה ההתחלה תמיד איטית, מי צייר לנו את המשבצות, ומה ידעני באמת רוצה להיות כשיגדל?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch09": {
+    "he": {
+      "hook": "רבי שמחה מניח סוכריית טופי על כל שולחן ויוצא מהכיתה.\nמי שיחכה ולא ייגע בה, יקבל שתיים.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 9: הסוכרייה שעל השולחן\nרבי שמחה מניח סוכריית טופי על כל שולחן ויוצא מהכיתה. מי שיחכה ולא ייגע בה, יקבל שתיים. ידעני מגלה איך מחכים בלי להשתגע, ומה הקשר בין הסוכרייה לבין הכדור שמחכה לו כל יום בחצר.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch10": {
+    "he": {
+      "hook": "שלוימי תופף על סיר, גדי איחר, וירד גשם.\nידעני בטוח שזה באמת לא תלוי בו.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 10: זה לא הם, זה אני\nשלוימי תופף על סיר, גדי איחר, וירד גשם. ידעני בטוח שזה באמת לא תלוי בו. רבי שמחה מספר לו סיפור על עצמו, מהשנה הראשונה שלו בתור מלמד, וידעני חוזר הביתה עם משפט אחד חדש ועם מטרייה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch11": {
+    "he": {
+      "hook": "אבא פורש על הרצפה גליל נייר ענקי ומוציא מחשבון.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 11: המפה והלווייתן\nאבא פורש על הרצפה גליל נייר ענקי ומוציא מחשבון. איך מחלקים חלום גבוה לתחנות, כמה משניות צריך ללמוד כל יום, ומה אוכל הלווייתן הכחול, החיה הכי גדולה בעולם, כדי להיות ענק כזה?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch12": {
+    "he": {
+      "hook": "ידעני יודע בדיוק מה צריך לעשות, ובכל זאת הוא דוחה למחר.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 12: לוח השעם\nידעני יודע בדיוק מה צריך לעשות, ובכל זאת הוא דוחה למחר. סבא ואבא לוקחים אותו לנסיעה קצרה, וחוזרים עם לוח שעם, קופסת נעצים ושלוש שאלות לפני השינה. ומה עושים כשפתאום בא פחד?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch13": {
+    "he": {
+      "hook": "אחרי שבועיים של מחלה יש לידעני חוב גדול של משניות, וחמש שיטות שהמציא ולא עבדו.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 13: מי שכבר הלך בדרך\nאחרי שבועיים של מחלה יש לידעני חוב גדול של משניות, וחמש שיטות שהמציא ולא עבדו. סבא שואל למה להמציא את הגלגל מחדש, ורבי שמחה שולח אותו אל אלחנן, בחור שכבר סיים את כל ששת הסדרים. וגדי מספר שהוא עובר לעיר אחרת.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch14": {
+    "he": {
+      "hook": "גדי נסע, מסכת כלאים קשה מדי, וידעני תקוע ולבד.\nעל הגג, מתחת לכוכבים, סבא מגלה לו את הסוד שהוא שמר לסוף, הגדול מכולם.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 14: הפינה השקטה\nגדי נסע, מסכת כלאים קשה מדי, וידעני תקוע ולבד. על הגג, מתחת לכוכבים, סבא מגלה לו את הסוד שהוא שמר לסוף, הגדול מכולם. ולמחרת בערב, מישהו דופק על הדלת.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "dream-ch15": {
+    "he": {
+      "hook": "עברו שלוש שנים, ועל המפה נשארה משבצת אחת לבנה.\nבערב הבר מצווה בית הכנסת מלא, וכולם שם.",
+      "caption": "סיפור בהמשכים לילדים ✨\nידעני והחלום הגדול, פרק 15: הסיום\nעברו שלוש שנים, ועל המפה נשארה משבצת אחת לבנה. בערב הבר מצווה בית הכנסת מלא, וכולם שם. ידעני קורא את המשנה האחרונה, וכותב בפנקס את הסוד השלושה עשר. ובסוף הפרק מחכה לכם הפנקס של ידעני, להדפסה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "ידעני והחלום הגדול"
+    }
+  },
+  "diamond-island-ch01": {
+    "he": {
+      "hook": "משפחתו הענייה של משה מתמודדת עם עוד לילה קשה, ומשה מחליט שמחר הכול עומד להשתנות.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 1: משפחה בצריף הקר\nמשפחתו הענייה של משה מתמודדת עם עוד לילה קשה, ומשה מחליט שמחר הכול עומד להשתנות.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe's poor family faces yet another hard night, and Moshe decides tomorrow, everything is going to change.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 1: A Family in the Cold Hut\nMoshe's poor family faces yet another hard night, and Moshe decides tomorrow, everything is going to change.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch02": {
+    "he": {
+      "hook": "משה מחפש עבודה בשוק הסואן, ופתאום שומע שמועה מוזרה שתשנה לו את החיים.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 2: יום בשוק\nמשה מחפש עבודה בשוק הסואן, ופתאום שומע שמועה מוזרה שתשנה לו את החיים.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe searches for work in the bustling market, and suddenly overhears a strange rumor that will change his life.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 2: A Day at the Market\nMoshe searches for work in the bustling market, and suddenly overhears a strange rumor that will change his life.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch03": {
+    "he": {
+      "hook": "אי רחוק, שכולו עשוי יהלומים?\nספינה אחת בלבד מפליגה אליו, והיא יוצאת לדרך כבר מחר.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 3: השמועה על אי היהלומים\nאי רחוק, שכולו עשוי יהלומים? ספינה אחת בלבד מפליגה אליו, והיא יוצאת לדרך כבר מחר.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "A faraway island, made entirely of diamonds?\nOnly one ship sails there, and it leaves tomorrow.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 3: The Rumor About Diamond Island\nA faraway island, made entirely of diamonds? Only one ship sails there, and it leaves tomorrow.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch04": {
+    "he": {
+      "hook": "משה נפרד ביד כבדה ממשפחתו, ויוצא להרפתקה הגדולה של חייו.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 4: הדרך לנמל\nמשה נפרד ביד כבדה ממשפחתו, ויוצא להרפתקה הגדולה של חייו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe says a heavy goodbye to his family, and sets off on the greatest adventure of his life.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 4: The Road to the Harbor\nMoshe says a heavy goodbye to his family, and sets off on the greatest adventure of his life.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch05": {
+    "he": {
+      "hook": "חודשיים בלב ים, גלים, מחלת ים, וציפייה ענקית לרגע שבו סוף־סוף יראה את האי.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 5: ההפלגה הארוכה\nחודשיים בלב ים, גלים, מחלת ים, וציפייה ענקית לרגע שבו סוף־סוף יראה את האי.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Two months at sea, waves, seasickness, and huge anticipation for the moment he'll finally see the island.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 5: The Long Voyage\nTwo months at sea, waves, seasickness, and huge anticipation for the moment he'll finally see the island.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch06": {
+    "he": {
+      "hook": "החוף כולו נוצץ באלפי יהלומים אמיתיים!\nאבל משה עומד לגלות שהוא לגמרי לבד באי.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 6: חוף היהלומים\nהחוף כולו נוצץ באלפי יהלומים אמיתיים! אבל משה עומד לגלות שהוא לגמרי לבד באי.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "The beach sparkles with thousands of real diamonds!\nBut Moshe is about to discover he's completely alone on the island.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 6: Diamond Beach\nThe beach sparkles with thousands of real diamonds! But Moshe is about to discover he's completely alone on the island.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch07": {
+    "he": {
+      "hook": "מעבר לג'ונגל הסבוך מחכה הפתעה גדולה: כפר שלם, עם רחוב מרוצף ביהלומים.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 7: אל תוך הג'ונגל\nמעבר לג'ונגל הסבוך מחכה הפתעה גדולה: כפר שלם, עם רחוב מרוצף ביהלומים.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Beyond the tangled jungle waits a big surprise: a whole village, with a street paved in diamonds.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 7: Into the Jungle\nBeyond the tangled jungle waits a big surprise: a whole village, with a street paved in diamonds.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch08": {
+    "he": {
+      "hook": "משה מגלה משהו מוזר מאוד: באי הזה, יהלומים לא שווים כלום.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 8: מסעדת גפילטע פיש\nמשה מגלה משהו מוזר מאוד: באי הזה, יהלומים לא שווים כלום.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe discovers something very strange: on this island, diamonds are worth nothing at all.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 8: The Gefilte Fish Restaurant\nMoshe discovers something very strange: on this island, diamonds are worth nothing at all.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch09": {
+    "he": {
+      "hook": "שטיפת כלים רגילה הופכת פתאום למופע שכולם עוצרים כדי לצפות בו.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 9: כשהמטבח הופך לבמה\nשטיפת כלים רגילה הופכת פתאום למופע שכולם עוצרים כדי לצפות בו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Ordinary dishwashing suddenly turns into a show everyone stops to watch.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 9: When the Kitchen Becomes a Stage\nOrdinary dishwashing suddenly turns into a show everyone stops to watch.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch10": {
+    "he": {
+      "hook": "אמרגן מפורסם מציע למשה הצעה שתשנה הכול.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 10: כששטיפת כלים הופכת למופע מצליח\nאמרגן מפורסם מציע למשה הצעה שתשנה הכול.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "A famous promoter offers Moshe a deal that will change everything.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 10: When Dishwashing Becomes a Hit Show\nA famous promoter offers Moshe a deal that will change everything.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch11": {
+    "he": {
+      "hook": "משה הופך לכוכב הגדול של האי, אבל לבו נמשך הביתה, אל מי שהכי אוהב.",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 11: חצי שנה של הצלחה, ורגע אחד של געגוע\nמשה הופך לכוכב הגדול של האי, אבל לבו נמשך הביתה, אל מי שהכי אוהב.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe becomes the island's biggest star, but his heart is pulled home, to the one he loves most.",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 11: Six Months of Success, and One Moment of Longing\nMoshe becomes the island's biggest star, but his heart is pulled home, to the one he loves most.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "diamond-island-ch12": {
+    "he": {
+      "hook": "משה חוזר סוף־סוף הביתה.\nאבל האם הביא איתו את הדבר הכי חשוב באמת?",
+      "caption": "סיפור בהמשכים לילדים ✨\nאי היהלומים, פרק 12: הפרידה מהאי\nמשה חוזר סוף־סוף הביתה. אבל האם הביא איתו את הדבר הכי חשוב באמת?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "אי היהלומים"
+    },
+    "en": {
+      "hook": "Moshe finally returns home.\nBut did he bring back the thing that truly matters most?",
+      "caption": "A story in chapters for kids ✨\nDiamond Island, Chapter 12: Farewell to the Island\nMoshe finally returns home. But did he bring back the thing that truly matters most?\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Diamond Island"
+    }
+  },
+  "hidden-power-ch01": {
+    "he": {
+      "hook": "משה וצילה חיכו שנים לילד, והרופאים אמרו שזה לא יקרה.\nהם לא הפסיקו להתפלל, ויום אחד נולד להם בן: אמיצור, שכולם קוראים לו אמיץ.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 1: הילד שחיכו לו\nמשה וצילה חיכו שנים לילד, והרופאים אמרו שזה לא יקרה. הם לא הפסיקו להתפלל, ויום אחד נולד להם בן: אמיצור, שכולם קוראים לו אמיץ. הוא נראה כמו כל תינוק, אבל בגוף הקטן שלו מסתתר סוד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "Moshe and Tzila waited years for a child, and the doctors said it would never happen.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 1: The Child They Waited For\nMoshe and Tzila waited years for a child, and the doctors said it would never happen. They never stopped davening, and one day a son was born to them: Amitzur, whom everyone calls Amitz. He looks like any other baby, but a secret is hiding inside his little body.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch02": {
+    "he": {
+      "hook": "רעשן ממתכת מתעקם לגמרי, ונשכן מגומי קשה חוזר עם ביס חסר.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 2: הצעצוע המוזר\nרעשן ממתכת מתעקם לגמרי, ונשכן מגומי קשה חוזר עם ביס חסר. המוכר בחנות לא מבין איך זה קרה, ומשה וצילה מתחילים לחשוד: שני הצעצועים התקלקלו בדיוק אחרי שאמיץ שיחק בהם.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "A metal rattle gets completely bent, and a hard rubber teething ring comes back with a bite missing.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 2: The Strange Toy\nA metal rattle gets completely bent, and a hard rubber teething ring comes back with a bite missing. The shopkeeper can't understand how it happened, and Moshe and Tzila begin to wonder: both toys were ruined right after Amitz played with them.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch03": {
+    "he": {
+      "hook": "אמיץ יוצא מהלול דרך סורגי מתכת עקומים, וההורים לוקחים אותו לד\"ר ולדימיר, רופא ילדים ידוע.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 3: לוקחים את אמיץ לרופא\nאמיץ יוצא מהלול דרך סורגי מתכת עקומים, וההורים לוקחים אותו לד\"ר ולדימיר, רופא ילדים ידוע. הבדיקה מסתיימת במקלון שבור, בכלי מתכת מעוקם וברופא כועס אחד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "Amitz gets out of his playpen through bent metal bars, and his parents take him to Doctor Vladimir, a well-known children's doctor.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 3: Taking Amitz to the Doctor\nAmitz gets out of his playpen through bent metal bars, and his parents take him to Doctor Vladimir, a well-known children's doctor. The checkup ends with a snapped wooden stick, a bent metal instrument and one very angry doctor.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch04": {
+    "he": {
+      "hook": "אמיץ גדל, ורק רוצה לשחק כמו כולם.\nאבל טפיחה על הכתף מעיפה את יוסי לערמת חול, בעיטה אחת שולחת את הכדור אל העננים, ועץ שלם שוקע באדמה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 4: הילד החזק בעולם\nאמיץ גדל, ורק רוצה לשחק כמו כולם. אבל טפיחה על הכתף מעיפה את יוסי לערמת חול, בעיטה אחת שולחת את הכדור אל העננים, ועץ שלם שוקע באדמה. ההורים מבינים שצריך למצוא מי שילמד אותו להיות עדין.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "Amitz grows up and only wants to play like everyone else.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 4: The Strongest Boy in the World\nAmitz grows up and only wants to play like everyone else. But a pat on the shoulder sends Yossi flying onto a pile of sand, one kick sends the ball up into the clouds, and a whole tree sinks into the ground. His parents understand they must find someone to teach him to be gentle.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch05": {
+    "he": {
+      "hook": "משה וצילה מוצאים מאמנת מיוחדת, גברת רחל, והיא נותנת לאמיץ משימות שנשמעות קלות: להחזיק ביצה, להרים כוס מים, לפתוח דלת.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 5: ללמוד להיות עדין\nמשה וצילה מוצאים מאמנת מיוחדת, גברת רחל, והיא נותנת לאמיץ משימות שנשמעות קלות: להחזיק ביצה, להרים כוס מים, לפתוח דלת. אחרי הרבה ביצים שבורות אמיץ לומד להיות עדין, עד כדי כך שהוא שוכח שיש לו כוח מיוחד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "Moshe and Tzila find a special trainer, Mrs.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 5: Learning to Be Gentle\nMoshe and Tzila find a special trainer, Mrs. Rachel, and she gives Amitz tasks that sound easy: hold an egg, lift a cup of water, open a door. After a lot of broken eggs Amitz learns to be gentle, so gentle that he forgets he has a special power at all.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch06": {
+    "he": {
+      "hook": "אמיץ כבר בן שמונה עשרה, בחור רגיל לגמרי.\nיום אחד האדמה רועדת, בית קורס, ומשפחה אחת מגלה שהבן שלה, חיים, נשאר במקלט שמתחת להריסות.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 6: האדמה רועדת\nאמיץ כבר בן שמונה עשרה, בחור רגיל לגמרי. יום אחד האדמה רועדת, בית קורס, ומשפחה אחת מגלה שהבן שלה, חיים, נשאר במקלט שמתחת להריסות. אמיץ מביט בידיים שלו ונזכר בילד שהיה פעם.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "Amitz is eighteen now, a perfectly ordinary young man.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 6: The Ground Shakes\nAmitz is eighteen now, a perfectly ordinary young man. One day the ground shakes, a house collapses, and one family discovers that their son Chaim is still in the shelter under the rubble. Amitz looks at his hands and remembers the boy he used to be.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch07": {
+    "he": {
+      "hook": "מול עיני השכנים הנדהמים אמיץ מרים קורת בטון ענקית ומפנה את הדרך למקלט.\nהוא משלשל חבל לחיים, מושך, והילד עף החוצה כמעט כמו טיל.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 7: הכוח חוזר\nמול עיני השכנים הנדהמים אמיץ מרים קורת בטון ענקית ומפנה את הדרך למקלט. הוא משלשל חבל לחיים, מושך, והילד עף החוצה כמעט כמו טיל. אבל ההפתעה הגדולה ביותר עדיין לפנינו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    },
+    "en": {
+      "hook": "In front of the astonished neighbors Amitz lifts a huge concrete beam and clears the way to the shelter.",
+      "caption": "A story in chapters for kids ✨\nThe Hidden Power, Chapter 7: The Power Returns\nIn front of the astonished neighbors Amitz lifts a huge concrete beam and clears the way to the shelter. He lowers a rope to Chaim, pulls, and the boy flies out almost like a rocket. But the biggest surprise is still ahead.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Hidden Power"
+    }
+  },
+  "hidden-power-ch08": {
+    "he": {
+      "hook": "אמיץ נולד עם כוח עצום בידיים. אבל מה אם גם לכם יש כוח נסתר, כוח עצום שאתם אפילו לא יודעים עליו?\nלא בידיים, אלא בפה: כוח הדיבור והתפילה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהכוח הנסתר, פרק 8: הכוח שנמצא אצל כולנו\nאמיץ נולד עם כוח עצום בידיים. אבל מה אם גם לכם יש כוח נסתר, כוח עצום שאתם אפילו לא יודעים עליו? לא בידיים, אלא בפה: כוח הדיבור והתפילה. מה מלמדת אותנו התולעת הקטנה, ואיך שומרים על הכוח הזה ומשתמשים בו לדברים טובים?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "הכוח הנסתר"
+    }
+  },
+  "lazy-sleeper-ch01": {
+    "he": {
+      "hook": "יעקב האיכר קם כל בוקר לפני התרנגולים, ואילו הבן שלו, ברוך, היה זוכה במקום הראשון בתחרות עולמית בעצלנות.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהעצלן שרצה רק לישון, פרק 1: ברוך העצלן\nיעקב האיכר קם כל בוקר לפני התרנגולים, ואילו הבן שלו, ברוך, היה זוכה במקום הראשון בתחרות עולמית בעצלנות. ערב אחד יעקב אומר לו שמחר הם צריכים לדבר על משהו חשוב מאוד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "העצלן שרצה רק לישון"
+    },
+    "en": {
+      "hook": "Yaakov the farmer gets up every morning before the roosters…",
+      "caption": "A story in chapters for kids ✨\nThe Lazy Boy Who Only Wanted to Sleep, Chapter 1: Baruch the Lazy One\nYaakov the farmer gets up every morning before the roosters, while his son Baruch would win first place in a world championship of laziness. One evening Yaakov tells him that tomorrow they need to talk about something very important.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Lazy Boy Who Only Wanted to Sleep"
+    }
+  },
+  "lazy-sleeper-ch02": {
+    "he": {
+      "hook": "יעקב מציע לברוך עסקה: השדה והרווחים יהיו שלו.\nיש רק דבר אחד קטן, הוא יצטרך לעבוד.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהעצלן שרצה רק לישון, פרק 2: העסקה הגדולה\nיעקב מציע לברוך עסקה: השדה והרווחים יהיו שלו. יש רק דבר אחד קטן, הוא יצטרך לעבוד. ברוך חורש, זורע, משקה ומתלונן, עד שהשדה כולו הופך לים זהוב.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "העצלן שרצה רק לישון"
+    },
+    "en": {
+      "hook": "Yaakov offers Baruch a deal: the field and everything it earns will be his.\nThere's just one small thing - he will have to work.",
+      "caption": "A story in chapters for kids ✨\nThe Lazy Boy Who Only Wanted to Sleep, Chapter 2: The Big Deal\nYaakov offers Baruch a deal: the field and everything it earns will be his. There's just one small thing - he will have to work. Baruch plows, plants, waters and complains, until the whole field turns into a golden sea.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Lazy Boy Who Only Wanted to Sleep"
+    }
+  },
+  "lazy-sleeper-ch03": {
+    "he": {
+      "hook": "הגיע היום הגדול, ונשאר רק לקצור.\nאבל ברוך שוכב במיטה ומודיע שהוא גמר עם השדה: אם החיטים רוצות להיקצר, שיקצרו את עצמן לבד.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהעצלן שרצה רק לישון, פרק 3: המאמץ האחרון\nהגיע היום הגדול, ונשאר רק לקצור. אבל ברוך שוכב במיטה ומודיע שהוא גמר עם השדה: אם החיטים רוצות להיקצר, שיקצרו את עצמן לבד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "העצלן שרצה רק לישון"
+    },
+    "en": {
+      "hook": "The big day is here, and all that's left is the harvest.",
+      "caption": "A story in chapters for kids ✨\nThe Lazy Boy Who Only Wanted to Sleep, Chapter 3: The Last Effort\nThe big day is here, and all that's left is the harvest. But Baruch lies in bed and announces that he is done with the field: if the wheat wants to be harvested, let it harvest itself.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Lazy Boy Who Only Wanted to Sleep"
+    }
+  },
+  "lazy-sleeper-ch04": {
+    "he": {
+      "hook": "יעקב יוצא לבדו לשדה, קוצר, אוסף ומוכר, וחוזר עם שק מלא מטבעות.\nומה עם ברוך, שעבד כל השנה?",
+      "caption": "סיפור בהמשכים לילדים ✨\nהעצלן שרצה רק לישון, פרק 4: הקציר שלא נקצר\nיעקב יוצא לבדו לשדה, קוצר, אוסף ומוכר, וחוזר עם שק מלא מטבעות. ומה עם ברוך, שעבד כל השנה? סוף הסיפור והנמשל: מה צריך לעשות כדי לא להפסיד את כל מה שלמדנו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "העצלן שרצה רק לישון"
+    },
+    "en": {
+      "hook": "Yaakov goes out to the field alone, harvests, gathers and sells, and comes back with a sack full of coins.",
+      "caption": "A story in chapters for kids ✨\nThe Lazy Boy Who Only Wanted to Sleep, Chapter 4: The Harvest That Was Not Harvested\nYaakov goes out to the field alone, harvests, gathers and sells, and comes back with a sack full of coins. And what about Baruch, who worked all year? The end of the story and its lesson: what we need to do so we don't lose everything we learned.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Lazy Boy Who Only Wanted to Sleep"
+    }
+  },
+  "wondrous-map-ch01": {
+    "he": {
+      "hook": "למלך טוב הלב יש ארמון, גנים ואוצרות, ורק דבר אחד חסר לו.\nהרופאים שמגיעים לעזור מביאים איתם עצות מוזרות מאוד, ושום דבר לא עובד.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 1: המלך שהיה לו הכול (חוץ מדבר אחד)\nלמלך טוב הלב יש ארמון, גנים ואוצרות, ורק דבר אחד חסר לו. הרופאים שמגיעים לעזור מביאים איתם עצות מוזרות מאוד, ושום דבר לא עובד.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "The kindhearted king has a palace, gardens, and treasures, and only one thing is missing.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 1: The King Who Had Everything (Except One Thing)\nThe kindhearted king has a palace, gardens, and treasures, and only one thing is missing. The doctors who come to help bring some very strange advice, and nothing works.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch02": {
+    "he": {
+      "hook": "עני עייף ורעב עומד בשער הארמון, והשומרים רוצים לגרש אותו.\nהמלך מחליט אחרת, והאורח נפרד ממנו בברכה שהמלך עוד לא יודע כמה היא שווה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 2: האורח שלא היה אמור להיכנס\nעני עייף ורעב עומד בשער הארמון, והשומרים רוצים לגרש אותו. המלך מחליט אחרת, והאורח נפרד ממנו בברכה שהמלך עוד לא יודע כמה היא שווה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "A tired, hungry poor man stands at the palace gate, and the guards want to send him away.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 2: The Guest Who Wasn't Supposed to Come In\nA tired, hungry poor man stands at the palace gate, and the guards want to send him away. The king decides otherwise, and the guest leaves him with a blessing the king doesn't yet know the worth of.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch03": {
+    "he": {
+      "hook": "שמחה גדולה בארמון: למלך נולד בן, ושמו פרדינן.\nילד סקרן ותמים שמשחק בקוביות על מדרגות כיסא המלכות ושואל שאלות על הכול.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 3: פרדינן\nשמחה גדולה בארמון: למלך נולד בן, ושמו פרדינן. ילד סקרן ותמים שמשחק בקוביות על מדרגות כיסא המלכות ושואל שאלות על הכול.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "Great joy in the palace: the king has a son, and his name is Ferdinand.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 3: Ferdinand\nGreat joy in the palace: the king has a son, and his name is Ferdinand. A curious, innocent boy who plays with blocks on the steps of the throne and asks questions about everything.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch04": {
+    "he": {
+      "hook": "המלך יודע כמה זהב יש באוצר וכמה חיילים יש בצבא, אבל הוא לא יודע איך הממלכה שלו באמת נראית.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 4: ממלכה בלי תמונה ברורה\nהמלך יודע כמה זהב יש באוצר וכמה חיילים יש בצבא, אבל הוא לא יודע איך הממלכה שלו באמת נראית. ואיך מגינים על ממלכה כשלא יודעים איפה הנהר הצפוני?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "The king knows how much gold is in the treasury and how many soldiers are in the army…",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 4: A Kingdom Without a Clear Picture\nThe king knows how much gold is in the treasury and how many soldiers are in the army, but he doesn't know what his kingdom really looks like. And how do you protect a kingdom when you don't know where the northern river is?\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch05": {
+    "he": {
+      "hook": "היועץ הזקן, שכמעט אף פעם לא מדבר, קם ומציע רעיון אחד: מפה.\nשמונה שנים של מדידות בהרים ובנהרות, עד שהמפה הגדולה נתלית מאחורי כס המלכות.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 5: הרעיון המבריק\nהיועץ הזקן, שכמעט אף פעם לא מדבר, קם ומציע רעיון אחד: מפה. שמונה שנים של מדידות בהרים ובנהרות, עד שהמפה הגדולה נתלית מאחורי כס המלכות.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "The old adviser, who almost never speaks, stands up and offers one idea: a map.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 5: The Brilliant Idea\nThe old adviser, who almost never speaks, stands up and offers one idea: a map. Eight years of measuring mountains and rivers, until the great map is hung behind the royal throne.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch06": {
+    "he": {
+      "hook": "שליח פורץ לאולם, המלך והשרים ממהרים לחדר המלחמה, ופרדינן נשאר לבד עם הצבעים שלו.\nהוא מחפש דף לצייר עליו, ואז מרים את הראש.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 6: משחק קטן, בעיה גדולה\nשליח פורץ לאולם, המלך והשרים ממהרים לחדר המלחמה, ופרדינן נשאר לבד עם הצבעים שלו. הוא מחפש דף לצייר עליו, ואז מרים את הראש.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "A messenger bursts into the hall, the king and the ministers hurry to the war room, and Ferdinand is left alone with his colors.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 6: A Small Game, a Big Problem\nA messenger bursts into the hall, the king and the ministers hurry to the war room, and Ferdinand is left alone with his colors. He looks for a sheet of paper to draw on, and then he lifts his head.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch07": {
+    "he": {
+      "hook": "פרדינן מצייר על הצד הריק של המפה אדם עם כובע גדול, ואחר כך עולה לו רעיון חדש: להכין ממנה פאזל.\nובדיוק אז נשמעים צעדים במסדרון.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 7: המשחק שהסתבך\nפרדינן מצייר על הצד הריק של המפה אדם עם כובע גדול, ואחר כך עולה לו רעיון חדש: להכין ממנה פאזל. ובדיוק אז נשמעים צעדים במסדרון.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "On the empty side of the map, Ferdinand draws a man with a big hat, and then he gets a new idea: to make a puzzle out of it.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 7: The Game That Got Complicated\nOn the empty side of the map, Ferdinand draws a man with a big hat, and then he gets a new idea: to make a puzzle out of it. And just then, footsteps are heard in the hallway.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch08": {
+    "he": {
+      "hook": "המלך חוזר וצריך את המפה מיד, אבל הקיר ריק, ועל הרצפה פזורות עשרות חתיכות קטנות.\nאיך אפשר לחבר מפה שבה הכול נראה אותו דבר?",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 8: איפה המפה?\nהמלך חוזר וצריך את המפה מיד, אבל הקיר ריק, ועל הרצפה פזורות עשרות חתיכות קטנות. איך אפשר לחבר מפה שבה הכול נראה אותו דבר?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "The king comes back and needs the map right away, but the wall is empty, and dozens of little pieces are scattered on the floor.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 8: Where Is the Map?\nThe king comes back and needs the map right away, but the wall is empty, and dozens of little pieces are scattered on the floor. How can you put together a map where everything looks the same?\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch09": {
+    "he": {
+      "hook": "המלך והיועצים יושבים בלי פתרון, ואז נשמעת דפיקה קלה בדלת.\nפרדינן נכנס עם יריעה מגולגלת ביד, וסוד קטן שמסתתר בצד השני שלה.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 9: הפתרון המפתיע\nהמלך והיועצים יושבים בלי פתרון, ואז נשמעת דפיקה קלה בדלת. פרדינן נכנס עם יריעה מגולגלת ביד, וסוד קטן שמסתתר בצד השני שלה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "The king and his advisers sit without a solution, and then there's a light knock at the door.",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 9: The Surprising Solution\nThe king and his advisers sit without a solution, and then there's a light knock at the door. Ferdinand comes in with a rolled-up sheet in his hand, and a little secret hiding on its other side.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "wondrous-map-ch10": {
+    "he": {
+      "hook": "מה הסיפור על המלך, על המפה ועל פרדינן מלמד אותנו?\nהמשל והנמשל: איך מתקנים עולם שלם, ומאיפה מתחילים.",
+      "caption": "סיפור בהמשכים לילדים ✨\nהמפה המופלאה, פרק 10: איך מתקנים את העולם?\nמה הסיפור על המלך, על המפה ועל פרדינן מלמד אותנו? המשל והנמשל: איך מתקנים עולם שלם, ומאיפה מתחילים.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "המפה המופלאה"
+    },
+    "en": {
+      "hook": "What does the story of the king, the map, and Ferdinand teach us?",
+      "caption": "A story in chapters for kids ✨\nThe Wondrous Map, Chapter 10: How Do You Fix the World?\nWhat does the story of the king, the map, and Ferdinand teach us? The parable and its meaning: how to fix a whole world, and where to begin.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "The Wondrous Map"
+    }
+  },
+  "bracha-when-tasting": {
+    "he": {
+      "hook": "אמא מבקשת מידעני לטעום מהמרק של שבת ולבדוק אם חסר מלח, ובדיוק אז הרב דופק בדלת.\nצריך לברך על טעימה?",
+      "caption": "הקלטה לילדים על ברכות ✨\nמה מברכים כשרק טועמים?\nאמא מבקשת מידעני לטעום מהמרק של שבת ולבדוק אם חסר מלח, ובדיוק אז הרב דופק בדלת. צריך לברך על טעימה? מה עושים כשרוצים גם לטעום וגם לבלוע, ומה מברכים כשאוכלים או שותים רק כדי לבלוע משהו שנתקע בגרון?\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "Ima asks Yedani to taste the Shabbos soup and check if it needs salt, and right then the Rav knocks on the door.",
+      "caption": "A listen for kids about brachot ✨\nWhat Bracha Do We Make When We Only Taste?\nIma asks Yedani to taste the Shabbos soup and check if it needs salt, and right then the Rav knocks on the door. Do we make a bracha on a taste? What do we do when we want to taste and swallow, too, and what bracha do we make when we eat or drink only to help something that got stuck in our throat go down?\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
+  },
+  "bracha-on-lemon": {
+    "he": {
+      "hook": "ידעני פתח דוכן ליד הבית, ובינתיים הקונה היחיד הוא הוא עצמו.",
+      "caption": "הקלטה לילדים על ברכות ✨\nמה מברכים על לימון?\nידעני פתח דוכן ליד הבית, ובינתיים הקונה היחיד הוא הוא עצמו. כשהרב עובר שם, ידעני שואל: מה מברכים על לימון, ומה משתנה כשמפזרים עליו סוכר? וגם: מה מברכים על פופקורן ועל בננה, ומה עושים כשלא זוכרים אם בירכנו.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "Yedani opened a stand next to his house, and so far the only customer is Yedani himself.",
+      "caption": "A listen for kids about brachot ✨\nWhat Bracha Do We Make on a Lemon?\nYedani opened a stand next to his house, and so far the only customer is Yedani himself. When the Rav walks by, Yedani asks: what bracha do we make on a lemon, and what changes when we sprinkle sugar on it? Also: the bracha on popcorn and on a banana, and what to do when we can't remember if we made a bracha.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
+  },
+  "bracha-from-another": {
+    "he": {
+      "hook": "במסיבה בכיתה ידעני שומע את שמוליק מברך על העוגייה שלו, וחושב שעכשיו הוא יכול לאכול בלי לברך.",
+      "caption": "הקלטה לילדים על ברכות ✨\nאיך אפשר לצאת ידי חובה בברכה של חבר?\nבמסיבה בכיתה ידעני שומע את שמוליק מברך על העוגייה שלו, וחושב שעכשיו הוא יכול לאכול בלי לברך. הרב עוצר אותו רגע לפני הביס ומסביר: מתי יוצאים ידי חובה בברכה של מישהו אחר, אילו ארבעה פרטים צריך להכיר, ומה מיוחד בברכה אחרונה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "At a class party Yedani hears Shmulik make a bracha on his cookie, and thinks that now he can eat without a bracha of his own.",
+      "caption": "A listen for kids about brachot ✨\nCan a Friend's Bracha Count for Me?\nAt a class party Yedani hears Shmulik make a bracha on his cookie, and thinks that now he can eat without a bracha of his own. The Rav stops him just before the bite and explains: when does someone else's bracha count for us, the four details we need to know, and what is special about the bracha after eating.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
+  },
+  "shomea-keoneh": {
+    "he": {
+      "hook": "בהפסקה שמוליק מברך על העוגיות ומוציא את ידעני ידי חובה, ואז ידעני מגלה בעוגייה נקודות כהות ומתחרט.\nמותר לו לא לאכול?",
+      "caption": "הקלטה לילדים על ברכות ✨\nשומע כעונה\nבהפסקה שמוליק מברך על העוגיות ומוציא את ידעני ידי חובה, ואז ידעני מגלה בעוגייה נקודות כהות ומתחרט. מותר לו לא לאכול? הרב מסביר מה פירוש 'שומע כעונה', מתי זו ברכה לבטלה, ומה עושים כששוכחים בברכה את המילים 'מלך העולם'.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "At recess Shmulik makes a bracha on the cookies for Yedani, too, and then Yedani finds dark dots in his cookie and changes his mind.",
+      "caption": "A listen for kids about brachot ✨\nShomea Ke'oneh: One Who Hears Is Like One Who Says\nAt recess Shmulik makes a bracha on the cookies for Yedani, too, and then Yedani finds dark dots in his cookie and changes his mind. May he decide not to eat? The Rav explains what 'Shomea ke'oneh' means, when a bracha is said for nothing, and what to do when we leave out the words 'Melech ha'olam'.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
+  },
+  "parasha-vayishlach": {
+    "he": {
+      "hook": "יעקב חוזר לארץ ישראל ונערך לפגישה עם עשו: תפילה, הכנה למלחמה ומתנות.",
+      "caption": "מה בפרשת השבוע? ✨\nפרשת וישלח\nיעקב חוזר לארץ ישראל ונערך לפגישה עם עשו: תפילה, הכנה למלחמה ומתנות. הפגישה שמסתיימת בחיבוק, המעשה בשכם, השם החדש ישראל, ופטירת רחל בדרך אפרתה.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "Yaakov returns to Eretz Yisrael and prepares to meet Esav: prayer, getting ready for war, and gifts.",
+      "caption": "What's in this week's parsha? ✨\nParashat Vayishlach\nYaakov returns to Eretz Yisrael and prepares to meet Esav: prayer, getting ready for war, and gifts. The meeting that ends in a hug, what happened in Shechem, the new name Yisrael, and the passing of Rachel on the way to Efras.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
+  },
+  "parasha-vayeshev": {
+    "he": {
+      "hook": "יוסף וכתונת הפסים, החלומות וקנאת האחים, המכירה למצרים, הניסיון בבית פוטיפר, ובית הסוהר עם שר המשקים ושר האופים.",
+      "caption": "מה בפרשת השבוע? ✨\nפרשת וישב\nיוסף וכתונת הפסים, החלומות וקנאת האחים, המכירה למצרים, הניסיון בבית פוטיפר, ובית הסוהר עם שר המשקים ושר האופים. ומה יוסף הצדיק מלמד אותנו על המבחן האמיתי של האדם.\n🎧 להאזנה, גם עם הילדים:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "להאזנה עם כל המשפחה"
+    },
+    "en": {
+      "hook": "Yosef and the striped coat, the dreams and the brothers' jealousy, the sale to Egypt, the test in Potifar's house…",
+      "caption": "What's in this week's parsha? ✨\nParashat Vayeshev\nYosef and the striped coat, the dreams and the brothers' jealousy, the sale to Egypt, the test in Potifar's house, and the prison with the chief wine butler and the chief baker. And what Yosef Hatzaddik teaches us about the real test of a person.\n🎧 Listen with the kids:\n{url}",
+      "popup": true,
+      "auto": true,
+      "pill": "Listen together as a family"
+    }
   }
 }

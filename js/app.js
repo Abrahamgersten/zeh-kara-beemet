@@ -2792,12 +2792,26 @@ function setupStoryShare() {
       window.zkbOpenQuiz(card, false);
       return;
     }
+    // Avraham 2026-12-09: on the site the invitation to share shows after every FIVE listens, not after each one (on
+    // the story pages that go out in WhatsApp it still shows after every listen: js/story.js). A joke keeps its own count.
+    if (!card.closest("#cat-jokes") && !zkbShareInviteDue()) return;
     const slug = btn.dataset.shareSlug;
     const titleEl = card.querySelector(".content-card__title");
     if (statuses[slug]) trackStatus(slug, "popup");
     window.ZkbShareSheet.invite({ title: titleEl ? titleEl.textContent : "", slug, status: appStatus(slug), track: (ev) => trackStatus(slug, ev),
       isStory: btn.dataset.shareKind !== "recording", onMessage: () => shareAsMessage(card, slug) });
   };
+
+  // one more finished listen on this phone; true on every fifth
+  function zkbShareInviteDue() {
+    try {
+      const n = (parseInt(localStorage.getItem("zkb_listens_done"), 10) || 0) + 1;
+      localStorage.setItem("zkb_listens_done", String(n));
+      return n % 5 === 0;
+    } catch (e) {
+      return false;
+    }
+  }
 
   async function shareAsMessage(card, slug) {
     const title = card && card.querySelector(".content-card__title") ? card.querySelector(".content-card__title").textContent : "";
@@ -2815,16 +2829,17 @@ function setupStoryShare() {
       window.open(whatsappUrl, "_blank", "noopener");
       return;
     }
-    // Avraham 2026-12-02: from his wife's phone the share sent only the picture, without the text and the link. Some
-    // Android phones drop the text when a file goes with it, so a message is the text alone (as iPhones always got);
-    // WhatsApp shows the episode's picture by itself, from the link.
-    for (const data of [{ text }]) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return; // closed the share menu
-      }
+    // the story's picture goes with the text again (Avraham 2026-12-09); a phone that loses the text when a file goes
+    // with it (his wife's, 2026-12-02) is switched to the text alone by one tap: js/share-sheet.js, shareMessage
+    if (window.ZkbShareSheet && window.ZkbShareSheet.shareMessage) {
+      window.ZkbShareSheet.shareMessage({ text, file: pictureFile(card, slug), url: whatsappUrl });
+      return;
+    }
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // closed the share menu
     }
     location.href = whatsappUrl;
   }

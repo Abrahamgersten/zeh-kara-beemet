@@ -59,6 +59,8 @@
     close: "סגירה",
     later: "אולי אחר כך",
     thanks: "תודה ששיתפתם! ❤️",
+    noText: "המלל והקישור לא הגיעו יחד עם התמונה?",
+    sendText: "לחצו כאן ונשלח אותם בלי התמונה",
     failed: "השיתוף לא נפתח. נסו ללחוץ שוב.",
     copyFailed: "לא הצלחנו להעתיק. זה המלל:",
     preview: (t) => `תמונת הסטטוס של ${t}`,
@@ -103,6 +105,8 @@
     close: "Fermer",
     later: "Peut-être plus tard",
     thanks: "Merci d'avoir partagé ! ❤️",
+    noText: "Le texte et le lien ne sont pas arrivés avec l'image ?",
+    sendText: "Touchez ici et nous les envoyons sans l'image",
     failed: "Le menu de partage ne s'est pas ouvert. Appuyez encore une fois.",
     copyFailed: "La copie n'a pas fonctionné. Voici le texte :",
     preview: (t) => `Image du statut : ${t}`,
@@ -161,8 +165,13 @@
   // Thursday and Friday the "מה בפרשה" banner video with its caption, the other days Bezalel's weekly trailer with the
   // caption of the listening bot (guest_status, migration 0028, written hourly by sync_recording.py). Hebrew only.
   // Nothing came back: the status picture of the story, as before.
+  // Avraham, 2026-12-09: "the share button always offers the story that is playing NOW, as a message and to status, with
+  // the text that fits a status". So the status is again the story's own picture and caption (every recording has them
+  // since that day: tools/fill_status_shares.py), and the weekly status stays with the bots. WEEKLY_STATUS = true brings
+  // the 18.11 behaviour back.
+  const WEEKLY_STATUS = false;
   let weekly = null;
-  if (document.documentElement.lang !== "en") {
+  if (WEEKLY_STATUS && document.documentElement.lang !== "en") {
     const key = "sb_publishable_AcpmlZnxKM4yJxr1OsoSjw_CG6Kt2pz";
     fetch("https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/guest_status", {
       method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: "{}",
@@ -593,6 +602,91 @@ ${text}`));
     }
   }
 
+  /* A message goes out with the story's picture AND the text with the link (Avraham, 2026-12-09: "do not forget to send
+     the story's picture, lately it does not send it"). On 2026-12-02 the picture was dropped because on his wife's phone
+     the text and the link were lost when a file went with them. Both now: the picture goes with the text, and after the
+     share a small bar asks whether the text arrived; one tap on it sends the text alone, and this phone is remembered
+     (zkb_share_text_only) so every later share from it is the text alone, where WhatsApp shows the picture from the link.
+     iPhones always get the text alone (WhatsApp there drops a text that comes with a file): the caller passes no file.
+     o = { text, file: File | Promise<File|null> | null, url: the wa.me address for a browser with no share menu } */
+  const TEXT_ONLY_KEY = "zkb_share_text_only";
+  function textOnlyPhone() {
+    try {
+      return localStorage.getItem(TEXT_ONLY_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  let fixBar = null;
+  function hideFixBar() {
+    if (fixBar) fixBar.remove();
+    fixBar = null;
+  }
+  function showFixBar(o) {
+    hideFixBar();
+    fixBar = document.createElement("div");
+    fixBar.setAttribute("role", "status");
+    fixBar.style.cssText = "position:fixed;inset-inline:12px;bottom:14px;z-index:2000;background:#23343a;color:#fffdf6;border-radius:18px;" +
+      "padding:14px 16px;box-shadow:0 14px 34px -12px rgba(7,34,41,.6);font:600 16px/1.45 Heebo,Arial,sans-serif;text-align:center";
+    const p = document.createElement("div");
+    p.textContent = T.noText;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = T.sendText;
+    b.style.cssText = "margin-top:10px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:#ffd28f;color:#23343a;font:800 16px Heebo,Arial,sans-serif;cursor:pointer";
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "×";
+    x.setAttribute("aria-label", T.close);
+    x.style.cssText = "position:absolute;top:4px;inset-inline-end:8px;width:36px;height:36px;border:0;background:none;color:#fffdf6;font-size:24px;cursor:pointer";
+    b.addEventListener("click", () => {
+      try {
+        localStorage.setItem(TEXT_ONLY_KEY, "1");
+      } catch (e) {
+        // private mode: only this share
+      }
+      hideFixBar();
+      shareMessage({ text: o.text, file: null, url: o.url });
+    });
+    x.addEventListener("click", hideFixBar);
+    fixBar.append(x, p, b);
+    document.body.appendChild(fixBar);
+    const mine = fixBar;
+    setTimeout(() => {
+      if (fixBar === mine) hideFixBar();
+    }, 45000);
+  }
+  async function shareMessage(o) {
+    if (typeof navigator.share !== "function") {
+      window.open(o.url, "_blank", "noopener");
+      return;
+    }
+    let file = null;
+    if (o.file && !textOnlyPhone()) {
+      try {
+        file = await o.file;
+      } catch (e) {
+        file = null;
+      }
+    }
+    if (file) {
+      try {
+        await navigator.share({ files: [file], text: o.text });
+        showFixBar(o);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // closed the share menu
+      }
+    }
+    try {
+      await navigator.share({ text: o.text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    location.href = o.url; // the share menu failed; a new window would be blocked after the wait
+  }
+
   window.ZkbShareSheet = {
     choose(o) {
       open(o, "choose");
@@ -601,6 +695,7 @@ ${text}`));
       open(o, "invite");
     },
     shareVideo,
+    shareMessage,
     withGroupLink,
     warmVideo(url, slug) {
       fetchGroupLink();
