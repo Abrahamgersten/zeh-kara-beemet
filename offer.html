@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הצטרפות למנוי - זה קרה באמת</title>
-<meta name="description" content="הצטרפו למנוי זה קרה באמת - חודש ראשון ב-1 ₪, ואז 18 ₪ לחודש. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.">
+<meta name="description" content="הצטרפו למנוי זה קרה באמת - שתי תוכניות: פרק חדש כל יום ב-22 ₪ לחודש, או כל התכנים ב-26 ₪ לחודש. החודש הראשון ב-1 ₪. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.">
 <meta name="theme-color" content="#0f8793">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -47,11 +47,12 @@
 </header>
 
 <main class="offer-page">
-  <section class="offer-hero">
+  <p id="offer-preview-note" class="offer-preview-note" hidden>אתם מחוברים כמנויים. כך נראה דף ההצטרפות למי שעוד לא מנוי.</p>
+  <section class="offer-hero offer-hero--plans">
     <img class="offer-hero__illustration" src="icons/icon-512.png" alt="ילד קורא סיפורי צדיקים לפני השינה" width="128" height="128">
     <p class="hero__eyebrow">רגע קסום לפני השינה, כל ערב מחדש</p>
     <h1 class="offer-hero__title">זֶה קָרָה בֶּאֱמֶת</h1>
-    <p class="offer-hero__sub">הצטרפו למשפחות שכבר הפכו את ההאזנה המשותפת לרגע האהוב ביום - סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, בלי מסכים ובלי פרסומות</p>
+    <p class="offer-hero__sub">סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. בלי מסכים ובלי פרסומות. בחרו את התוכנית שמתאימה למשפחה שלכם. בשתיהן החודש הראשון עולה שקל אחד.</p>
     <div class="offer-hero__benefits">
       <span>🎧 תוכן חדש כל שבוע</span>
       <span>👨‍👩‍👧‍👦 מתאים לכל המשפחה</span>
@@ -59,28 +60,83 @@
     </div>
   </section>
 
-  <section class="offer-price-card">
-    <div class="offer-price-card__hero">
-      <span class="offer-price-card__hero-label">חודש ראשון</span>
-      <span class="offer-price-card__hero-amount">1 ₪</span>
-    </div>
-    <p class="offer-price-card__then">ואז רק 18 ₪ לחודש - אפשר לבטל בכל עת</p>
-    <p class="offer-price-card__fine-print">מנוי חודשי מתחדש אוטומטית עד לביטול.</p>
+  <section class="offer-plans" aria-label="התוכניות">
+    <article class="offer-plan" id="plan-daily">
+      <h2 class="offer-plan__name">פרק חדש כל יום</h2>
+      <p class="offer-plan__for">למשפחה שרוצה סיפור אחד חדש שמחכה לה בכל ערב.</p>
+      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="daily">22</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
+      <p class="offer-plan__first">החודש הראשון: <span data-price="first">1</span> ₪</p>
+      <ul class="offer-plan__list">
+        <li>פרק חדש מגיע אליכם בכל יום, מיום ראשון עד יום שישי, בקבוצת וואטסאפ של המנויים.</li>
+        <li>בכל יום הפרק ממדור אחר: סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.</li>
+        <li>באתר פתוחים לכם כל הפרקים שיצאו בשבועיים האחרונים, לשמיעה חוזרת.</li>
+        <li>יוצא פחות משקל אחד לפרק.</li>
+        <li class="offer-plan__no">הסיפורים בהמשכים והבדיחות לא כלולים בתוכנית הזו.</li>
+      </ul>
+      <button class="btn btn--outline offer-plan__cta" type="button" data-choose="daily">אני רוצה פרק חדש כל יום</button>
+    </article>
 
-    <form id="offer-form" class="offer-form">
-      <label for="offer-email" class="auth-card__label">אימייל להרשמה</label>
-      <input id="offer-email" name="email" type="email" required placeholder="you@example.com" class="auth-card__input" autocomplete="email">
-      <button type="submit" class="btn btn--primary offer-form__cta">הצטרפו עכשיו - 1 ₪ 🔒</button>
-      <p id="offer-status" class="auth-card__status" role="status" aria-live="polite"></p>
-    </form>
+    <article class="offer-plan offer-plan--main" id="plan-full">
+      <span class="offer-plan__flag">הכול פתוח</span>
+      <h2 class="offer-plan__name">המנוי המלא</h2>
+      <p class="offer-plan__for">למשפחה שרוצה לבחור בעצמה מה לשמוע, מתי שרוצים וכמה שרוצים.</p>
+      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="full">26</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
+      <p class="offer-plan__first">החודש הראשון: <span data-price="first">1</span> ₪</p>
+      <ul class="offer-plan__list">
+        <li>כל התכנים באתר פתוחים לכם, בלי הגבלה: יותר מ-150 הקלטות, ותוכן חדש נוסף באופן קבוע.</li>
+        <li>חמישה סיפורים בהמשכים, 49 פרקים, כמו "אי היהלומים" ו"המפה המופלאה".</li>
+        <li>כל הבדיחות, ו"מצא את ההבדלים" עם דפי צביעה להדפסה.</li>
+        <li>"נגן ברצף": כמה פרקים אחד אחרי השני, בלי לגעת בטלפון.</li>
+        <li>גם באנגלית, וחלק מהתכנים גם בצרפתית.</li>
+      </ul>
+      <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">אני רוצה את המנוי המלא</button>
+    </article>
   </section>
 
-  <section class="about offer-about">
-    <div class="about__inner">
-      <span class="section-eyebrow">מה מקבלים במנוי?</span>
-      <h2 class="section-title">כל התכנים, בלי הגבלה</h2>
-      <p class="about__text">גישה מלאה לכל הסיפורים וההקלטות באתר - סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, בעברית ובאנגלית. תוכן חדש נוסף באופן קבוע.</p>
+  <section class="offer-join" id="join">
+    <div class="offer-join__card">
+      <h2 class="offer-join__title">הצטרפות</h2>
+      <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
+      <form id="offer-form" class="offer-form" novalidate>
+        <fieldset class="offer-join__choice">
+          <legend>איזו תוכנית בחרתם?</legend>
+          <label class="offer-join__option"><input type="radio" name="plan" value="daily"> <span>פרק חדש כל יום: <span data-price="daily">22</span> ₪ לחודש</span></label>
+          <label class="offer-join__option"><input type="radio" name="plan" value="full" checked> <span>המנוי המלא: <span data-price="full">26</span> ₪ לחודש</span></label>
+        </fieldset>
+        <label for="offer-phone" class="auth-card__label">מספר הטלפון שלכם בוואטסאפ</label>
+        <input id="offer-phone" name="phone" type="tel" inputmode="tel" required placeholder="050-0000000" class="auth-card__input" autocomplete="tel" dir="ltr">
+        <label for="offer-email" class="auth-card__label">כתובת המייל שאיתה תיכנסו לאתר</label>
+        <input id="offer-email" name="email" type="email" required placeholder="you@example.com" class="auth-card__input" autocomplete="email" dir="ltr">
+        <button type="submit" class="btn btn--primary offer-form__cta">שלחו לי את פרטי ההצטרפות</button>
+        <p id="offer-status" class="auth-card__status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="offer-join__calm">בשלב הזה עדיין לא משלמים כלום.</p>
+      <ol class="offer-join__steps">
+        <li>אתם שולחים את הפרטים.</li>
+        <li>אנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</li>
+        <li>אחרי התשלום האתר נפתח לכם במייל שמסרתם.</li>
+      </ol>
     </div>
+  </section>
+
+  <section class="offer-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות ששואלים אותנו</h2>
+    <details>
+      <summary>מה ההבדל בין שתי התוכניות?</summary>
+      <p>בתוכנית "פרק חדש כל יום" אנחנו בוחרים בשבילכם פרק אחד ליום ושולחים אותו לקבוצת המנויים, ובאתר פתוחים הפרקים של השבועיים האחרונים. במנוי המלא כל האתר פתוח, ואתם בוחרים בעצמכם מה לשמוע, כולל הסיפורים בהמשכים והבדיחות.</p>
+    </details>
+    <details>
+      <summary>האם זה מנוי שמתחדש?</summary>
+      <p>כן. החודש הראשון עולה <span data-price="first">1</span> ₪, ואחריו המנוי מתחדש בכל חודש במחיר של התוכנית שבחרתם, עד שמבטלים. אפשר לבטל בכל עת.</p>
+    </details>
+    <details>
+      <summary>מה קורה לפרק אחרי שבועיים, בתוכנית "פרק חדש כל יום"?</summary>
+      <p>הוא נסגר באתר, ופרקים חדשים נפתחים במקומו. בכל רגע פתוחים לכם באתר הפרקים של 14 הימים האחרונים.</p>
+    </details>
+    <details>
+      <summary>איך נכנסים לאתר אחרי שהצטרפנו?</summary>
+      <p>נכנסים עם כתובת המייל שמסרתם כאן. אין צורך בסיסמה: האתר שולח למייל קישור כניסה.</p>
+    </details>
   </section>
 </main>
 
@@ -93,32 +149,102 @@
   </div>
 </footer>
 
+<script src="js/plans.config.js"></script>
 <script type="module">
-  import { isSupabaseConfigured, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
+  import { isSupabaseConfigured, getSupabaseClient, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
 
   const INDEX_URL = "index.html";
-  const CHECKOUT_URL = ""; // ⚠️ למלא אחרי אישור אברהם + חיבור ספק סליקה - ראו הפרוטוקול
+  // אין עדיין סליקה מחוברת: הטופס שומר בקשת הצטרפות (plan_request, supabase/migrations/0037), והיא מגיעה לאברהם
+  // (רוני המתכנת/Tools/daily_plan/leads.py). כשתהיה סליקה: קישור תשלום לכל תוכנית כאן, והטופס יעביר אליו.
+  const CHECKOUT_URL = { daily: "", full: "" };
+  const PLANS = window.ZKB_PLANS;
+  const q = new URLSearchParams(location.search);
+  // ?preview=1: מנוי מחובר (אברהם) רואה את הדף בלי לעבור לאתר. ?upgrade=1: מנוי "פרק כל יום" שלחץ על פרק נעול.
+  const stay = q.has("preview") || q.has("upgrade");
+
+  document.querySelectorAll("[data-price]").forEach((el) => {
+    const k = el.dataset.price;
+    el.textContent = k === "first" ? PLANS.firstMonth : PLANS[k].price;
+  });
+
+  function choose(plan) {
+    const input = document.querySelector(`input[name="plan"][value="${plan}"]`);
+    if (input) input.checked = true;
+  }
+  if (q.get("plan") === "daily") choose("daily");
+  document.querySelectorAll("[data-choose]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      choose(btn.dataset.choose);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("join").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      document.getElementById("offer-phone").focus({ preventScroll: true });
+    });
+  });
 
   (async function init() {
     if (isSupabaseConfigured()) {
       const session = await getSession();
       if (session) {
         const row = await fetchEntitlement();
-        if (isEntitled(row)) { window.location.replace(INDEX_URL); return; }
+        if (isEntitled(row)) {
+          if (!stay) { window.location.replace(INDEX_URL); return; }
+          if (q.has("preview")) document.getElementById("offer-preview-note").hidden = false;
+          const email = document.getElementById("offer-email");
+          if (row.email && q.has("upgrade")) email.value = row.email;
+        }
       }
     }
     revealPage();
   })();
 
-  document.getElementById("offer-form").addEventListener("submit", (e) => {
+  const form = document.getElementById("offer-form");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("offer-status");
-    if (!CHECKOUT_URL) {
-      statusEl.textContent = "ההרשמה בתהליכי הקמה - נעדכן כאן ברגע שהיא מוכנה. תודה על הסבלנות!";
+    const plan = form.elements.plan.value;
+    const phone = document.getElementById("offer-phone").value.trim();
+    const email = document.getElementById("offer-email").value.trim();
+    if (phone.replace(/[^0-9]/g, "").length < 9) {
+      statusEl.textContent = "נראה שחסרות ספרות במספר הטלפון. בדקו אותו ושלחו שוב.";
+      document.getElementById("offer-phone").focus();
       return;
     }
-    const email = document.getElementById("offer-email").value.trim();
-    window.location.href = CHECKOUT_URL + "?email=" + encodeURIComponent(email);
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+      statusEl.textContent = "כתובת המייל לא נראית שלמה. בדקו אותה ושלחו שוב.";
+      document.getElementById("offer-email").focus();
+      return;
+    }
+    if (CHECKOUT_URL[plan]) {
+      window.location.href = CHECKOUT_URL[plan] + "?email=" + encodeURIComponent(email);
+      return;
+    }
+    const btn = form.querySelector(".offer-form__cta");
+    btn.disabled = true;
+    statusEl.textContent = "שולחים את הפרטים...";
+    let ok = false;
+    let reason = "";
+    try {
+      const { data, error } = await getSupabaseClient().rpc("plan_request", { p_phone: phone, p_email: email, p_plan: plan });
+      ok = !error && data && data.ok;
+      reason = (data && data.reason) || "";
+    } catch (err) {
+      ok = false;
+    }
+    btn.disabled = false;
+    if (ok) {
+      form.hidden = true;
+      statusEl.textContent = "";
+      const done = document.createElement("p");
+      done.className = "offer-join__calm";
+      done.setAttribute("role", "status");
+      done.textContent = "קיבלנו את הפרטים שלכם, תודה! נשלח לכם בוואטסאפ את פרטי התשלום, ואחרי התשלום האתר ייפתח במייל שמסרתם.";
+      form.after(done);
+      return;
+    }
+    statusEl.textContent =
+      reason === "phone" ? "מספר הטלפון לא התקבל. בדקו אותו ושלחו שוב."
+      : reason === "email" ? "כתובת המייל לא התקבלה. בדקו אותה ושלחו שוב."
+      : "הפרטים לא נשלחו, כנראה בגלל החיבור לאינטרנט. נסו שוב בעוד רגע.";
   });
 </script>
 <script src="js/install-banner.js" defer></script>

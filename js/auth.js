@@ -57,7 +57,7 @@ export async function fetchEntitlement() {
   const supabase = getSupabaseClient();
   if (!supabase) return null;
   await supabase.rpc("claim_subscriber");
-  const { data } = await supabase.from("subscribers").select("plan_status, email, current_period_end").maybeSingle();
+  const { data } = await supabase.from("subscribers").select("plan_status, email, current_period_end, plan").maybeSingle();
   return data || null;
 }
 
@@ -75,6 +75,23 @@ export function isEntitled(row) {
  * מונע הבזק תוכן לפני שהבדיקה הסתיימה). */
 export function revealPage() {
   document.body.classList.remove("auth-pending");
+}
+
+/** תוכנית "פרק חדש כל יום" (plan = 'daily', אברהם 2026-12-09): טוענת את הפרקים של השבועיים האחרונים (הטבלה
+ * daily_plan_episodes, שהשרת מגיש ממנה רק את 14 הימים האחרונים) ומוסרת אותם ל-js/plan.js, שנועל את השאר.
+ * מנוי מלא: לא עושה כלום. מנוי מלא שמוסיף ?plan=daily לכתובת רואה את האתר כמו מנוי בתוכנית הזו (לבדיקה). */
+export async function loadPlan(row) {
+  const preview = /[?&]plan=daily(?:&|$)/.test(location.search);
+  if (!preview && !(row && row.plan === "daily")) return;
+  let list = [];
+  try {
+    const { data } = await getSupabaseClient().from("daily_plan_episodes").select("day, slug").order("day", { ascending: false });
+    list = data || [];
+  } catch (e) {
+    // without the list every episode stays closed, and the bar says the first episode is on its way
+  }
+  window.zkbDailyPlan = list;
+  if (window.ZkbPlan) window.ZkbPlan.set(list);
 }
 
 /** שער לדף מוגן (index.html/en/index.html בלבד): מוודא session + מנוי פעיל,
@@ -97,6 +114,7 @@ export async function guardGatedPage({ loginUrl, offerUrl }) {
     window.location.replace(offerUrl);
     return false;
   }
+  await loadPlan(row);
   revealPage();
   return true;
 }

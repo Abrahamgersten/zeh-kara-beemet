@@ -2121,3 +2121,151 @@ a.gift-bar__btn { text-decoration: none; }
 .gift-sheet__input:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
 .gift-sheet__input[aria-invalid="true"] { border-color: var(--gold-700); }
 .gift-sheet .gift-sheet__note { min-height: 1.5em; font-size: 0.95rem; }
+
+/* ---------------------------------------------------------------
+   תוכנית "פרק חדש כל יום" (js/plan.js, אברהם 2026-12-09): פרק שלא פתוח בתוכנית מוצג עם מנעול,
+   בראש העמוד רשימת הפרקים הפתוחים, וחלון שמזמין למנוי המלא.
+--------------------------------------------------------------- */
+.content-card--locked > :not(.plan-lock) { opacity: 0.55; filter: saturate(0.55); }
+.plan-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  border-radius: inherit;
+}
+.plan-lock:focus-visible { outline: 3px solid var(--gold-600); outline-offset: -4px; }
+.plan-lock__chip {
+  background: var(--teal-ink);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.plan-bar { padding: 2rem 1.25rem 0.5rem; }
+.plan-bar__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem 1.4rem;
+}
+.plan-bar__title { font-size: 1.35rem; color: var(--teal-ink); margin: 0 0 0.3em; }
+.plan-bar__text { margin: 0 0 1em; color: var(--ink); line-height: 1.6; }
+.plan-bar__list { list-style: none; margin: 0 0 1.1em; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.plan-bar__ep {
+  font: inherit;
+  font-weight: 700;
+  color: var(--gold-ink);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-300);
+  border-radius: 999px;
+  padding: 0.45em 1em;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.plan-bar__ep:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .plan-bar__ep:hover { background: var(--gold-300); } }
+.plan-bar__more { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
+.plan-bar__more a { color: var(--teal-ink); font-weight: 700; }
+.plan-invite {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(8, 40, 46, 0.6);
+  opacity: 0;
+  transition: opacity 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.plan-invite[hidden] { display: none; }
+.plan-invite--open { opacity: 1; }
+.plan-invite__box {
+  width: min(100%, 440px);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem 1.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transform: scale(0.96);
+  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.plan-invite--open .plan-invite__box { transform: none; }
+.plan-invite__lock { font-size: 2rem; }
+.plan-invite__title { margin: 0; font-size: 1.35rem; color: var(--teal-ink); }
+.plan-invite__text { margin: 0 0 0.4em; line-height: 1.65; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .plan-invite, .plan-invite__box { transition: none; }
+  .plan-invite__box { transform: none; }
+}
+
+/* דף המכירה: שתי התוכניות זו לצד זו (offer.html) */
+.offer-plans { max-width: 880px; margin: -2.5rem auto 0; padding: 0 1.25rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); position: relative; z-index: 2; }
+@media (min-width: 760px) { .offer-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } }
+.offer-plan {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid transparent;
+  position: relative;
+}
+.offer-plan--main { border-color: var(--gold-500); }
+.offer-plan__flag {
+  position: absolute;
+  top: -0.95rem;
+  inset-inline-start: 1.2rem;
+  background: var(--gold-600);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+}
+.offer-plan__name { margin: 0 0 0.2em; font-size: 1.45rem; color: var(--teal-ink); }
+.offer-plan__for { margin: 0 0 1em; color: var(--ink-soft); line-height: 1.5; }
+.offer-plan__price { margin: 0; display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }
+.offer-plan__amount { font-size: 2.6rem; font-weight: 800; color: var(--gold-ink); line-height: 1; }
+.offer-plan__unit { font-weight: 700; color: var(--ink); }
+.offer-plan__first { margin: 0.45em 0 1.1em; font-weight: 700; color: var(--teal-ink); }
+.offer-plan__list { list-style: none; margin: 0 0 1.3em; padding: 0; display: grid; gap: 0.6rem; flex: 1; align-content: start; }
+.offer-plan__list li { position: relative; padding-inline-start: 1.7em; line-height: 1.55; color: var(--ink); }
+.offer-plan__list li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--teal-ink); font-weight: 800; }
+.offer-plan__list li.offer-plan__no { color: var(--ink-soft); }
+.offer-plan__list li.offer-plan__no::before { content: "✕"; color: var(--ink-soft); }
+.offer-plan__cta { width: 100%; }
+.offer-join { max-width: 520px; margin: 2.5rem auto 0; padding: 0 1.25rem; scroll-margin-top: 1rem; }
+.offer-join__card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 1.6rem 1.4rem; }
+.offer-join__title { margin: 0 0 0.3em; font-size: 1.35rem; color: var(--teal-ink); }
+.offer-join__sub { margin: 0 0 1.1em; color: var(--ink); line-height: 1.6; }
+.offer-join__choice { border: 0; padding: 0; margin: 0 0 1.1em; display: grid; gap: 0.55rem; }
+.offer-join__choice legend { font-weight: 700; margin-bottom: 0.5em; padding: 0; }
+.offer-join__option { display: flex; gap: 0.6rem; align-items: center; border: 2px solid var(--gold-100); border-radius: 14px; padding: 0.7em 0.9em; cursor: pointer; min-height: 48px; }
+.offer-join__option:has(input:checked) { border-color: var(--gold-500); background: var(--gold-100); }
+.offer-join__option input { width: 1.2rem; height: 1.2rem; accent-color: var(--gold-600); flex: none; }
+.offer-join__steps { margin: 1.3em 0 0; padding-inline-start: 1.3em; color: var(--ink); line-height: 1.7; }
+.offer-join__calm { margin: 0.9em 0 0; font-weight: 700; color: var(--teal-ink); text-align: center; }
+.offer-faq { max-width: 720px; margin: 3rem auto 0; padding: 0 1.25rem 3.5rem; }
+.offer-faq h2 { color: var(--teal-ink); font-size: 1.4rem; margin: 0 0 0.8em; }
+.offer-faq details { background: var(--white); border-radius: 14px; padding: 0.9em 1.1em; margin-bottom: 0.6rem; box-shadow: var(--shadow-card); }
+.offer-faq summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+.offer-faq details p { margin: 0.7em 0 0; line-height: 1.65; color: var(--ink); }
+.offer-preview-note { background: var(--gold-100); color: var(--gold-ink); text-align: center; font-weight: 700; padding: 0.6em 1em; }
+.offer-hero--plans { padding-bottom: 5.5rem; }

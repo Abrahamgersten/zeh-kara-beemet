@@ -154,13 +154,25 @@
   </div>
 
   <div class="admin-card">
+    <h2>📝 בקשות הצטרפות מדף המכירה</h2>
+    <p class="admin-page__sub" style="margin-bottom:1em">מי שמילא את הטופס בדף המכירה. אחרי שגביתם, מעניקים גישה למייל שלו בכרטיס שמתחת, עם התוכנית שבחר.</p>
+    <div id="plan-requests">טוען...</div>
+  </div>
+
+  <div class="admin-card">
     <h2>➕ הענקת גישה</h2>
     <form id="grant-form" class="admin-form-row">
       <input type="email" id="grant-email" placeholder="email@example.com" required autocomplete="off">
+      <select id="grant-plan" aria-label="תוכנית">
+        <option value="full">המנוי המלא (26 ₪)</option>
+        <option value="daily">פרק חדש כל יום (22 ₪)</option>
+      </select>
       <button type="submit" class="btn btn--primary" data-grant-type="permanent">הענק גישה לצמיתות</button>
       <button type="submit" class="btn btn--outline" data-grant-type="trial">הענק גישת נסיון לחודש</button>
     </form>
-    <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (1 ₪ ואז 18 ₪ לחודש). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע.</p>
+    <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (חודש ראשון 1 ₪, ואז 22 ₪ או 26 ₪ לחודש לפי התוכנית). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע. כדי להעביר מנוי מתוכנית לתוכנית, מעניקים לו שוב גישה עם התוכנית החדשה.</p>
+    <p class="admin-page__sub" style="margin:0.4em 0 0"><a href="offer.html?preview=1" target="_blank" rel="noopener">לצפייה בדף המכירה</a> · <a href="index.html?plan=daily" target="_blank" rel="noopener">לצפייה באתר כמו מנוי "פרק חדש כל יום"</a></p>
+    <p class="admin-page__sub" id="daily-subscribers" style="margin:0.4em 0 0"></p>
     <p id="grant-status" class="admin-status" role="status" aria-live="polite"></p>
   </div>
 
@@ -265,6 +277,15 @@
 
     document.getElementById("ci-cancel-edit").addEventListener("click", () => resetChecklistItemForm());
 
+    loadPlans(supabase);
+    document.getElementById("plan-requests").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fill-email]");
+      if (!b) return;
+      document.getElementById("grant-email").value = b.dataset.fillEmail;
+      document.getElementById("grant-plan").value = b.dataset.fillPlan;
+      document.getElementById("grant-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
     document.getElementById("grant-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       // e.submitter הוא הכפתור שבפועל הפעיל את השליחה (תמיכה רחבה בדפדפנים
@@ -274,20 +295,42 @@
       const grantType = e.submitter && e.submitter.dataset.grantType === "trial" ? "trial" : "permanent";
       const email = document.getElementById("grant-email").value.trim();
       const statusEl = document.getElementById("grant-status");
+      const plan = document.getElementById("grant-plan").value;
+      const planName = plan === "daily" ? "פרק חדש כל יום" : "המנוי המלא";
       statusEl.textContent = "מעניק גישה...";
       const { error } = grantType === "trial"
-        ? await supabase.rpc("admin_grant_trial_subscriber", { target_email: email, months: 1 })
-        : await supabase.rpc("admin_grant_subscriber", { target_email: email });
+        ? await supabase.rpc("admin_grant_trial_subscriber", { target_email: email, months: 1, target_plan: plan })
+        : await supabase.rpc("admin_grant_subscriber", { target_email: email, target_plan: plan });
       if (error) {
         statusEl.textContent = "שגיאה: " + error.message;
       } else {
         statusEl.textContent = grantType === "trial"
-          ? `גישת נסיון לחודש הוענקה ל-${email} ✓`
-          : `גישה לצמיתות הוענקה ל-${email} ✓`;
+          ? `גישת נסיון לחודש בתוכנית "${planName}" הוענקה ל-${email} ✓`
+          : `גישה לצמיתות בתוכנית "${planName}" הוענקה ל-${email} ✓`;
         document.getElementById("grant-email").value = "";
+        await loadPlans(supabase);
         await loadFamilyEngagement(supabase);
       }
     });
+  }
+
+  // שתי התוכניות (supabase/migrations/0037): בקשות ההצטרפות מדף המכירה, ומי מהמנויים בתוכנית "פרק חדש כל יום"
+  async function loadPlans(supabase) {
+    const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const host = document.getElementById("plan-requests");
+    const { data, error } = await supabase.rpc("admin_plan_requests");
+    if (error) host.textContent = "שגיאה: " + error.message;
+    else if (!data.length) host.textContent = "עדיין אין בקשות.";
+    else {
+      host.innerHTML = `<table class="admin-table"><thead><tr><th>מתי</th><th>תוכנית</th><th>טלפון</th><th>מייל</th><th></th></tr></thead><tbody>${data
+        .map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" })}</td><td>${r.plan === "daily" ? "פרק חדש כל יום (22 ₪)" : "המנוי המלא (26 ₪)"}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.email)}</td><td><button type="button" class="btn btn--outline" data-fill-email="${esc(r.email)}" data-fill-plan="${r.plan}">למלא בהענקת גישה</button></td></tr>`)
+        .join("")}</tbody></table>`;
+    }
+    const subs = await supabase.rpc("admin_list_subscribers");
+    const daily = (subs.data || []).filter((x) => x.plan === "daily" && x.plan_status === "active").map((x) => x.email);
+    document.getElementById("daily-subscribers").textContent = daily.length
+      ? `מנויים בתוכנית "פרק חדש כל יום" (${daily.length}): ${daily.join(", ")}`
+      : 'עדיין אין מנויים בתוכנית "פרק חדש כל יום". כל המנויים הקיימים הם במנוי המלא.';
   }
 
   function resetChecklistItemForm() {

@@ -2477,9 +2477,15 @@ function setupPlayers() {
     if (ep.ready) URL.revokeObjectURL(ep.ready);
     ep.ready = null;
   }
+  // the next episode of a row; a plan that opens only some of the episodes (js/plan.js) skips the closed ones
+  function nextInRow(ep) {
+    let i = ep.posInList + 1;
+    while (ep.list[i] && window.ZkbPlan && window.ZkbPlan.locked(ep.list[i].el)) i += 1;
+    return ep.list[i];
+  }
   function prepareNext() {
     if (!continuousPlan || continuousPlan.remaining <= 0 || !active) return;
-    const next = active.list[active.posInList + 1];
+    const next = nextInRow(active);
     if (!next || next.ready || next.fetching || Date.now() - (next.failedAt || 0) < 20000) return;
     next.fetching = true;
     const from = tierUrl(next.src);
@@ -2530,6 +2536,12 @@ function setupPlayers() {
   }
 
   function start(ep) {
+    // the "new episode every day" plan (js/plan.js): an episode outside the last two weeks invites to the full plan
+    if (window.ZkbPlan && window.ZkbPlan.locked(ep.el)) {
+      continuousPlan = null;
+      window.ZkbPlan.invite();
+      return;
+    }
     load(ep);
     heldBack = null;
     audio.play().catch((e) => {
@@ -2716,7 +2728,7 @@ function setupPlayers() {
   function continueChainFrom(ep) {
     if (window.ZkbGift && window.ZkbGift.active()) continuousPlan = null; // the gift is one episode
     if (!continuousPlan || continuousPlan.remaining <= 0) { continuousPlan = null; return false; }
-    const next = ep.list[ep.posInList + 1];
+    const next = nextInRow(ep);
     if (!next) { continuousPlan = null; return false; }
     continuousPlan.remaining -= 1;
     // if the next episode is still under "show more", reveal it - otherwise the audio plays with no card on screen

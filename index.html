@@ -23,7 +23,7 @@
 <body class="auth-pending">
 
 <script type="module">
-  import { guardGatedPage, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
+  import { guardGatedPage, getSession, fetchEntitlement, isEntitled, revealPage, loadPlan } from "./js/auth.js";
   import { initPoints } from "./js/points.js";
   import "./js/analytics.js";
   // The gift link (?g=<code>, js/gift.js - Avraham, 2026-11-10): the site opens without login, for one episode. Only a
@@ -33,8 +33,9 @@
     if (/[?&]s=a6a38437ec003e0652ee(?:&|$)/.test(location.search)) document.body.classList.remove("auth-pending");
     getSession()
       .then((session) => (session ? fetchEntitlement() : null))
-      .then((row) => {
+      .then(async (row) => {
         if (!isEntitled(row)) return;
+        await loadPlan(row); // the "new episode every day" plan stays limited on this link as well
         window.zkbGiftOff = true;
         if (window.ZkbGift) window.ZkbGift.disable();
         revealPage();
@@ -144,6 +145,8 @@
 <script src="js/share-sheet.js" defer></script>
 <script src="js/quiz.js" defer></script>
 <script src="js/tier.js" defer></script>
+<script src="js/plans.config.js" defer></script>
+<script src="js/plan.js" defer></script>
 <script src="js/progress.js" defer></script>
 <script src="js/push.js" defer></script>
 <script src="js/gift.js" defer></script>
