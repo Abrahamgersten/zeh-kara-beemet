@@ -602,7 +602,7 @@ function setupStoryShare() {
       })
       .catch(() => null);
     // the picture is already on screen (and cached); if it is slow, share the text without it
-    return Promise.race([load, new Promise((res) => setTimeout(() => res(null), 1500))]);
+    return Promise.race([load, new Promise((res) => setTimeout(() => res(null), 3000))]);
   }
 
   // with a status picture: ask first - as a message (below) or to status (js/share-sheet.js)
