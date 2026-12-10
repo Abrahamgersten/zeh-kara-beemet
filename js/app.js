@@ -1746,7 +1746,7 @@ const CATEGORIES = [
         title: "הנמלה הגוזרת: החקלאית הכי קטנה בעולם",
         description: "מי מגדל את האוכל שלו לבד? לא רק החקלאי. הנמלים הגוזרות גוזרות עלים, סוחבות אותם בשיירה ארוכה, פי שלושים מהמשקל שלהן, ומגדלות בקן גינה של פטריות. וגוזי הנמלה מצטרף לפרק, באמצע העבודה.",
         image: "assets/images/leafcutter-ant.jpeg",
-        audio: "assets/audio/leafcutter-ant-sfx4.mp3",
+        audio: "assets/audio/leafcutter-ant-sfx5.mp3",
       },
     ],
   },
