@@ -1,0 +1,58 @@
+/* תנועה באתרי "ידעני והחלום הגדול": dream/ (האתר המלא), chalom/ (הטעימה) ו-chalom/buy/ (דף המכירה).
+   אברהם, 10.12.2026: לקחת לכאן את מה שנלמד בדף המכירה של "זה קרה באמת".
+   העולם של הסיפור הזה הוא הגג בלילה: שמי כוכבים, והכוכב הרחוק שסבא וידעני מביטים בו.
+   הכללים: רק transform ו-opacity, כל דבר נכנס פעם אחת, שום דבר לא מוסתר בלי JavaScript (html.motion),
+   ומי שביקש פחות תנועה רואה הכול גלוי ובלי תזוזה. js/motion.js מוסיף את המחלקות. */
+.hero__sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero__sky i { position: absolute; inset: 0; background-repeat: repeat; }
+.hero__sky i:nth-child(1) { background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 130px 80px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 210px 150px, #f7d38b 50%, transparent 51%), radial-gradient(1px 1px at 70px 190px, #fff 50%, transparent 51%); background-size: 260px 230px; opacity: 0.7; }
+.hero__sky i:nth-child(2) { background-image: radial-gradient(1px 1px at 50px 120px, #fff 50%, transparent 51%), radial-gradient(2px 2px at 170px 40px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 290px 170px, #cdd5f5 50%, transparent 51%); background-size: 340px 290px; opacity: 0.5; }
+.hero__sky i:nth-child(3) { background-image: radial-gradient(2px 2px at 90px 60px, #f7d38b 50%, transparent 51%), radial-gradient(1.5px 1.5px at 260px 210px, #fff 50%, transparent 51%);
+    background-size: 450px 330px; opacity: 0.55; }
+.hero__star { position: absolute; top: 13%; inset-inline-end: 9%; width: 14px; height: 14px; border-radius: 50%; background: #fff6d8;
+  box-shadow: 0 0 18px 6px rgba(255, 233, 168, 0.75), 0 0 60px 22px rgba(255, 233, 168, 0.28); }
+.hero__star::before, .hero__star::after { content: ""; position: absolute; left: 50%; top: 50%; width: 110px; height: 2px; margin: -1px 0 0 -55px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 200, 0.9), transparent); }
+.hero__star::after { transform: rotate(90deg); }
+.hero__shoot { position: absolute; top: 22%; left: 30%; width: 110px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), transparent); transform: rotate(-24deg); }
+.kin { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.14em 0.03em 0.12em; margin: -0.14em -0.03em 0; }
+.kin > span { display: inline-block; }
+.kin--done { overflow: visible; }
+.section-title { position: relative; z-index: 0; }
+.section-title > .mark { position: relative; display: inline; background: linear-gradient(rgba(234, 176, 74, 0.4), rgba(234, 176, 74, 0.4)) no-repeat right 88% / 100% 0.34em; }
+.btn:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__sky i:nth-child(1) { animation: sky-twinkle 4.6s ease-in-out infinite alternate; }
+  .hero__sky i:nth-child(2) { animation: sky-twinkle 6.2s ease-in-out -2s infinite alternate; }
+  .hero__sky i:nth-child(3) { animation: sky-twinkle 7.8s ease-in-out -4s infinite alternate; }
+  .hero__star { animation: star-pulse 3.4s ease-in-out infinite alternate; }
+  .hero__shoot { animation: star-shoot 11s cubic-bezier(0.23, 1, 0.32, 1) 3s infinite; }
+
+  .motion .kin > span { transform: translateY(120%); animation: kin-up 850ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .motion .hero__eyebrow { animation: rise-in 600ms cubic-bezier(0.23, 1, 0.32, 1) 50ms both; }
+  .motion .hero__subtitle { animation: rise-in 700ms cubic-bezier(0.23, 1, 0.32, 1) 800ms both; }
+  .motion .hero__cta-row { animation: rise-in 700ms cubic-bezier(0.23, 1, 0.32, 1) 980ms both; }
+  .motion .hero__fine { animation: rise-in 700ms cubic-bezier(0.23, 1, 0.32, 1) 1100ms both; }
+  .motion .hero__content { perspective: 1200px; }
+  .motion .hero__photo { animation: photo-in 1200ms cubic-bezier(0.23, 1, 0.32, 1) 250ms both; }
+  .motion .hero__photo img { animation: photo-float 7s ease-in-out 1.6s infinite alternate; }
+
+  .motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 600ms ease, transform 750ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .motion [data-reveal].is-in { opacity: 1; transform: none; }
+  .motion .chapter-card[data-reveal], .motion .locked-card[data-reveal] { transform: translateY(36px) rotateX(7deg); transform-origin: 50% 100%; }
+  .motion .chapter-card[data-reveal].is-in, .motion .locked-card[data-reveal].is-in { transform: none; }
+  .motion .section-title > .mark { background-size: 0% 0.34em; transition: background-size 700ms cubic-bezier(0.77, 0, 0.175, 1) 300ms; }
+  .motion .section-title.is-in > .mark { background-size: 100% 0.34em; }
+}
+@keyframes sky-twinkle { from { opacity: 0.22; } to { opacity: 0.8; } }
+@keyframes star-pulse { from { transform: scale(0.85); opacity: 0.8; } to { transform: scale(1.18); opacity: 1; } }
+@keyframes star-shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0); } 3% { opacity: 1; } 10% { opacity: 0; transform: rotate(-24deg) translateX(-260px); } 100% { opacity: 0; transform: rotate(-24deg) translateX(-260px); } }
+@keyframes kin-up { from { transform: translateY(120%); } to { transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes photo-in { from { opacity: 0; transform: translateY(30px) rotateY(-14deg) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes photo-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@media (max-width: 700px) { .hero__star { top: 4%; inset-inline-end: 6%; width: 10px; height: 10px; } .hero__star::before, .hero__star::after { width: 70px; margin-left: -35px; } }
