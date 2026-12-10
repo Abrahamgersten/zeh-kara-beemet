@@ -43,7 +43,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#22bcc7",
     "title": "ברכת המזון",
     "image": "assets/images/offer/birkat-hamazon.webp",
-    "audio": "assets/audio/quiz/birkat-hamazon-q1-ask-2.mp3",
+    "audio": "assets/audio/birkat-hamazon-sfx7.mp3",
     "seconds": 75,
     "about": "שאלה הלכתית לילדים, עם התשובה"
   },
