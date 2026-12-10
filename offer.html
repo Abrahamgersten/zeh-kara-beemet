@@ -93,6 +93,53 @@
     <div class="offer-stat"><strong><span data-count="2900">2,900</span>+</strong><span>חברים בקבוצות הסיפורים</span></div>
   </section>
 
+  <!-- משחק המשימות המשפחתי (js/points.js באתר עצמו). הדוגמה כאן: js/offer.game.js. המשימות, 110 הנקודות והחוברות
+       הן אלה של המשחק האמיתי (supabase/migrations/0005, 0031): משנים שם, משנים גם כאן. -->
+  <section class="offer-game" id="game" aria-labelledby="game-title" data-reveal>
+    <p class="offer-game__eyebrow">משחק משפחתי, כלול בשתי התוכניות</p>
+    <h2 id="game-title">גם המשימות בבית הופכות למשחק</h2>
+    <p class="offer-game__lead">אתם בוחרים שלוש משימות שחשובות לכם, הילדים מסמנים בכל יום את מה שעשו, וכל המשפחה אוספת נקודות יחד לקראת פרס.</p>
+
+    <div class="offer-game__cols">
+      <div class="offer-game__board" id="offer-game-board">
+        <p class="offer-game__try">נסו בעצמכם: לחצו על שלוש המשימות.</p>
+        <ul class="offer-game__tasks">
+          <li><button type="button" class="offer-game__task" aria-pressed="false"><span class="offer-game__check" aria-hidden="true">✓</span><span aria-hidden="true">🧹</span><span class="offer-game__label">עזרתי לסדר את הבית 10 דקות</span><span class="offer-game__plus">+5</span></button></li>
+          <li><button type="button" class="offer-game__task" aria-pressed="false"><span class="offer-game__check" aria-hidden="true">✓</span><span aria-hidden="true">🎒</span><span class="offer-game__label">הכנתי מערכת (תיק) למחר</span><span class="offer-game__plus">+5</span></button></li>
+          <li><button type="button" class="offer-game__task" aria-pressed="false"><span class="offer-game__check" aria-hidden="true">✓</span><span aria-hidden="true">🦷</span><span class="offer-game__label">צחצחתי שיניים</span><span class="offer-game__plus">+5</span></button></li>
+        </ul>
+        <div class="offer-game__progress">
+          <p class="offer-game__count">הנקודות שלכם: <strong id="offer-game-points">95</strong> מתוך 110</p>
+          <div class="offer-game__track" aria-hidden="true"><div class="offer-game__fill" id="offer-game-fill"></div></div>
+        </div>
+        <div class="offer-game__prize">
+          <div class="offer-game__cover">
+            <img src="assets/images/rewards/chiuch-1.jpg" alt="השער של חוברת הקומיקס חיוך עם משמעות" width="600" height="848" loading="lazy" decoding="async">
+            <span class="offer-game__lock" aria-hidden="true">🔒</span>
+          </div>
+          <p class="offer-game__status" id="offer-game-status" role="status" aria-live="polite">עוד 15 נקודות וחוברת הקומיקס שלכם.</p>
+        </div>
+        <button type="button" class="offer-game__again" id="offer-game-again" hidden>לנסות את הדוגמה שוב</button>
+      </div>
+
+      <div class="offer-game__text">
+        <ol class="offer-game__steps">
+          <li><strong>אתם בוחרים את המשימות.</strong> שלוש מתוך רשימה מוכנה, או משימות שאתם כותבים בעצמכם, כמו "האכלתי את הדגים". אפשר להחליף אותן בכל שלב.</li>
+          <li><strong>הילדים מסמנים בכל יום.</strong> על כל סימון עולה בלון עם הנקודות, ונשמעות תשואות.</li>
+          <li><strong>110 נקודות פותחות פרס.</strong> זה בערך שבוע של התמדה. הפרס הוא חוברת קומיקס "חיוך עם משמעות", עם חמישה קומיקסים קצרים ומסר לחיים. יש חמש חוברות כאלה לאסוף.</li>
+        </ol>
+        <p class="offer-game__more-title">כמה מהמשימות שמחכות ברשימה:</p>
+        <ul class="offer-game__chips">
+          <li>אמרתי קריאת שמע</li>
+          <li>חיבקתי את אמא ואבא</li>
+          <li>אכלתי יפה ארוחת ערב</li>
+          <li>אמרתי תודה על 3 דברים טובים שהיו לי</li>
+        </ul>
+        <p class="offer-game__note">ופעם בשבוע, מי שקרא את דבר התורה בשולחן השבת מסמן ומקבל עוד נקודות. המשחק הוא תוספת לבחירתכם, ואפשר ליהנות מהאתר גם בלעדיו.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="offer-plans" id="plans" aria-label="התוכניות" data-reveal>
     <article class="offer-plan" id="plan-daily">
       <h2 class="offer-plan__name">פרק חדש כל יום</h2>
@@ -105,6 +152,7 @@
         <li>באתר פתוחים לכם כל הפרקים שיצאו בשבועיים האחרונים, לשמיעה חוזרת.</li>
         <li>יוצא פחות משקל אחד לפרק.</li>
         <li>כל הבדיחות באתר פתוחות לכם.</li>
+        <li>משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
         <li class="offer-plan__no">הסיפורים בהמשכים לא כלולים בתוכנית הזו.</li>
       </ul>
       <button class="btn btn--outline offer-plan__cta" type="button" data-choose="daily">אני רוצה פרק חדש כל יום</button>
@@ -122,6 +170,7 @@
         <li>חמישה סיפורים בהמשכים, 49 פרקים, כמו "אי היהלומים" ו"המפה המופלאה".</li>
         <li>כל הבדיחות, ו"מצא את ההבדלים" עם דפי צביעה להדפסה.</li>
         <li>"נגן ברצף": כמה פרקים אחד אחרי השני, בלי לגעת בטלפון.</li>
+        <li>משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
         <li>גם באנגלית, וחלק מהתכנים גם בצרפתית.</li>
       </ul>
       <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">אני רוצה את המנוי המלא</button>
@@ -139,6 +188,7 @@
       <tbody>
         <tr><th scope="row">פרק חדש בכל יום בקבוצת הוואטסאפ של המנויים</th><td>כן</td><td>כן</td></tr>
         <tr><th scope="row">כל הבדיחות באתר</th><td>כן</td><td>כן</td></tr>
+        <tr><th scope="row">משחק המשימות המשפחתי והפרסים</th><td>כן</td><td>כן</td></tr>
         <tr><th scope="row">הפרקים באתר</th><td>של השבועיים האחרונים</td><td>כולם, יותר מ-150</td></tr>
         <tr><th scope="row">הסיפורים בהמשכים, 49 פרקים</th><td>לא</td><td>כן</td></tr>
         <tr><th scope="row">המחיר לחודש, אחרי החודש הראשון</th><td><span data-price="daily">22</span> ₪</td><td><span data-price="full">26</span> ₪</td></tr>
@@ -212,6 +262,7 @@
 
 <script src="js/plans.config.js"></script>
 <script src="js/offer.samples.js"></script>
+<script src="js/offer.game.js" defer></script>
 <script type="module">
   import { isSupabaseConfigured, getSupabaseClient, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
 
