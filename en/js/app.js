@@ -1054,9 +1054,9 @@ const CATEGORIES = [
       {
         title: "Parashat Vayeshev",
         parasha: "וישב",
-        description: "Yosef and the striped coat, the dreams and the brothers' jealousy, the sale to Egypt, the test in Potifar's house, and the prison with the chief wine butler and the chief baker. And what Yosef Hatzaddik teaches us about the real test of a person.",
+        description: "Yosef and the striped coat, the dreams and the brothers' jealousy, the sale to Egypt, the test in Potifar's house, and the prison with the chief wine butler and the chief baker.",
         image: "../assets/images/en/parasha-vayeshev-v3.jpeg",
-        audio: "../assets/audio/en/parasha-vayeshev-sfx3.mp3",
+        audio: "../assets/audio/en/parasha-vayeshev-sfx4.mp3",
       },
     ],
   },
