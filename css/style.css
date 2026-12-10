@@ -2283,3 +2283,134 @@ a.gift-bar__btn { text-decoration: none; }
 .offer-taste p { margin: 0 0 0.9em; line-height: 1.65; color: var(--ink); }
 .offer-taste audio { width: 100%; }
 .offer-taste__proof { margin-top: 1.1em !important; font-weight: 600; text-align: center; }
+
+/* ============================================================================================================
+   דף המכירה: תנועה (אברהם, 10.12.2026: "ללמוד מהמדריך של הסרטונים של בצלאל איך להנפיש ולהפוך לוואו את דף המכירה").
+   מה נלקח מהמדריך (בצלאל יוצר הסרטונים/Docs/שיטת_העבודה_מהמדריך.md):
+     טיפוגרפיה קינטית  - מילות הכותרת עולות מתוך מסכה, אחת אחרי השנייה
+     שרטוט טכני         - קו מרקר שנמשך מתחת ל"בכל ערב" ומתחת ל"החודש הראשון", וסימני וי שמצטיירים
+     אלמנטים בתלת-ממד   - כרטיסי התוכניות נוחתים מהטיה קלה
+     תנועת מצלמה רציפה  - כל חלק נכנס כשמגיעים אליו, באותה תנועה
+     גימור קולנועי      - שמי לילה: כוכבים מנצנצים, הילה, כוכב נופל, הכהיה בשוליים
+     פריים ראשון מלא    - הרקע, התמונה והכפתורים נראים מיד; רק הכותרת נכנסת
+   הכללים: רק transform ו-opacity, כל דבר פעם אחת, שום דבר לא מוסתר בלי JavaScript (html.offer-motion),
+   ומי שביקש פחות תנועה מקבל הכול גלוי ובלי תזוזה.
+   ============================================================================================================ */
+.offer-hero { position: relative; overflow: hidden; }
+.offer-hero > *:not(.offer-sky):not(.offer-hero__glow) { position: relative; z-index: 1; }
+.offer-sky { position: absolute; inset: 0; pointer-events: none; }
+.offer-sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, transparent 45%, rgba(2, 24, 30, 0.55) 100%); }
+.offer-sky__stars { position: absolute; inset: 0; background-repeat: repeat; }
+.offer-sky__stars--a {
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 130px 80px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 210px 150px, #ffe9a8 50%, transparent 51%), radial-gradient(1px 1px at 70px 190px, #fff 50%, transparent 51%);
+  background-size: 260px 230px; opacity: 0.75;
+}
+.offer-sky__stars--b {
+  background-image: radial-gradient(1px 1px at 50px 120px, #fff 50%, transparent 51%), radial-gradient(2px 2px at 170px 40px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 290px 170px, #cfeef2 50%, transparent 51%), radial-gradient(1px 1px at 110px 250px, #fff 50%, transparent 51%);
+  background-size: 340px 290px; opacity: 0.5;
+}
+.offer-sky__stars--c {
+  background-image: radial-gradient(2px 2px at 90px 60px, #ffe9a8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 260px 210px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 380px 110px, #fff 50%, transparent 51%);
+  background-size: 450px 330px; opacity: 0.6;
+}
+.offer-sky__shoot { position: absolute; top: 16%; left: 12%; width: 110px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), transparent); transform: rotate(-24deg) translateX(0); }
+.offer-hero__glow { position: absolute; top: 2.6rem; left: 50%; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 221, 140, 0.34) 0%, rgba(255, 221, 140, 0.1) 45%, transparent 70%); }
+.kin { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; }
+.kin > span { display: inline-block; }
+.kin--mark { position: relative; }
+.kin--mark::after { content: ""; position: absolute; inset-inline: 0; bottom: 0.1em; height: 0.16em; border-radius: 0.1em; background: var(--gold-500, #f4a63a); transform-origin: right center; }
+.offer-plan__first { position: relative; width: fit-content; z-index: 0; line-height: 1.3; }
+.offer-plan__first::after { content: ""; position: absolute; inset-inline: -0.3em; bottom: 0.02em; height: 0.6em; z-index: -1; border-radius: 0.2em;
+  background: rgba(244, 166, 58, 0.28); transform-origin: right center; }
+.offer-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 0.8em; margin-inline-start: 0.4em; opacity: 0; transition: opacity 200ms ease; }
+.offer-eq.is-on { opacity: 1; }
+.offer-eq i { width: 4px; height: 100%; border-radius: 2px; background: var(--gold-500, #f4a63a); transform: scaleY(0.3); transform-origin: bottom; }
+.offer-page .btn:active { transform: scale(0.97); }
+.offer-page .btn { transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease; }
+.offer-plan__cta, .offer-form__cta { position: relative; overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .offer-sky__stars--a { animation: offer-twinkle 4.6s ease-in-out infinite alternate; }
+  .offer-sky__stars--b { animation: offer-twinkle 6.2s ease-in-out -2s infinite alternate; }
+  .offer-sky__stars--c { animation: offer-twinkle 7.8s ease-in-out -4s infinite alternate; }
+  .offer-sky__shoot { animation: offer-shoot 9s cubic-bezier(0.23, 1, 0.32, 1) 2.4s infinite; }
+  .offer-hero__glow { animation: offer-glow 5.5s ease-in-out infinite alternate; }
+  .offer-eq.is-on i { animation: offer-eq 620ms ease-in-out infinite alternate; }
+  .offer-eq.is-on i:nth-child(2) { animation-delay: -210ms; animation-duration: 480ms; }
+  .offer-eq.is-on i:nth-child(3) { animation-delay: -90ms; animation-duration: 700ms; }
+  .offer-eq.is-on i:nth-child(4) { animation-delay: -330ms; animation-duration: 540ms; }
+
+  /* the hero: starts when the page is shown (body loses auth-pending) */
+  .offer-motion .kin > span { transform: translateY(115%); }
+  .offer-motion .kin--mark::after { transform: scaleX(0); }
+  .offer-motion .offer-hero .hero__eyebrow, .offer-motion .offer-hero__sub, .offer-motion .offer-hero__benefits span { opacity: 0; transform: translateY(12px); }
+  .offer-motion .offer-hero__illustration { transform: scale(0.94); opacity: 0.6; }
+  .offer-motion body:not(.auth-pending) .offer-hero__illustration { animation: offer-pop 700ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both; }
+  .offer-motion body:not(.auth-pending) .offer-hero .hero__eyebrow { animation: offer-rise 600ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both; }
+  .offer-motion body:not(.auth-pending) .kin > span { animation: offer-kin 820ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .offer-motion body:not(.auth-pending) .kin:nth-child(1) > span { animation-delay: 300ms; }
+  .offer-motion body:not(.auth-pending) .kin:nth-child(2) > span { animation-delay: 440ms; }
+  .offer-motion body:not(.auth-pending) .kin:nth-child(3) > span { animation-delay: 580ms; }
+  .offer-motion body:not(.auth-pending) .kin--mark::after { animation: offer-draw 620ms cubic-bezier(0.77, 0, 0.175, 1) 1250ms both; }
+  .offer-motion body:not(.auth-pending) .offer-hero__sub { animation: offer-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) 900ms both; }
+  .offer-motion body:not(.auth-pending) .offer-hero__benefits span { animation: offer-rise 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .offer-motion body:not(.auth-pending) .offer-hero__benefits span:nth-child(1) { animation-delay: 1150ms; }
+  .offer-motion body:not(.auth-pending) .offer-hero__benefits span:nth-child(2) { animation-delay: 1230ms; }
+  .offer-motion body:not(.auth-pending) .offer-hero__benefits span:nth-child(3) { animation-delay: 1310ms; }
+
+  /* the sections: each one enters once, when it is reached */
+  .offer-motion [data-reveal]:not(.offer-plans) { opacity: 0; transform: translateY(26px); transition: opacity 600ms ease, transform 700ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion [data-reveal].is-in:not(.offer-plans) { opacity: 1; transform: none; }
+  .offer-motion .offer-plans { perspective: 1100px; }
+  .offer-motion .offer-plans .offer-plan { opacity: 0; transform: translateY(34px) rotateX(9deg); transform-origin: 50% 100%;
+    transition: opacity 600ms ease, transform 800ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion .offer-plans.is-in .offer-plan { opacity: 1; transform: none; }
+  .offer-motion .offer-plans.is-in .offer-plan--main { transition-delay: 130ms; }
+  .offer-motion .offer-plan__flag { transform: scale(0.9); opacity: 0; transition: opacity 300ms ease 700ms, transform 420ms cubic-bezier(0.23, 1, 0.32, 1) 700ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__flag { transform: none; opacity: 1; }
+  .offer-motion .offer-plan__first::after { transform: scaleX(0); transition: transform 620ms cubic-bezier(0.77, 0, 0.175, 1) 800ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__first::after { transform: scaleX(1); }
+  .offer-motion .offer-plan__list li { opacity: 0; transform: translateX(14px); transition: opacity 420ms ease, transform 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion .offer-plans.is-in .offer-plan__list li { opacity: 1; transform: none; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(1) { transition-delay: 380ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(2) { transition-delay: 440ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(3) { transition-delay: 500ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(4) { transition-delay: 560ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(5) { transition-delay: 620ms; }
+  .offer-motion .offer-plans.is-in .offer-plan__list li:nth-child(6) { transition-delay: 680ms; }
+  .offer-motion .offer-compare tbody tr { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease, transform 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion .offer-compare.is-in tbody tr { opacity: 1; transform: none; }
+  .offer-motion .offer-compare.is-in tbody tr:nth-child(1) { transition-delay: 150ms; }
+  .offer-motion .offer-compare.is-in tbody tr:nth-child(2) { transition-delay: 220ms; }
+  .offer-motion .offer-compare.is-in tbody tr:nth-child(3) { transition-delay: 290ms; }
+  .offer-motion .offer-compare.is-in tbody tr:nth-child(4) { transition-delay: 360ms; }
+  .offer-motion .offer-compare.is-in tbody tr:nth-child(5) { transition-delay: 430ms; }
+  .offer-motion .offer-join__steps li { opacity: 0; transform: translateY(8px); transition: opacity 420ms ease, transform 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion .offer-join.is-in .offer-join__steps li { opacity: 1; transform: none; }
+  .offer-motion .offer-join.is-in .offer-join__steps li:nth-child(1) { transition-delay: 350ms; }
+  .offer-motion .offer-join.is-in .offer-join__steps li:nth-child(2) { transition-delay: 430ms; }
+  .offer-motion .offer-join.is-in .offer-join__steps li:nth-child(3) { transition-delay: 510ms; }
+  /* one sweep of light over the main buttons, when their section arrives */
+  .offer-plan--main .offer-plan__cta::after, .offer-form__cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent); transform: translateX(-130%) skewX(-18deg); }
+  .offer-motion .offer-plans.is-in .offer-plan--main .offer-plan__cta::after { animation: offer-sheen 900ms cubic-bezier(0.23, 1, 0.32, 1) 1300ms both; }
+  .offer-motion .offer-join.is-in .offer-form__cta::after { animation: offer-sheen 900ms cubic-bezier(0.23, 1, 0.32, 1) 700ms both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .offer-motion .offer-plans.is-in .offer-plan { transition: opacity 600ms ease, transform 260ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 260ms ease; }
+  .offer-motion .offer-plans.is-in .offer-plan:hover { transform: translateY(-6px); transition-delay: 0ms; }
+}
+@keyframes offer-twinkle { from { opacity: 0.25; } to { opacity: 0.85; } }
+@keyframes offer-glow { from { opacity: 0.6; transform: scale(0.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes offer-shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0); } 3% { opacity: 1; } 11% { opacity: 0; transform: rotate(-24deg) translateX(-260px); } 100% { opacity: 0; transform: rotate(-24deg) translateX(-260px); } }
+@keyframes offer-kin { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes offer-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes offer-pop { from { opacity: 0.6; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes offer-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes offer-sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
+@keyframes offer-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }

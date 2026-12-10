@@ -17,6 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<script>
+  // התנועה בדף (css/style.css, "דף המכירה: תנועה"): המחלקה נוספת רק כשיש JavaScript, כדי שבלעדיו שום דבר לא יישאר מוסתר.
+  document.documentElement.classList.add("offer-motion");
+</script>
 </head>
 <body class="auth-pending">
 
@@ -49,9 +53,16 @@
 <main class="offer-page">
   <p id="offer-preview-note" class="offer-preview-note" hidden>אתם מחוברים כמנויים. כך נראה דף ההצטרפות למי שעוד לא מנוי.</p>
   <section class="offer-hero offer-hero--plans">
+    <div class="offer-sky" aria-hidden="true">
+      <span class="offer-sky__stars offer-sky__stars--a"></span>
+      <span class="offer-sky__stars offer-sky__stars--b"></span>
+      <span class="offer-sky__stars offer-sky__stars--c"></span>
+      <span class="offer-sky__shoot"></span>
+    </div>
+    <span class="offer-hero__glow" aria-hidden="true"></span>
     <img class="offer-hero__illustration" src="icons/icon-512.png" alt="ילד קורא סיפורי צדיקים לפני השינה" width="128" height="128">
     <p class="hero__eyebrow">זה קרה באמת</p>
-    <h1 class="offer-hero__title">סיפור חדש לפני השינה, בכל ערב</h1>
+    <h1 class="offer-hero__title"><span class="kin"><span>סיפור חדש</span></span> <span class="kin"><span>לפני השינה,</span></span> <span class="kin kin--mark"><span>בכל ערב</span></span></h1>
     <p class="offer-hero__sub">הילדים שוכבים במיטה, עוצמים עיניים ומקשיבים. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. רק שמע: בלי מסכים ובלי פרסומות. החודש הראשון עולה שקל אחד.</p>
     <div class="offer-hero__benefits">
       <span>🎧 פרק חדש בכל יום</span>
@@ -60,7 +71,7 @@
     </div>
   </section>
 
-  <section class="offer-plans" aria-label="התוכניות">
+  <section class="offer-plans" aria-label="התוכניות" data-reveal>
     <article class="offer-plan" id="plan-daily">
       <h2 class="offer-plan__name">פרק חדש כל יום</h2>
       <p class="offer-plan__for">למשפחה שרוצה סיפור אחד חדש שמחכה לה בכל ערב.</p>
@@ -95,9 +106,9 @@
     </article>
   </section>
 
-  <p class="offer-terms">בשתי התוכניות: החודש הראשון עולה <span data-price="first">1</span> ₪, המנוי הוא לכל המשפחה, ואפשר לבטל בכל עת.</p>
+  <p class="offer-terms" data-reveal>בשתי התוכניות: החודש הראשון עולה <span data-price="first">1</span> ₪, המנוי הוא לכל המשפחה, ואפשר לבטל בכל עת.</p>
 
-  <section class="offer-compare" aria-labelledby="compare-title">
+  <section class="offer-compare" aria-labelledby="compare-title" data-reveal>
     <h2 id="compare-title">מה ההבדל, בקצרה</h2>
     <table>
       <thead>
@@ -113,14 +124,14 @@
     </table>
   </section>
 
-  <section class="offer-taste" aria-labelledby="taste-title">
-    <h2 id="taste-title">רוצים לשמוע קודם?</h2>
+  <section class="offer-taste" aria-labelledby="taste-title" data-reveal>
+    <h2 id="taste-title">רוצים לשמוע קודם? <span class="offer-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
     <p>זה הפרק הראשון של "אי היהלומים", אחד מחמשת הסיפורים בהמשכים. אפשר להאזין לו כאן, בלי להירשם.</p>
     <audio id="offer-taste-audio" controls preload="none" src="assets/audio/diamond-island-ch01-sfx3.mp3"></audio>
-    <p class="offer-taste__proof">יותר מ-2,900 חברים כבר מקבלים את הסיפורים שלנו בקבוצות הוואטסאפ.</p>
+    <p class="offer-taste__proof">יותר מ-<span id="offer-count" data-to="2900">2,900</span> חברים כבר מקבלים את הסיפורים שלנו בקבוצות הוואטסאפ.</p>
   </section>
 
-  <section class="offer-join" id="join">
+  <section class="offer-join" id="join" data-reveal>
     <div class="offer-join__card">
       <h2 class="offer-join__title">הצטרפות</h2>
       <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
@@ -146,7 +157,7 @@
     </div>
   </section>
 
-  <section class="offer-faq" aria-labelledby="faq-title">
+  <section class="offer-faq" aria-labelledby="faq-title" data-reveal>
     <h2 id="faq-title">שאלות ששואלים אותנו</h2>
     <details>
       <summary>מה ההבדל בין שתי התוכניות?</summary>
@@ -265,7 +276,35 @@
     revealPage();
   })();
 
-  document.getElementById("offer-taste-audio").addEventListener("play", () => track("taste"));
+  const tasteAudio = document.getElementById("offer-taste-audio");
+  tasteAudio.addEventListener("play", () => track("taste"));
+
+  // ---- תנועה: כל חלק נכנס כשמגיעים אליו, פעם אחת. הכללים ב-css/style.css ("דף המכירה: תנועה"). ----
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealed = (el) => {
+    el.classList.add("is-in");
+    const n = el.querySelector("#offer-count");
+    if (n && !calm && !n.dataset.done) {
+      n.dataset.done = "1";
+      const to = Number(n.dataset.to), t0 = performance.now(), dur = 1100;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US");
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  };
+  const targets = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { revealed(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    targets.forEach((t) => io.observe(t));
+  } else targets.forEach(revealed);
+  const eq = document.querySelector(".offer-eq");
+  ["play", "playing"].forEach((ev) => tasteAudio.addEventListener(ev, () => eq.classList.add("is-on")));
+  ["pause", "ended", "waiting"].forEach((ev) => tasteAudio.addEventListener(ev, () => eq.classList.remove("is-on")));
   ["offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
 
   const form = document.getElementById("offer-form");
