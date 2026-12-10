@@ -52,26 +52,48 @@
 
 <main class="offer-page">
   <p id="offer-preview-note" class="offer-preview-note" hidden>אתם מחוברים כמנויים. כך נראה דף ההצטרפות למי שעוד לא מנוי.</p>
-  <section class="offer-hero offer-hero--plans">
+  <div class="offer-night">
     <div class="offer-sky" aria-hidden="true">
       <span class="offer-sky__stars offer-sky__stars--a"></span>
       <span class="offer-sky__stars offer-sky__stars--b"></span>
       <span class="offer-sky__stars offer-sky__stars--c"></span>
       <span class="offer-sky__shoot"></span>
+      <span class="offer-sky__moon"></span>
+      <span class="offer-sky__grain"></span>
     </div>
-    <span class="offer-hero__glow" aria-hidden="true"></span>
-    <img class="offer-hero__illustration" src="icons/icon-512.png" alt="ילד קורא סיפורי צדיקים לפני השינה" width="128" height="128">
-    <p class="hero__eyebrow">זה קרה באמת</p>
-    <h1 class="offer-hero__title"><span class="kin"><span>סיפור חדש</span></span> <span class="kin"><span>לפני השינה,</span></span> <span class="kin kin--mark"><span>בכל ערב</span></span></h1>
-    <p class="offer-hero__sub">הילדים שוכבים במיטה, עוצמים עיניים ומקשיבים. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. רק שמע: בלי מסכים ובלי פרסומות. החודש הראשון עולה שקל אחד.</p>
-    <div class="offer-hero__benefits">
-      <span>🎧 פרק חדש בכל יום</span>
-      <span>👨‍👩‍👧‍👦 מנוי אחד לכל המשפחה</span>
-      <span>📵 רק שמע, בלי מסכים</span>
-    </div>
+
+    <section class="offer-hero">
+      <p class="hero__eyebrow">זה קרה באמת</p>
+      <h1 class="offer-hero__title"><span class="kin"><span>סיפור חדש</span></span> <span class="kin"><span>לפני השינה,</span></span> <span class="kin kin--mark"><span>בכל ערב</span></span></h1>
+      <p class="offer-hero__sub">הילדים שוכבים במיטה, עוצמים עיניים ומקשיבים. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. רק שמע: בלי מסכים ובלי פרסומות.</p>
+      <div class="offer-hero__actions">
+        <a class="btn btn--primary" href="#plans">לבחירת תוכנית, החודש הראשון בשקל</a>
+        <a class="btn offer-hero__listen" href="#samples">לשמוע דוגמה מכל מדור</a>
+      </div>
+      <div class="offer-fan" id="offer-fan" aria-hidden="true"></div>
+    </section>
+
+    <section class="offer-samples" id="samples" aria-labelledby="samples-title" data-reveal>
+      <h2 id="samples-title">בחרו מדור, והקשיבו</h2>
+      <p class="offer-samples__sub">דוגמה אחת מכל מדור. לוחצים על התמונה, ומאזינים כאן בלי להירשם.</p>
+      <div class="offer-samples__rail" id="offer-samples" role="list"></div>
+      <p class="offer-samples__hint" aria-hidden="true">גוללים לצד כדי לראות את כל המדורים</p>
+    </section>
+
+    <svg class="offer-hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path class="offer-hills__far" d="M0 92 C 180 40 320 120 520 78 S 860 30 1060 82 S 1320 108 1440 60 V140 H0 Z"/>
+      <path class="offer-hills__near" d="M0 112 C 240 70 420 136 700 104 S 1140 70 1440 110 V140 H0 Z"/>
+    </svg>
+  </div>
+
+  <section class="offer-stats" aria-label="במספרים" data-reveal>
+    <div class="offer-stat"><strong><span data-count="150">150</span>+</strong><span>הקלטות באתר</span></div>
+    <div class="offer-stat"><strong><span data-count="49">49</span></strong><span>פרקים בסיפורים בהמשכים</span></div>
+    <div class="offer-stat"><strong><span data-count="6">6</span></strong><span>ימים בשבוע מגיע פרק חדש</span></div>
+    <div class="offer-stat"><strong><span data-count="2900">2,900</span>+</strong><span>חברים בקבוצות הסיפורים</span></div>
   </section>
 
-  <section class="offer-plans" aria-label="התוכניות" data-reveal>
+  <section class="offer-plans" id="plans" aria-label="התוכניות" data-reveal>
     <article class="offer-plan" id="plan-daily">
       <h2 class="offer-plan__name">פרק חדש כל יום</h2>
       <p class="offer-plan__for">למשפחה שרוצה סיפור אחד חדש שמחכה לה בכל ערב.</p>
@@ -122,13 +144,6 @@
         <tr><th scope="row">המחיר לחודש, אחרי החודש הראשון</th><td><span data-price="daily">22</span> ₪</td><td><span data-price="full">26</span> ₪</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <section class="offer-taste" aria-labelledby="taste-title" data-reveal>
-    <h2 id="taste-title">רוצים לשמוע קודם? <span class="offer-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
-    <p>זה הפרק הראשון של "אי היהלומים", אחד מחמשת הסיפורים בהמשכים. אפשר להאזין לו כאן, בלי להירשם.</p>
-    <audio id="offer-taste-audio" controls preload="none" src="assets/audio/diamond-island-ch01-sfx3.mp3"></audio>
-    <p class="offer-taste__proof">יותר מ-<span id="offer-count" data-to="2900">2,900</span> חברים כבר מקבלים את הסיפורים שלנו בקבוצות הוואטסאפ.</p>
   </section>
 
   <section class="offer-join" id="join" data-reveal>
@@ -196,6 +211,7 @@
 </footer>
 
 <script src="js/plans.config.js"></script>
+<script src="js/offer.samples.js"></script>
 <script type="module">
   import { isSupabaseConfigured, getSupabaseClient, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
 
@@ -276,24 +292,100 @@
     revealPage();
   })();
 
-  const tasteAudio = document.getElementById("offer-taste-audio");
-  tasteAudio.addEventListener("play", () => track("taste"));
+  // ---- הדוגמאות: הקלטה אחת מכל מדור (js/offer.samples.js). מתנגנת רק אחת בכל רגע. טעימה נעצרת אחרי seconds שניות. ----
+  const SAMPLES = window.ZKB_OFFER_SAMPLES || [];
+  const rail = document.getElementById("offer-samples");
+  const R = 26, C = 2 * Math.PI * R;
+  rail.innerHTML = SAMPLES.map((x, i) => `
+    <article class="offer-sample" role="listitem" data-i="${i}" style="--c:${x.color}">
+      <button class="offer-sample__play" type="button" aria-label="האזנה לדוגמה מהמדור ${x.section}: ${x.title}">
+        <img src="${x.image}" alt="" width="640" height="640" loading="lazy" decoding="async">
+        <span class="offer-sample__disc" aria-hidden="true">
+          <svg viewBox="0 0 60 60"><circle class="offer-sample__track" cx="30" cy="30" r="${R}"/><circle class="offer-sample__ring" cx="30" cy="30" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+          <span class="offer-sample__icon"></span>
+        </span>
+        <span class="offer-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="offer-sample__body">
+        <p class="offer-sample__section"><span aria-hidden="true">${x.icon}</span> ${x.section}</p>
+        <h3 class="offer-sample__title">${x.title}</h3>
+        <p class="offer-sample__about">${x.about}</p>
+        <p class="offer-sample__done" hidden>זו הייתה טעימה מהפרק. הפרק המלא מחכה לכם במנוי. <a href="#plans">לבחירת תוכנית</a></p>
+      </div>
+    </article>`).join("");
+  const fan = document.getElementById("offer-fan");
+  fan.innerHTML = (window.ZKB_OFFER_FAN || []).map((slug) => {
+    const x = SAMPLES.find((y) => y.slug === slug);
+    return x ? `<span class="offer-fan__card"><img src="${x.image}" alt="" width="640" height="640" decoding="async"></span>` : "";
+  }).join("");
+
+  const player = new Audio();
+  player.preload = "none";
+  let current = -1;
+  let fading = false;
+  const cardOf = (i) => rail.querySelector(`.offer-sample[data-i="${i}"]`);
+  function setState(i, on) {
+    const card = cardOf(i);
+    if (!card) return;
+    card.classList.toggle("is-playing", on);
+    card.querySelector(".offer-eq").classList.toggle("is-on", on);
+    rail.classList.toggle("has-playing", on);
+    card.querySelector(".offer-sample__play").setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function stop(finished) {
+    if (current < 0) return;
+    player.pause();
+    setState(current, false);
+    if (finished && SAMPLES[current].seconds) cardOf(current).querySelector(".offer-sample__done").hidden = false;
+  }
+  rail.addEventListener("click", (e) => {
+    const btn = e.target.closest(".offer-sample__play");
+    if (!btn) return;
+    const i = Number(btn.closest(".offer-sample").dataset.i);
+    if (i === current && !player.paused) { stop(false); return; }
+    if (i !== current) {
+      stop(false);
+      current = i;
+      player.src = SAMPLES[i].audio;
+      cardOf(i).querySelector(".offer-sample__done").hidden = true;
+    } else if (SAMPLES[i].seconds && player.currentTime >= SAMPLES[i].seconds - 0.5) player.currentTime = 0;
+    fading = false;
+    player.volume = 1;
+    player.play().then(() => { setState(i, true); track("taste"); }, () => setState(i, false));
+  });
+  player.addEventListener("timeupdate", () => {
+    if (current < 0) return;
+    const x = SAMPLES[current];
+    const total = x.seconds || player.duration || 0;
+    if (!total) return;
+    const k = Math.min(1, player.currentTime / total);
+    cardOf(current).querySelector(".offer-sample__ring").style.strokeDashoffset = String(C * (1 - k));
+    if (x.seconds) {
+      const left = x.seconds - player.currentTime;
+      if (left <= 2.5 && left > 0) player.volume = Math.max(0, Math.min(1, left / 2.5)); // the taste fades out
+      if (left <= 0 && !fading) { fading = true; stop(true); }
+    }
+  });
+  player.addEventListener("ended", () => stop(true));
+  player.addEventListener("pause", () => { if (current >= 0) setState(current, false); });
 
   // ---- תנועה: כל חלק נכנס כשמגיעים אליו, פעם אחת. הכללים ב-css/style.css ("דף המכירה: תנועה"). ----
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealed = (el) => {
     el.classList.add("is-in");
-    const n = el.querySelector("#offer-count");
-    if (n && !calm && !n.dataset.done) {
+    if (calm) return;
+    el.querySelectorAll("[data-count]").forEach((n, i) => {
+      if (n.dataset.done) return;
       n.dataset.done = "1";
-      const to = Number(n.dataset.to), t0 = performance.now(), dur = 1100;
+      const to = Number(n.dataset.count), t0 = performance.now() + i * 120, dur = 1200;
       const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
+        const k = Math.max(0, Math.min(1, (t - t0) / dur));
         n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US");
         if (k < 1) requestAnimationFrame(step);
       };
+      n.textContent = "0";
       requestAnimationFrame(step);
-    }
+    });
   };
   const targets = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window) {
@@ -302,9 +394,13 @@
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
     targets.forEach((t) => io.observe(t));
   } else targets.forEach(revealed);
-  const eq = document.querySelector(".offer-eq");
-  ["play", "playing"].forEach((ev) => tasteAudio.addEventListener(ev, () => eq.classList.add("is-on")));
-  ["pause", "ended", "waiting"].forEach((ev) => tasteAudio.addEventListener(ev, () => eq.classList.remove("is-on")));
+  // anchors inside the page glide instead of jumping
+  document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", (e) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }));
   ["offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
 
   const form = document.getElementById("offer-form");

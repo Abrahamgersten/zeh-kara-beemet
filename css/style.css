@@ -2414,3 +2414,124 @@ a.gift-bar__btn { text-decoration: none; }
 @keyframes offer-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes offer-sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
 @keyframes offer-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+/* ============================================================================================================
+   דף המכירה, גרסה 2 (אברהם, 10.12.2026: "יותר מיוחד, יותר מגניב... תמונות מהפרקים, דוגמה מכל מדור").
+   הלקח מ-LESSONS.md של בצלאל (3.12): דף שיווקי מקבל עולם משלו, עם איורים גדולים בתלת-ממד, ולא "שקופיות".
+   העולם: לילה. שמיים, ירח, מניפת תמונות מהפרקים, מדורים להאזנה, וגבעות שמובילות אל הבוקר (המחירים).
+   ============================================================================================================ */
+.offer-night { position: relative; overflow: hidden; background: linear-gradient(180deg, #04262e 0%, #063d46 30%, #0a5c66 68%, #0d6f7b 100%); padding-bottom: 110px; }
+.offer-night > *:not(.offer-sky):not(.offer-hills) { position: relative; z-index: 1; }
+.offer-night .offer-hero { background: none; overflow: visible; padding: 3.6rem 1.25rem 0; }
+.offer-sky__moon { position: absolute; top: 54px; inset-inline-start: 7%; width: 74px; height: 74px; border-radius: 50%;
+  box-shadow: inset -20px 6px 0 0 #ffe9a8; filter: drop-shadow(0 0 22px rgba(255, 233, 168, 0.55)); transform: rotate(-18deg); }
+.offer-sky__grain { position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.offer-hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 1.6rem auto 0; }
+.offer-hero__listen { background: rgba(255, 255, 255, 0.1); color: var(--sand-50); border: 1.5px solid rgba(255, 255, 255, 0.45); }
+.offer-hero__listen:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* the fan: five episode pictures, tilted in depth */
+.offer-fan { position: relative; height: clamp(190px, 44vw, 330px); max-width: 880px; margin: 2.6rem auto 0; perspective: 1300px; }
+.offer-fan__card { position: absolute; top: 0; left: 50%; width: clamp(128px, 30vw, 236px); aspect-ratio: 1; margin-left: calc(clamp(128px, 30vw, 236px) / -2);
+  border-radius: 22px; overflow: hidden; box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.16); transform: var(--t); }
+.offer-fan__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.offer-fan__card:nth-child(1) { --t: translateX(-128%) translateY(34px) rotateY(34deg) rotateZ(-7deg) scale(0.8); z-index: 1; }
+.offer-fan__card:nth-child(2) { --t: translateX(-66%) translateY(14px) rotateY(20deg) rotateZ(-3.5deg) scale(0.9); z-index: 2; }
+.offer-fan__card:nth-child(3) { --t: translateX(0) translateY(0) scale(1); z-index: 3; }
+.offer-fan__card:nth-child(4) { --t: translateX(66%) translateY(14px) rotateY(-20deg) rotateZ(3.5deg) scale(0.9); z-index: 2; }
+.offer-fan__card:nth-child(5) { --t: translateX(128%) translateY(34px) rotateY(-34deg) rotateZ(7deg) scale(0.8); z-index: 1; }
+@media (max-width: 560px) {
+  .offer-fan__card:nth-child(1) { --t: translateX(-92%) translateY(30px) rotateY(34deg) rotateZ(-8deg) scale(0.74); }
+  .offer-fan__card:nth-child(2) { --t: translateX(-50%) translateY(12px) rotateY(22deg) rotateZ(-4deg) scale(0.88); }
+  .offer-fan__card:nth-child(4) { --t: translateX(50%) translateY(12px) rotateY(-22deg) rotateZ(4deg) scale(0.88); }
+  .offer-fan__card:nth-child(5) { --t: translateX(92%) translateY(30px) rotateY(-34deg) rotateZ(8deg) scale(0.74); }
+}
+
+/* a sample from every section */
+.offer-samples { max-width: 1180px; margin: 3.4rem auto 0; padding: 0 0 0.5rem; text-align: center; }
+.offer-samples h2 { font-family: var(--font-display); color: var(--sand-50); font-size: clamp(1.6rem, 4.4vw, 2.3rem); margin: 0 0 0.3em; padding: 0 1.25rem; }
+.offer-samples__sub { color: var(--teal-200); margin: 0 auto 1.5rem; padding: 0 1.25rem; max-width: 560px; line-height: 1.6; }
+.offer-samples__rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.6rem 1.25rem 1.4rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.offer-samples__rail::-webkit-scrollbar { display: none; }
+.offer-samples__hint { color: var(--teal-200); font-size: 0.85rem; margin: 0; opacity: 0.85; }
+.offer-sample { flex: 0 0 min(72vw, 250px); scroll-snap-align: center; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px;
+  overflow: hidden; text-align: start; transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 260ms ease, box-shadow 260ms ease, border-color 260ms ease; }
+.offer-sample__play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 1; overflow: hidden; }
+.offer-sample__play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms cubic-bezier(0.23, 1, 0.32, 1); }
+.offer-sample__play:focus-visible { outline: 3px solid var(--gold-500); outline-offset: -3px; }
+.offer-sample__disc { position: absolute; inset-inline-end: 12px; bottom: 12px; width: 60px; height: 60px; border-radius: 50%; background: rgba(4, 38, 46, 0.72);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6); display: grid; place-items: center; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.offer-sample__disc svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.offer-sample__track { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 3; }
+.offer-sample__ring { fill: none; stroke: var(--c, var(--gold-500)); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset 260ms linear; }
+.offer-sample__icon { width: 0; height: 0; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.offer-sample.is-playing .offer-sample__icon { width: 16px; height: 18px; border: 0; margin: 0; background: linear-gradient(90deg, #fff 0 36%, transparent 36% 64%, #fff 64% 100%); }
+.offer-sample .offer-eq { position: absolute; inset-inline-start: 14px; bottom: 16px; height: 22px; margin: 0; }
+.offer-sample .offer-eq i { background: #fff; width: 5px; }
+.offer-sample__body { padding: 0.85rem 1rem 1.05rem; }
+.offer-sample__section { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--c, var(--gold-500)); filter: brightness(1.25); }
+.offer-sample__title { margin: 0.25em 0 0.2em; color: var(--sand-50); font-size: 1.08rem; line-height: 1.3; }
+.offer-sample__about { margin: 0; color: var(--teal-200); font-size: 0.9rem; line-height: 1.45; }
+.offer-sample__done { margin: 0.7em 0 0; color: var(--sand-50); font-size: 0.88rem; line-height: 1.5; }
+.offer-sample__done a { color: var(--gold-500); font-weight: 700; }
+.offer-sample.is-playing { border-color: var(--c, var(--gold-500)); box-shadow: 0 0 0 1px var(--c, var(--gold-500)), 0 24px 44px -20px rgba(0, 0, 0, 0.8); transform: translateY(-6px); }
+.offer-sample.is-playing .offer-sample__play img { transform: scale(1.06); }
+.offer-samples__rail.has-playing .offer-sample:not(.is-playing) { opacity: 0.55; }
+@media (min-width: 900px) {
+  .offer-samples__rail { flex-wrap: wrap; justify-content: center; overflow: visible; padding-inline: 1.25rem; }
+  .offer-sample { flex-basis: 212px; }
+  .offer-samples__hint { display: none; }
+}
+
+/* the hills: the night ends, the morning (the prices) begins */
+.offer-hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 140px; display: block; }
+.offer-hills__far { fill: #0a4a53; }
+.offer-hills__near { fill: var(--sand-100); }
+
+.offer-stats { max-width: 880px; margin: 0.6rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 0.8rem; text-align: center; }
+@media (min-width: 700px) { .offer-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.offer-stat strong { display: block; font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.8rem); color: var(--gold-700); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.offer-stat > span { color: var(--ink); font-size: 0.92rem; line-height: 1.35; }
+.offer-page .offer-plans { margin-top: 2.4rem; }
+.offer-plan--main { position: relative; }
+.offer-plan--main::before { content: ""; position: absolute; inset: -10px; border-radius: 34px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 157, 71, 0.5), transparent); opacity: 0.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .offer-fan__card { animation: offer-float 6.5s ease-in-out infinite alternate; }
+  .offer-fan__card:nth-child(2) { animation-delay: -1.3s; animation-duration: 7.4s; }
+  .offer-fan__card:nth-child(3) { animation-delay: -2.6s; animation-duration: 5.8s; }
+  .offer-fan__card:nth-child(4) { animation-delay: -3.9s; animation-duration: 7.9s; }
+  .offer-fan__card:nth-child(5) { animation-delay: -5.2s; animation-duration: 6.9s; }
+  .offer-motion .offer-fan { opacity: 0; transform: translateY(40px) scale(0.92); }
+  .offer-motion body:not(.auth-pending) .offer-fan { animation: offer-fan-in 1100ms cubic-bezier(0.23, 1, 0.32, 1) 950ms both; }
+  .offer-motion .offer-hero__actions { opacity: 0; transform: translateY(12px); }
+  .offer-motion body:not(.auth-pending) .offer-hero__actions { animation: offer-rise 600ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms both; }
+  .offer-sky__moon { animation: offer-moon 8s ease-in-out infinite alternate; }
+  .offer-plan--main::before { animation: offer-halo 3.6s ease-in-out infinite alternate; }
+  .offer-motion .offer-samples .offer-sample { opacity: 0; transform: translateY(30px) rotateX(8deg); }
+  .offer-motion .offer-samples.is-in .offer-sample { opacity: 1; transform: none; }
+  .offer-motion .offer-samples.is-in .offer-sample.is-playing { transform: translateY(-6px); }
+  .offer-motion .offer-samples.is-in .offer-sample:nth-child(2) { transition-delay: 70ms; }
+  .offer-motion .offer-samples.is-in .offer-sample:nth-child(3) { transition-delay: 140ms; }
+  .offer-motion .offer-samples.is-in .offer-sample:nth-child(4) { transition-delay: 210ms; }
+  .offer-motion .offer-samples.is-in .offer-sample:nth-child(5) { transition-delay: 280ms; }
+  .offer-motion .offer-samples.is-in .offer-sample:nth-child(n+6) { transition-delay: 340ms; }
+  .offer-motion .offer-samples.is-in .offer-sample { transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1), opacity 600ms ease, box-shadow 260ms ease, border-color 260ms ease; }
+  .offer-motion .offer-stat { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 600ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .offer-motion .offer-stats.is-in .offer-stat { opacity: 1; transform: none; }
+  .offer-motion .offer-stats.is-in .offer-stat:nth-child(2) { transition-delay: 90ms; }
+  .offer-motion .offer-stats.is-in .offer-stat:nth-child(3) { transition-delay: 180ms; }
+  .offer-motion .offer-stats.is-in .offer-stat:nth-child(4) { transition-delay: 270ms; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .offer-sample:hover { transform: translateY(-6px); }
+  .offer-sample:hover .offer-sample__play img { transform: scale(1.06); }
+  .offer-sample:hover .offer-sample__disc { transform: scale(1.1); }
+}
+@keyframes offer-float { from { transform: var(--t) translateY(0); } to { transform: var(--t) translateY(-12px); } }
+@keyframes offer-fan-in { from { opacity: 0; transform: translateY(40px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes offer-moon { from { opacity: 0.85; } to { opacity: 1; } }
+@keyframes offer-halo { from { opacity: 0.25; transform: scale(0.98); } to { opacity: 0.65; transform: scale(1.02); } }
+@media (max-width: 700px) { .offer-sky__moon { top: 16px; inset-inline-start: 5%; width: 46px; height: 46px; box-shadow: inset -13px 4px 0 0 #ffe9a8; } }
