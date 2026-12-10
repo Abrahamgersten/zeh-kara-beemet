@@ -228,3 +228,12 @@ body.has-sticky .site-footer { padding-bottom: 6.5rem; }
   .sticky-buy, .invite__card { animation: none; }
   .locked-card, .locked-card__media img { transition: none; }
 }
+
+/* פס האור מדף המכירה, על הכפתורים שמזמינים לפתוח עוד פרקים (אברהם, 10.12.2026). כאן הוא חוזר כל 5 שניות */
+a.btn--primary[data-buy], a.btn--primary[data-invite-go] { position: relative; overflow: hidden; }
+a.btn--primary[data-buy]::after, a.btn--primary[data-invite-go]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent); transform: translateX(-130%) skewX(-18deg); }
+@media (prefers-reduced-motion: no-preference) {
+  a.btn--primary[data-buy]::after, a.btn--primary[data-invite-go]::after { animation: more-sheen 5s cubic-bezier(0.23, 1, 0.32, 1) 700ms infinite; }
+}
+@keyframes more-sheen { 0% { transform: translateX(-130%) skewX(-18deg); } 20%, 100% { transform: translateX(330%) skewX(-18deg); } }
