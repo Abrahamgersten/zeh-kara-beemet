@@ -1826,7 +1826,7 @@ const CATEGORIES = [
         parasha: "מקץ",
         description: "חלומות פרעה על הפרות והשיבולים, יוסף יוצא מבית הסוהר ונעשה משנה למלך מצרים, שבע שנות השובע ושבע שנות הרעב, האחים יורדים לקנות אוכל ולא מזהים את יוסף, והגביע שנמצא בשקו של בנימין.",
         image: "assets/images/parasha-miketz.jpeg",
-        audio: "assets/audio/parasha-miketz-sfx5.mp3",
+        audio: "assets/audio/parasha-miketz-sfx6.mp3",
       },
     ],
   },
