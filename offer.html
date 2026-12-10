@@ -50,13 +50,13 @@
   <p id="offer-preview-note" class="offer-preview-note" hidden>אתם מחוברים כמנויים. כך נראה דף ההצטרפות למי שעוד לא מנוי.</p>
   <section class="offer-hero offer-hero--plans">
     <img class="offer-hero__illustration" src="icons/icon-512.png" alt="ילד קורא סיפורי צדיקים לפני השינה" width="128" height="128">
-    <p class="hero__eyebrow">רגע קסום לפני השינה, כל ערב מחדש</p>
-    <h1 class="offer-hero__title">זֶה קָרָה בֶּאֱמֶת</h1>
-    <p class="offer-hero__sub">סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. בלי מסכים ובלי פרסומות. בחרו את התוכנית שמתאימה למשפחה שלכם. בשתיהן החודש הראשון עולה שקל אחד.</p>
+    <p class="hero__eyebrow">זה קרה באמת</p>
+    <h1 class="offer-hero__title">סיפור חדש לפני השינה, בכל ערב</h1>
+    <p class="offer-hero__sub">הילדים שוכבים במיטה, עוצמים עיניים ומקשיבים. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. רק שמע: בלי מסכים ובלי פרסומות. החודש הראשון עולה שקל אחד.</p>
     <div class="offer-hero__benefits">
-      <span>🎧 תוכן חדש כל שבוע</span>
-      <span>👨‍👩‍👧‍👦 מתאים לכל המשפחה</span>
-      <span>📵 זמן איכות בלי מסכים</span>
+      <span>🎧 פרק חדש בכל יום</span>
+      <span>👨‍👩‍👧‍👦 מנוי אחד לכל המשפחה</span>
+      <span>📵 רק שמע, בלי מסכים</span>
     </div>
   </section>
 
@@ -95,6 +95,31 @@
     </article>
   </section>
 
+  <p class="offer-terms">בשתי התוכניות: החודש הראשון עולה <span data-price="first">1</span> ₪, המנוי הוא לכל המשפחה, ואפשר לבטל בכל עת.</p>
+
+  <section class="offer-compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">מה ההבדל, בקצרה</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">מה מקבלים</th><th scope="col">פרק חדש כל יום</th><th scope="col">המנוי המלא</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">פרק חדש בכל יום בקבוצת הוואטסאפ של המנויים</th><td>כן</td><td>כן</td></tr>
+        <tr><th scope="row">כל הבדיחות באתר</th><td>כן</td><td>כן</td></tr>
+        <tr><th scope="row">הפרקים באתר</th><td>של השבועיים האחרונים</td><td>כולם, יותר מ-150</td></tr>
+        <tr><th scope="row">הסיפורים בהמשכים, 49 פרקים</th><td>לא</td><td>כן</td></tr>
+        <tr><th scope="row">המחיר לחודש, אחרי החודש הראשון</th><td><span data-price="daily">22</span> ₪</td><td><span data-price="full">26</span> ₪</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="offer-taste" aria-labelledby="taste-title">
+    <h2 id="taste-title">רוצים לשמוע קודם?</h2>
+    <p>זה הפרק הראשון של "אי היהלומים", אחד מחמשת הסיפורים בהמשכים. אפשר להאזין לו כאן, בלי להירשם.</p>
+    <audio id="offer-taste-audio" controls preload="none" src="assets/audio/diamond-island-ch01-sfx3.mp3"></audio>
+    <p class="offer-taste__proof">יותר מ-2,900 חברים כבר מקבלים את הסיפורים שלנו בקבוצות הוואטסאפ.</p>
+  </section>
+
   <section class="offer-join" id="join">
     <div class="offer-join__card">
       <h2 class="offer-join__title">הצטרפות</h2>
@@ -126,6 +151,14 @@
     <details>
       <summary>מה ההבדל בין שתי התוכניות?</summary>
       <p>בתוכנית "פרק חדש כל יום" אנחנו בוחרים בשבילכם פרק אחד ליום ושולחים אותו לקבוצת המנויים, ובאתר פתוחים הפרקים של השבועיים האחרונים וכל הבדיחות. במנוי המלא כל האתר פתוח, ואתם בוחרים בעצמכם מה לשמוע, כולל הסיפורים בהמשכים. גם הפרק היומי מגיע אליכם באותה קבוצה.</p>
+    </details>
+    <details>
+      <summary>מה ההבדל בין המנוי לבין קבוצת הסיפורים החינמית?</summary>
+      <p>בקבוצה החינמית מגיע סיפור פעמיים בשבוע. במנוי מגיע פרק חדש בכל יום, מיום ראשון עד יום שישי, והאתר נפתח לכם לפי התוכנית שבחרתם.</p>
+    </details>
+    <details>
+      <summary>איך מאזינים?</summary>
+      <p>הפרק היומי מגיע כקובץ שמע לקבוצת הוואטסאפ של המנויים, ומאזינים לו ישר מהטלפון. באתר מאזינים מכל טלפון או מחשב, בלי להתקין שום דבר.</p>
     </details>
     <details>
       <summary>האם זה מנוי שמתחדש?</summary>
@@ -164,6 +197,36 @@
   // ?preview=1: מנוי מחובר (אברהם) רואה את הדף בלי לעבור לאתר. ?upgrade=1: מנוי "פרק כל יום" שלחץ על פרק נעול.
   const stay = q.has("preview") || q.has("upgrade");
 
+  // מדידה (supabase/migrations/0038): כל צעד נספר פעם אחת לדפדפן. ?c=<ערוץ> בקישור אומר מאיפה האדם הגיע.
+  // מנוי שמסתכל על הדף (preview / upgrade) לא נספר.
+  const channel = (() => {
+    const c = (q.get("c") || "").toLowerCase();
+    try {
+      if (/^[a-z0-9-]{1,30}$/.test(c)) sessionStorage.setItem("zkb_offer_channel", c);
+      return sessionStorage.getItem("zkb_offer_channel") || "direct";
+    } catch (_) { return /^[a-z0-9-]{1,30}$/.test(c) ? c : "direct"; }
+  })();
+  const visitor = (() => {
+    try {
+      let v = localStorage.getItem("zkb_story_visitor");
+      if (!v) {
+        v = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+        localStorage.setItem("zkb_story_visitor", v);
+      }
+      return v;
+    } catch (_) { return null; }
+  })();
+  let counted = false; // set once we know the visitor is not a subscriber
+  const sentEvents = new Set();
+  function track(event, plan) {
+    const key = event + ":" + (plan || "");
+    if (!counted || sentEvents.has(key) || !isSupabaseConfigured()) return;
+    sentEvents.add(key);
+    try {
+      getSupabaseClient().rpc("offer_event", { p_event: event, p_plan: plan || null, p_channel: channel, p_visitor: visitor }).then(() => {}, () => {});
+    } catch (_) {}
+  }
+
   document.querySelectorAll("[data-price]").forEach((el) => {
     const k = el.dataset.price;
     el.textContent = k === "first" ? PLANS.firstMonth : PLANS[k].price;
@@ -177,6 +240,7 @@
   document.querySelectorAll("[data-choose]").forEach((btn) => {
     btn.addEventListener("click", () => {
       choose(btn.dataset.choose);
+      track("choose", btn.dataset.choose);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("join").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       document.getElementById("offer-phone").focus({ preventScroll: true });
@@ -196,8 +260,13 @@
         }
       }
     }
+    counted = !stay;
+    track("view");
     revealPage();
   })();
+
+  document.getElementById("offer-taste-audio").addEventListener("play", () => track("taste"));
+  ["offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
 
   const form = document.getElementById("offer-form");
   form.addEventListener("submit", async (e) => {
@@ -234,6 +303,7 @@
     }
     btn.disabled = false;
     if (ok) {
+      track("sent", plan);
       form.hidden = true;
       statusEl.textContent = "";
       const done = document.createElement("p");
