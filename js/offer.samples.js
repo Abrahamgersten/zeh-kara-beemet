@@ -70,13 +70,13 @@ window.ZKB_OFFER_SAMPLES = [
     "about": "רעיון אחד מתוך הפרשה"
   },
   {
-    "slug": "invention-of-writing",
+    "slug": "how-magic-tricks-work",
     "section": "אור בהשכלה",
     "icon": "📚",
     "color": "#9b6fd1",
-    "title": "המצאת הכתב",
-    "image": "assets/images/offer/invention-of-writing.webp",
-    "audio": "assets/audio/invention-of-writing-sfx5.mp3",
+    "title": "איך עובדים הטריקים של הקוסמים?",
+    "image": "assets/images/offer/how-magic-tricks-work.webp",
+    "audio": "assets/audio/how-magic-tricks-work-sfx4.mp3",
     "seconds": 75,
     "about": "ידע כללי ומדע"
   },
@@ -103,4 +103,4 @@ window.ZKB_OFFER_SAMPLES = [
     "about": "בדיחות לכל המשפחה"
   }
 ];
-window.ZKB_OFFER_FAN = ["invention-of-writing", "wise-builder", "kol-nidrei-drunkard", "diamond-island-ch01", "parasha-bereishit"];
+window.ZKB_OFFER_FAN = ["how-magic-tricks-work", "wise-builder", "kol-nidrei-drunkard", "diamond-island-ch01", "parasha-bereishit"];
