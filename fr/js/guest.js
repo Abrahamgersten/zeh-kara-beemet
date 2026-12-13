@@ -326,13 +326,16 @@
   /* ---------- the WhatsApp group, only AFTER the subscription window (Avraham, 2026-11-18) ----------
      The site leads to the subscription plan, so the group never stands beside it. It is offered in two places only:
      to whoever closed the subscription window without leaving a phone (once a day per browser), and inside the
-     "thank you" of whoever left one. Hebrew only (the group is in Hebrew). The link is the join page with its own
-     campaign code, so campaigns.html counts who came from here (migration 0033). */
-  const GROUP_URL = "https://abrahamgersten.github.io/zeh-kara-beemet/whatsapp/?c=gift-site";
+     "thank you" of whoever left one. The link is the join page with its own campaign code, so campaigns.html counts who
+     came from here (migration 0033). 14.12 (Avraham: everything in English and French too): the English and French
+     sites offer the group of their own language (en/join/, fr/join/, Tools/multilang/build_pages.py). */
+  const GROUP_URL = EN
+    ? "https://abrahamgersten.github.io/zeh-kara-beemet/" + document.documentElement.lang + "/join/"
+    : "https://abrahamgersten.github.io/zeh-kara-beemet/whatsapp/?c=gift-site";
   const GROUP_SEEN = "zkb_guest_group_day";
   let pendingGroup = false;
   let groupShown = false;
-  const groupLink = (first) => `<a class="btn btn--primary share-sheet__primary" href="${GROUP_URL}" target="_blank" rel="noopener" data-gift-group${first ? " data-gift-first" : ""}>להצטרפות לקבוצה</a>`;
+  const groupLink = (first) => `<a class="btn btn--primary share-sheet__primary" href="${GROUP_URL}" target="_blank" rel="noopener" data-gift-group${first ? " data-gift-first" : ""}>${L(`להצטרפות לקבוצה`, `Rejoindre le groupe`)}</a>`;
   function wireGroup() {
     card.querySelectorAll("[data-gift-group]").forEach((a) => a.addEventListener("click", () => setTimeout(close, 0)));
   }
@@ -345,7 +348,7 @@
     }
   }
   function groupInvite() {
-    if (EN || !on || groupShown) return;
+    if (!on || groupShown) return;
     try {
       if (localStorage.getItem(GROUP_SEEN) === dayOf(new Date())) return;
     } catch (e) {
@@ -353,11 +356,11 @@
     }
     groupSeen();
     show(`
-      <h2 class="share-sheet__title" id="gift-title">רוצים לקבל סיפור כזה פעמיים בשבוע, בחינם?</h2>
-      <p class="gift-sheet__text">בקבוצת הוואטסאפ שלנו מחכים לכם סיפורים מרתקים לילדים:<br>🎧 <strong>בכל יום שני</strong> - סיפור צדיקים.<br>📖 <strong>בכל יום חמישי</strong> - מה בפרשה.</p>
+      <h2 class="share-sheet__title" id="gift-title">${L(`רוצים לקבל סיפור כזה פעמיים בשבוע, בחינם?`, `Vous voulez recevoir une histoire comme celle-ci chaque semaine, gratuitement ?`)}</h2>
+      <p class="gift-sheet__text">${L(`בקבוצת הוואטסאפ שלנו מחכים לכם סיפורים מרתקים לילדים:<br>🎧 <strong>בכל יום שני</strong> - סיפור צדיקים.<br>📖 <strong>בכל יום חמישי</strong> - מה בפרשה.`, `Des histoires captivantes pour les enfants vous attendent dans notre groupe WhatsApp silencieux :<br>🎧 <strong>Chaque semaine</strong> - une nouvelle histoire de tsadikim.`)}</p>
       <div class="share-sheet__actions">
         ${groupLink(true)}
-        <button class="share-sheet__link" type="button" data-gift-close>לא עכשיו</button>
+        <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Pas maintenant`)}</button>
       </div>`);
     wireGroup();
   }
@@ -781,9 +784,9 @@
           show(`
             <h2 class="share-sheet__title" id="gift-title">${L(`תודה! רשמנו 🎧`, `Merci ! C'est noté 🎧`)}</h2>
             <p class="gift-sheet__text">${L(`נעדכן אתכם ברגע שתוכנית המנויים תיפתח.`, `Nous vous préviendrons dès que l'abonnement ouvrira.`)}</p>
-            ${EN ? "" : `<p class="gift-sheet__text">ובינתיים, רוצים לקבל סיפור פעמיים בשבוע, בחינם? הצטרפו לקבוצת הוואטסאפ שלנו.</p>`}
-            <div class="share-sheet__actions">${EN ? "" : groupLink(true)}<button class="${EN ? "btn btn--primary share-sheet__primary" : "share-sheet__link"}" type="button" data-gift-close ${L(`>סגירה<`, `data-gift-first>Fermer<`)}/button></div>`);
-          if (!EN) {
+            <p class="gift-sheet__text">${L(`ובינתיים, רוצים לקבל סיפור פעמיים בשבוע, בחינם? הצטרפו לקבוצת הוואטסאפ שלנו.`, `En attendant, vous voulez recevoir une histoire chaque semaine, gratuitement ? Rejoignez notre groupe WhatsApp.`)}</p>
+            <div class="share-sheet__actions">${groupLink(true)}<button class="share-sheet__link" type="button" data-gift-close>${L(`סגירה`, `Fermer`)}</button></div>`);
+          {
             groupSeen();
             wireGroup();
           }
