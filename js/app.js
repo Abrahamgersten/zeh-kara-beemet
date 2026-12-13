@@ -1748,6 +1748,12 @@ const CATEGORIES = [
         image: "assets/images/leafcutter-ant.jpeg",
         audio: "assets/audio/leafcutter-ant-sfx6.mp3",
       },
+      {
+        title: "הפלא של נדידת הציפורים",
+        description: "תחשבו שאתם צריכים לנסוע לבד לארץ רחוקה, בלי מפה ובלי מצפן, ובשנה הבאה לחזור בדיוק לאותו מקום. הציפורים עושות את זה בכל שנה. איך הן יודעות לאן לעוף? מצפן שבתוך הגוף, השמש והכוכבים, וזיכרון של הרים, נהרות וחופים. וגרשון העגור נוחת לפרק, באמצע המסע, ועדיין מחפש את המשקפיים שלו.",
+        image: "assets/images/bird-migration.jpeg",
+        audio: "assets/audio/bird-migration-sfx4.mp3",
+      },
     ],
   },
   {
@@ -1946,6 +1952,15 @@ const CATEGORIES = [
         pdf: "assets/pdf/parasha-idea-shemot.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
+      {
+        title: "רעיון לפרשת וארא",
+        parasha: "וארא",
+        description: "ביום ההולדת שלו ידעני קיבל מסבא פנס חזק, וכל השבוע הוא מאיר בו בלילה לשלוימי בפנים ועושה קול של מפלצת. אבא מספר לו על מכת דם, למה ה' העניש את המצרים דווקא ביאור, ולמה לא משה רבנו הכה אותו. ומה ידעני מחליט לעשות עם הפנס?",
+        image: "assets/images/parasha-idea-vaera.jpeg",
+        audio: "assets/audio/parasha-idea-vaera-sfx6.mp3",
+        pdf: "assets/pdf/parasha-idea-vaera.pdf",
+        pointsItemKey: "parasha-report-weekly",
+      },
     ],
   },
   {
@@ -2021,6 +2036,18 @@ const CATEGORIES = [
         description: "תפוח שאף אחד לא נגע בו מתקלקל בכל זאת. מי האשמים? ולמה בלי החיידקים והפטריות לא היו יכולים להיות חיים בעולם? ונפתלי החקלאי, ששומר כל קליפה כמו אוצר, מסביר למה הוא בכלל לא אומר איכס.",
         image: "assets/images/food-spoilage-v2.jpeg",
         audio: "assets/audio/food-spoilage-sfx5.mp3",
+      },
+      {
+        title: "איך עובד המנוע של המכונית?",
+        description: "כל מכונית, גם מכונית ספורט מהירה וגם מכונית משפחתית רגילה, נוסעת בזכות דבר אחד: המנוע. מה קורה בתוך הצילינדרים, מה מזיז את הבוכנה, ולמה בתוך המנוע יש פיצוצים קטנים כל הזמן. ומוטל המכונאי, עם הידיים השחורות משמן, מלמד את השיר של ארבע הפעימות.",
+        image: "assets/images/car-engine.jpeg",
+        audio: "assets/audio/car-engine-sfx4.mp3",
+      },
+      {
+        title: "מסתורי המגנטיות: איך עובד המצפן?",
+        description: "איך יודעים לאן להפליג באמצע הים, כשאין שלטים ואין דרכים, והעננים מסתירים את הכוכבים? בעזרת המצפן. מה קורה עמוק בבטן של כדור הארץ שהופך אותו למגנט ענק, למה המחט תמיד מצביעה לצפון, ואיך הכוח המגנטי שומר עלינו. ושמשון הספן, שלושים שנה בים, מספר על האי הקטן שגילה פעם.",
+        image: "assets/images/compass-magnetism.jpeg",
+        audio: "assets/audio/compass-magnetism-sfx4.mp3",
       },
     ],
   },
