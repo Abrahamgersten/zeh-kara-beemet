@@ -24,6 +24,20 @@
   } catch (e) {
     return;
   }
+  // 14.12: the English and French share pages (en/share/, fr/share/, Tools/multilang/build_pages.py) use this same file:
+  // their wording comes in CFG.strings, and their steps are counted under actions that start with the language ("en-share-tap").
+  const T = Object.assign({
+    preparing: "מכינים את הסרטון...",
+    where: "בוואטסאפ בוחרים חברים, משפחה או קבוצות, ושולחים.",
+    whereStatus: "בוואטסאפ בוחרים למעלה \"הסטטוס שלי\", ושולחים.",
+    copied: "המלל הועתק: מדביקים אותו בלחיצה ארוכה.",
+    thanks: "תודה רבה! 💛",
+    again: "הסרטון מוכן. לחצו שוב על הכפתור.",
+    fail: "לא הצלחנו להכין את הסרטון. בדקו את החיבור לאינטרנט ונסו שוב.",
+    computer: "הסרטון נשמר במחשב, והמלל הועתק.\nפותחים את וואטסאפ, מצרפים את הסרטון ומדביקים את המלל.",
+    computer_no_copy: "הסרטון נשמר במחשב. פותחים את וואטסאפ ומצרפים אותו.",
+  }, CFG.strings || {});
+  const LANG = CFG.lang || "he";
   const TEST = new URLSearchParams(location.search).get("t") === "1";
   const KEY = "sb_publishable_AcpmlZnxKM4yJxr1OsoSjw_CG6Kt2pz";
   const API = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/";
@@ -57,15 +71,15 @@
   function logStep(action) {
     if (TEST || location.hostname !== "abrahamgersten.github.io") return;
     try {
-      rpc("log_map_event", { p_action: action, p_visitor: visitor(), p_source: SOURCE }).catch(() => {});
+      rpc("log_map_event", { p_action: (LANG === "he" ? "" : LANG + "-") + action, p_visitor: visitor(), p_source: SOURCE }).catch(() => {});
     } catch (e) {
       // never affects the page
     }
   }
   function track(event) {
-    if (TEST || location.hostname !== "abrahamgersten.github.io") return;
+    if (TEST || LANG !== "he" || location.hostname !== "abrahamgersten.github.io") return;
     try {
-      rpc("log_story_event", { p_slug: CFG.serial, p_lang: "he", p_event: event, p_visitor: visitor(), p_campaign: null }).catch(() => {});
+      rpc("log_story_event", { p_slug: CFG.serial, p_lang: LANG, p_event: event, p_visitor: visitor(), p_campaign: null }).catch(() => {});
     } catch (e) {
       // never affects the page
     }
@@ -93,7 +107,7 @@
 
     // what the button sends: { video | image, text, name }
     const item = KIND === "groups"
-      ? Promise.resolve({ video: CFG.invite.video, text: CFG.invite.text, name: "sipur-lifnei-hashena.mp4" })
+      ? Promise.resolve({ video: CFG.invite.video, text: CFG.invite.text, name: CFG.invite.name || "sipur-lifnei-hashena.mp4" })
       : rpc("guest_status")
         .then((r) => (r.ok ? r.json() : null))
         .then((m) => {
@@ -115,7 +129,7 @@
     function progress() {
       if (!waiting) return;
       const pct = rec.total ? Math.min(99, Math.round((rec.loaded / rec.total) * 100)) : null;
-      btn.textContent = pct === null ? "מכינים את הסרטון..." : `מכינים את הסרטון... ${pct}%`;
+      btn.textContent = pct === null ? T.preparing : `${T.preparing} ${pct}%`;
     }
 
     function load() {
@@ -151,7 +165,7 @@
       return loading;
     }
 
-    const WHERE = KIND === "status" ? "בוואטסאפ בוחרים למעלה \"הסטטוס שלי\", ושולחים." : "בוואטסאפ בוחרים חברים, משפחה או קבוצות, ושולחים.";
+    const WHERE = KIND === "status" ? T.whereStatus : T.where;
 
     async function send() {
       track(KIND === "status" ? "status" : "share");
@@ -160,16 +174,16 @@
         // a computer: the file is saved and the text is copied
         saveToComputer(ready);
         const ok = await copy(got.text);
-        note(ok ? "הסרטון נשמר במחשב, והמלל הועתק.\nפותחים את וואטסאפ, מצרפים את הסרטון ומדביקים את המלל." : "הסרטון נשמר במחשב. פותחים את וואטסאפ ומצרפים אותו.");
+        note(ok ? T.computer : T.computer_no_copy);
         return;
       }
-      note(isApple ? WHERE + "\nהמלל הועתק: מדביקים אותו בלחיצה ארוכה." : WHERE);
+      note(isApple ? WHERE + "\n" + T.copied : WHERE);
       const copied = isApple ? copy(got.text) : Promise.resolve(false); // on this tap, before the menu (iPhone drops the text)
       const attempts = isApple ? [{ files: [ready] }] : [{ files: [ready], text: got.text }, { files: [ready] }];
       for (const data of attempts) {
         try {
           await navigator.share(data);
-          note("תודה רבה! 💛");
+          note(T.thanks);
           step("done");
           return;
         } catch (err) {
@@ -179,7 +193,7 @@
       }
       await copied;
       step("retry");
-      note("הסרטון מוכן. לחצו שוב על הכפתור.");
+      note(T.again);
     }
 
     btn.addEventListener("click", async () => {
@@ -198,7 +212,7 @@
       btn.textContent = LABEL;
       if (!file) {
         step("fail");
-        note("לא הצלחנו להכין את הסרטון. בדקו את החיבור לאינטרנט ונסו שוב.");
+        note(T.fail);
         return;
       }
       send(); // a short wait usually keeps the tap; when not, send() asks for one more tap
