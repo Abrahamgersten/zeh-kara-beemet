@@ -26,7 +26,20 @@
     location.replace("../../" + (old === "groups" ? "share" : "status") + "/");
     return;
   }
-  const UP = "../../";
+  // (14.12) the same page in English and French (en/s/wondrous-map/, fr/s/wondrous-map/, tools/build_map_campaign_lang.mjs):
+  // the wording comes in CFG.strings, the site root in CFG.up, and a chapter's picture or recording may be a full URL
+  const LANG = CFG.lang || "he";
+  const UP = CFG.up || "../../";
+  const T = Object.assign({
+    playAll: "נגן ברצף את כל הפרקים הזמינים", fresh: "הפרק החדש · ", chapterOf: "פרק {i} מתוך {n}",
+    play: "הפעלת ", seek: "התקדמות ההקראה של ", error: "לא הצלחנו לטעון את ההקלטה. בדקו את החיבור לאינטרנט ונסו שוב.",
+    count: "אנחנו כבר {n} משפחות", allOpen: "כל {n} הפרקים כבר פתוחים. תודה לכל מי שהזמין עוד משפחה!",
+    left: "עוד {n} משפחות, ופרק {k} נפתח לכולם.", left1: "עוד {n} משפחות, ופרק {k} נפתח לכולם.",
+    at: "כשנגיע ל-{n} משפחות, פרק {k} נפתח לכולם.", toGoal: " עוד {n} משפחות, והגענו ליעד.", bar: "כמה התקדמנו אל היעד",
+    locale: "he-IL",
+  }, CFG.strings || {});
+  const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  const url = (rel) => (/^https?:/.test(rel) ? rel : UP + rel);
   // every click of the campaign is counted in its own table (Avraham, 26.11; supabase/migrations/0034)
   const TEST = params.get("t") === "1";
   const API = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/";
@@ -51,7 +64,7 @@
         method: "POST",
         keepalive: true,
         headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({ p_action: action, p_visitor: visitor(), p_source: SOURCE }),
+        body: JSON.stringify({ p_action: (LANG === "he" ? "" : LANG + "-") + action, p_visitor: visitor(), p_source: SOURCE }),
       }).catch(() => {});
     } catch (e) {
       // never affects the page
@@ -59,29 +72,29 @@
   }
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const num = (n) => Number(n).toLocaleString("he-IL");
+  const num = (n) => Number(n).toLocaleString(T.locale);
 
   function chapterHTML(ch, i, total, now) {
     const media = ch.image
-      ? `<div class="content-card__media"><img class="content-card__main-img" src="${esc(UP + ch.image)}" alt="${esc(ch.title)}" width="1024" height="1024"${now ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`
+      ? `<div class="content-card__media"><img class="content-card__main-img" src="${esc(url(ch.image))}" alt="${esc(ch.title)}" width="1024" height="1024"${now ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`
       : "";
     const row = now && i > 0
-      ? `<div class="map-row"><button class="btn btn--outline" type="button" id="map-play-all">נגן ברצף את כל הפרקים הזמינים</button></div>`
+      ? `<div class="map-row"><button class="btn btn--outline" type="button" id="map-play-all">${esc(T.playAll)}</button></div>`
       : "";
     return `<article class="content-card is-visible serial-chapter${now ? " serial-now" : ""}" id="${esc(ch.slug)}">${media}
       <div class="content-card__body">
-        <span class="content-card__eyebrow">${now && total > 1 ? "הפרק החדש · " : ""}פרק ${i + 1} מתוך ${total}</span>
+        <span class="content-card__eyebrow">${now && total > 1 ? esc(T.fresh) : ""}${esc(fill(T.chapterOf, { i: i + 1, n: total }))}</span>
         <h2 class="content-card__title">${esc(ch.title)}</h2>
         ${ch.description ? `<p class="content-card__desc">${esc(ch.description)}</p>` : ""}
         <div class="player-wrap">
-          <div class="player" data-src="${esc(UP + ch.audio)}" data-slug="${esc(ch.slug)}" data-title="${esc(ch.title)}" data-order="${i + 1}">
-            <button class="player__btn" type="button" aria-label="הפעלת ${esc(ch.title)}">▶</button>
+          <div class="player" data-src="${esc(url(ch.audio))}" data-slug="${esc(ch.slug)}" data-title="${esc(ch.title)}" data-order="${i + 1}">
+            <button class="player__btn" type="button" aria-label="${esc(T.play + ch.title)}">▶</button>
             <div class="player__body">
-              <input class="player__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="התקדמות ההקראה של ${esc(ch.title)}">
+              <input class="player__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="${esc(T.seek + ch.title)}">
               <div class="player__times"><span class="player__current">0:00</span><span class="player__duration">--:--</span></div>
             </div>
           </div>
-          <p class="story-player-error" role="alert" hidden>לא הצלחנו לטעון את ההקלטה. בדקו את החיבור לאינטרנט ונסו שוב.</p>
+          <p class="story-player-error" role="alert" hidden>${esc(T.error)}</p>
         </div>${row}
       </div>
     </article>`;
@@ -98,13 +111,13 @@
     const earlier = state.chapters.slice(0, open - 1);
     $("map-chapters").innerHTML = earlier.map((ch, i) => chapterHTML(ch, i, total, false)).join("\n");
     $("map-chapters").hidden = $("map-earlier").hidden = !earlier.length;
-    $("serial-data").textContent = JSON.stringify({ serial: CFG.serial, lang: "he", chapters: state.chapters.map((c) => c.slug) });
+    $("serial-data").textContent = JSON.stringify({ serial: CFG.serial, lang: LANG, chapters: state.chapters.map((c) => c.slug) });
 
     const count = Number(state.count) > 0 ? Number(state.count) : null;
-    $("map-count").textContent = count ? `אנחנו כבר ${num(count)} משפחות` : "";
+    $("map-count").textContent = count ? fill(T.count, { n: num(count) }) : "";
     const bar = $("map-bar");
     if (done) {
-      $("map-left").textContent = `כל ${total} הפרקים כבר פתוחים. תודה לכל מי שהזמין עוד משפחה!`;
+      $("map-left").textContent = fill(T.allOpen, { n: total });
       bar.hidden = true;
       return;
     }
@@ -112,22 +125,22 @@
     const left = count && nextAt ? Math.max(1, nextAt - count) : null;
     const toGoal = count && goal > count ? goal - count : null;
     const nextLine = state.left_text ? state.left_text : left
-      ? `עוד ${num(left)} משפחות, ופרק ${open + 1} נפתח לכולם.`
-      : `כשנגיע ל-${num(nextAt)} משפחות, פרק ${open + 1} נפתח לכולם.`;
-    $("map-left").textContent = nextLine + (toGoal ? ` עוד ${num(toGoal)} משפחות, והגענו ליעד.` : "");
+      ? fill(left === 1 ? T.left1 : T.left, { n: num(left), k: open + 1 })
+      : fill(T.at, { n: num(nextAt), k: open + 1 });
+    $("map-left").textContent = nextLine + (toGoal ? fill(T.toGoal, { n: num(toGoal) }) : "");
     if (count && goal) {
-      const start = 2600; // where the count stood when the goal was set
+      const start = CFG.start != null ? Number(CFG.start) : 2600; // where the count stood when the goal was set
       const pct = Math.max(4, Math.min(100, Math.round(((count - start) / (goal - start)) * 100)));
       bar.hidden = false;
       bar.setAttribute("aria-valuenow", String(pct));
-      bar.setAttribute("aria-label", "כמה התקדמנו אל היעד");
+      bar.setAttribute("aria-label", T.bar);
       requestAnimationFrame(() => { bar.firstElementChild.style.width = pct + "%"; });
     }
   }
 
   function startPlayer() {
     const s = document.createElement("script");
-    s.src = UP + "js/serial.js?v=2";
+    s.src = UP + "js/serial.js?v=3";
     s.onload = () => {
       const all = $("map-play-all");
       if (all && window.ZkbSerial) all.addEventListener("click", () => { step("play-all"); window.ZkbSerial.playAll(); });

@@ -126,7 +126,7 @@
       const on = p === active && !audio.paused;
       p.btn.textContent = on ? "❚❚" : "▶";
       p.btn.classList.toggle("is-playing", on);
-      p.btn.setAttribute("aria-label", (on ? "השהיית " : "הפעלת ") + p.title);
+      p.btn.setAttribute("aria-label", (LANG === "en" ? (on ? "Pause " : "Play ") : LANG === "fr" ? (on ? "Mettre en pause " : "Écouter ") : (on ? "השהיית " : "הפעלת ")) + p.title);
       if (p.card) p.card.classList.toggle("is-current", p === active);
     });
   }
@@ -154,7 +154,7 @@
     }
     if ("mediaSession" in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: p.title, artist: "זה קרה באמת" });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: p.title, artist: LANG === "en" ? "It Really Happened!" : LANG === "fr" ? "C'est vraiment arrivé !" : "זה קרה באמת" });
       } catch (e) {
         // older browsers
       }

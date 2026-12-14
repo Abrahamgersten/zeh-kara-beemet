@@ -51,6 +51,14 @@ const CATEGORIES = [
         "theme": "island",
         "image": "../assets/images/serials/diamond-island.jpg",
         "blurb": "Moché, un père de famille très pauvre, prend la mer vers une île lointaine faite entièrement de diamants, et il y découvre ce qui a vraiment de la valeur dans la vie. Une aventure en douze chapitres."
+      },
+      {
+        "id": "wondrous-map",
+        "name": "La Carte Merveilleuse",
+        "icon": "🗺️",
+        "theme": "map",
+        "image": "../assets/images/serials/wondrous-map.jpg",
+        "blurb": "Un roi au grand cœur, un petit garçon curieux nommé Ferdinand, et une carte géante qui disparaît en un instant. Une parabole de Rabbi Na'hman de Breslev, en dix chapitres."
       }
     ],
     "episodes": [
@@ -61,6 +69,174 @@ const CATEGORIES = [
         "description": "La famille pauvre de Moché traverse encore une nuit difficile, et Moché décide que demain, tout va changer.",
         "image": "../assets/images/diamond-island-ch01.jpg",
         "audio": "../assets/audio/fr/diamond-island-ch01-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 2",
+        "title": "Chapitre 2 : Une journée au marché",
+        "description": "Moché cherche du travail dans le marché plein de monde, et soudain il entend une rumeur étrange qui va changer sa vie.",
+        "image": "../assets/images/diamond-island-ch02.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch02-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 3",
+        "title": "Chapitre 3 : La rumeur de l'Île aux Diamants",
+        "description": "Une île lointaine, faite entièrement de diamants ? Un seul bateau s'y rend, et il part demain.",
+        "image": "../assets/images/diamond-island-ch03.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch03-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 4",
+        "title": "Chapitre 4 : En route vers le port",
+        "description": "Moché dit au revoir à sa famille, le cœur lourd, et part pour la plus grande aventure de sa vie.",
+        "image": "../assets/images/diamond-island-ch04.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch04-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 5",
+        "title": "Chapitre 5 : Le long voyage",
+        "description": "Deux mois en mer, les vagues, le mal de mer, et une immense impatience de voir enfin l'île.",
+        "image": "../assets/images/diamond-island-ch05.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch05-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 6",
+        "title": "Chapitre 6 : La plage de diamants",
+        "description": "La plage scintille de milliers de vrais diamants ! Mais Moché va découvrir qu'il est tout seul sur l'île.",
+        "image": "../assets/images/diamond-island-ch06.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch06-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 7",
+        "title": "Chapitre 7 : Dans la jungle",
+        "description": "Derrière la jungle épaisse l'attend une grande surprise : tout un village, avec une rue pavée de diamants.",
+        "image": "../assets/images/diamond-island-ch07.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch07-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 8",
+        "title": "Chapitre 8 : Le restaurant Gefilte Fish",
+        "description": "Moché découvre quelque chose de très étrange : sur cette île, les diamants ne valent rien du tout.",
+        "image": "../assets/images/diamond-island-ch08.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch08-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 9",
+        "title": "Chapitre 9 : Quand la cuisine devient une scène",
+        "description": "Une simple vaisselle se transforme soudain en un spectacle que tout le monde s'arrête pour regarder.",
+        "image": "../assets/images/diamond-island-ch09.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch09-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 10",
+        "title": "Chapitre 10 : Quand la vaisselle devient un spectacle à succès",
+        "description": "Un célèbre agent artistique propose à Moché un marché qui va tout changer.",
+        "image": "../assets/images/diamond-island-ch10.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch10-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 11",
+        "title": "Chapitre 11 : Six mois de succès, et un instant de nostalgie",
+        "description": "Moché devient la plus grande vedette de l'île, mais son cœur le tire vers la maison, vers ceux qu'il aime le plus.",
+        "image": "../assets/images/diamond-island-ch11.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch11-sfx1.mp3"
+      },
+      {
+        "niche": "diamond-island",
+        "eyebrow": "L'Île aux Diamants · Chapitre 12",
+        "title": "Chapitre 12 : Les adieux à l'île",
+        "description": "Moché rentre enfin chez lui. Mais a-t-il rapporté ce qui compte vraiment le plus ?",
+        "image": "../assets/images/diamond-island-ch12.jpg",
+        "audio": "../assets/audio/fr/diamond-island-ch12-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 1 sur 10",
+        "title": "Chapitre 1 : Le roi qui avait tout, sauf une chose",
+        "description": "Le roi au grand cœur a un palais, des jardins et des trésors, et il ne lui manque qu'une seule chose. Les médecins venus l'aider apportent des conseils très étranges, et rien ne marche.",
+        "image": "../assets/images/wondrous-map-ch01.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch01-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 2 sur 10",
+        "title": "Chapitre 2 : L'invité qui ne devait pas entrer",
+        "description": "Un pauvre homme, fatigué et affamé, se tient à la porte du palais, et les gardes veulent le renvoyer. Le roi en décide autrement, et l'invité lui laisse une bénédiction dont le roi ne connaît pas encore la valeur.",
+        "image": "../assets/images/wondrous-map-ch02.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch02-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 3 sur 10",
+        "title": "Chapitre 3 : Ferdinand",
+        "description": "Grande joie au palais : le roi a un fils, et il s'appelle Ferdinand. Un petit garçon curieux et innocent, qui joue aux cubes sur les marches du trône et pose des questions sur tout.",
+        "image": "../assets/images/wondrous-map-ch03.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch03-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 4 sur 10",
+        "title": "Chapitre 4 : Un royaume sans image claire",
+        "description": "Le roi sait combien d'or il y a dans le Trésor et combien de soldats compte son armée, mais il ne sait pas à quoi ressemble vraiment son royaume. Et comment protéger un royaume quand on ne sait pas où se trouve la rivière du nord ?",
+        "image": "../assets/images/wondrous-map-ch04.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch04-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 5 sur 10",
+        "title": "Chapitre 5 : L'idée géniale",
+        "description": "Le vieux conseiller, qui ne parle presque jamais, se lève et propose une seule idée : une carte. Huit années à mesurer les montagnes et les rivières, jusqu'au jour où la grande carte est accrochée derrière le trône.",
+        "image": "../assets/images/wondrous-map-ch05.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch05-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 6 sur 10",
+        "title": "Chapitre 6 : Un petit jeu, un gros problème",
+        "description": "Un messager fait irruption dans la salle, le roi et les ministres se précipitent vers la salle de guerre, et Ferdinand reste seul avec ses crayons de couleur. Il cherche une feuille pour dessiner, et alors il lève la tête.",
+        "image": "../assets/images/wondrous-map-ch06.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch06-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 7 sur 10",
+        "title": "Chapitre 7 : Le jeu qui se complique",
+        "description": "Sur le côté vide de la carte, Ferdinand dessine un bonhomme avec un grand chapeau, puis il lui vient une nouvelle idée : en faire un puzzle. Et juste à ce moment-là, des pas résonnent dans le couloir.",
+        "image": "../assets/images/wondrous-map-ch07.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch07-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 8 sur 10",
+        "title": "Chapitre 8 : Où est la carte ?",
+        "description": "Le roi revient et il a besoin de la carte tout de suite, mais le mur est vide, et des dizaines de petits morceaux sont éparpillés par terre. Comment reconstituer une carte où tout se ressemble ?",
+        "image": "../assets/images/wondrous-map-ch08.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch08-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 9 sur 10",
+        "title": "Chapitre 9 : La solution surprenante",
+        "description": "Le roi et ses conseillers sont assis sans solution, quand on frappe doucement à la porte. Ferdinand entre, une feuille enroulée à la main, avec un petit secret caché de l'autre côté.",
+        "image": "../assets/images/wondrous-map-ch09.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch09-sfx1.mp3"
+      },
+      {
+        "niche": "wondrous-map",
+        "eyebrow": "La Carte Merveilleuse · Chapitre 10 sur 10",
+        "title": "Chapitre 10 : Comment répare-t-on le monde ?",
+        "description": "Que nous apprend l'histoire du roi, de la carte et de Ferdinand ? La parabole et son sens : comment réparer un monde entier, et par où commencer.",
+        "image": "../assets/images/wondrous-map-ch10.jpeg",
+        "audio": "../assets/audio/fr/wondrous-map-ch10-sfx1.mp3"
       }
     ]
   },
