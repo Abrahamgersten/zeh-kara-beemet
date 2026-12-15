@@ -89,7 +89,7 @@ const LANGS = {
     footerNote: "Original content for the whole family - enjoyed it? Share it with more families who'd love to listen 🎧",
     listenPrefix: "Listen:",
     teaserClosing: "Listen together before bedtime 🎧",
-    groupInvite: "",
+    groupInvite: "Want a story like this twice a week, free? Join the group:\nhttps://abrahamgersten.github.io/zeh-kara-beemet/en/join/",
   },
   // French (2026-12-15, Avraham: "why is there no share button on the French site - add it"). The catalog is the
   // generated fr/js/app.js (רוני המתכנת/Tools/fr_site/build_fr.mjs), so: build_fr.mjs first, then this script.
@@ -119,7 +119,7 @@ const LANGS = {
     footerNote: "Des contenus originaux pour toute la famille. Ça vous a plu ? Partagez avec d'autres familles qui aimeront écouter 🎧",
     listenPrefix: "Pour écouter :",
     teaserClosing: "Un moment à partager avant de dormir 🎧",
-    groupInvite: "",
+    groupInvite: "Envie de recevoir une histoire comme celle-ci deux fois par semaine, gratuitement ? Rejoignez le groupe :\nhttps://abrahamgersten.github.io/zeh-kara-beemet/fr/join/",
   },
 };
 
@@ -273,7 +273,7 @@ function shareMessage(L, lang, cat, ep, slug, pageUrl) {
     (((TEASERS || {})[slug] || {})[lang] || `*${ep.title}*\n\n${ep.description}\n\n${L.teaserClosing}`) + `\n${L.listenPrefix} ${pageUrl}`,
     (kind && ((PACKAGE.share_line || {})[lang] || {})[kind]) || L.share(cat.id).text,
     PACKAGE.cta_enabled ? (PACKAGE.cta || {})[lang] : "",
-    (PACKAGE.footer || {})[lang] ?? L.groupInvite,
+    (PACKAGE.footer || {})[lang] || L.groupInvite, // en/fr: the footer is empty in Berle's package, so the language's own invite (Avraham, 2026-12-15)
   ];
   return parts.filter(Boolean).join("\n\n");
 }
