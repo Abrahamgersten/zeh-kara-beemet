@@ -2577,3 +2577,7 @@ a.gift-bar__btn { text-decoration: none; }
   .category-section__more.is-seen::after, .plan-invite__go::after { animation: more-sheen 5s cubic-bezier(0.23, 1, 0.32, 1) 700ms infinite; }
 }
 @keyframes more-sheen { 0% { transform: translateX(-130%) skewX(-18deg); } 20%, 100% { transform: translateX(330%) skewX(-18deg); } }
+
+/* his own buttons on a recording card (js/staff.js): the subscribers' group message and the recording as a file */
+.content-card__staff { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.content-card__staff-btn { padding: 0.5em 1.1em; font-size: 0.9rem; border-style: dashed; }

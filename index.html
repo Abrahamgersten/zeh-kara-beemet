@@ -47,6 +47,7 @@
     // request and one episode a day belong to the gift link only (js/gift.js + js/guest.js).
     guardGatedPage({ loginUrl: "login.html", offerUrl: "offer.html" }).then((entitled) => {
       if (entitled) initPoints();
+      if (entitled) import("./js/staff.js").then((m) => m.initStaff()).catch(() => {}); // his own buttons (admins only)
     });
   }
 </script>

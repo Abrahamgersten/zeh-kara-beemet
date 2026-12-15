@@ -7,4 +7,11 @@ window.ZKB_PLANS = {
   daily: { price: 26, days: 14 }, // a new episode every day in the subscribers' WhatsApp group + the last two weeks on the site
   full: { price: 29 }, // everything
   offerUrl: "offer.html",
+  // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
+  // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
+  subscribersGroup: {
+    text: "*{title}*\n\n{description}\n\n🎧 להאזנה באתר, יחד עם כל שאר התכנים שלכם:\n{link}",
+    messageButton: "לקבוצת המנויים",
+    audioButton: "שליחת ההקלטה",
+  },
 };
