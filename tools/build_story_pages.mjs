@@ -91,6 +91,36 @@ const LANGS = {
     teaserClosing: "Listen together before bedtime 🎧",
     groupInvite: "",
   },
+  // French (2026-12-15, Avraham: "why is there no share button on the French site - add it"). The catalog is the
+  // generated fr/js/app.js (רוני המתכנת/Tools/fr_site/build_fr.mjs), so: build_fr.mjs first, then this script.
+  fr: {
+    appJs: "fr/js/app.js",
+    langRoot: "fr",
+    htmlLang: "fr",
+    dir: "ltr",
+    fonts: "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@300;400;500;600;700;800&display=swap",
+    brand: "C'est vraiment arrivé",
+    quiz: "📖 Teste-toi",
+    quizJs: "fr/js/quiz.js",          // the French copy of js/quiz.js (js/quiz.js itself knows Hebrew and English)
+    about: "Dans cet épisode : ",
+    play: "Écouter le récit",
+    pause: "Pause",
+    resume: "Reprendre le récit",
+    seek: "Avancement de la lecture",
+    swap: "Passer à la deuxième image",
+    enlarge: (t) => `Agrandir l'image de ${t}`,
+    close: "Fermer",
+    loadError: "Nous n'avons pas pu charger l'enregistrement. Vérifiez votre connexion internet et réessayez.",
+    share: (catId) =>
+      catId === "tzadikim" || catId === "serials"
+        ? { text: "L'histoire vous a plu ? Partagez-la avec la famille et les amis ❤️", button: "Partager l'histoire" }
+        : { text: "Ça vous a plu ? Partagez avec la famille et les amis ❤️", button: "Partager cet enregistrement" },
+    join: null,
+    footerNote: "Des contenus originaux pour toute la famille. Ça vous a plu ? Partagez avec d'autres familles qui aimeront écouter 🎧",
+    listenPrefix: "Pour écouter :",
+    teaserClosing: "Un moment à partager avant de dormir 🎧",
+    groupInvite: "",
+  },
 };
 
 const esc = (s) =>
@@ -108,8 +138,8 @@ function loadCategories(appJsPath) {
 // zeh-kara-beemet-audio-en since 2026-11-10 (same rule as audioUrl() in en/js/app.js)
 const AUDIO_EN_SITE = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-en/";
 function fullAudio(up, audioPath) {
-  const m = /^\.\.\/assets\/audio\/en\/([^/]+)$/.exec(audioPath);
-  return m ? AUDIO_EN_SITE + m[1] : up + audioPath;
+  const m = /^\.\.\/assets\/audio\/(en|fr)\/([^/]+)$/.exec(audioPath);   // the French ones are in its fr/ folder
+  return m ? AUDIO_EN_SITE + (m[1] === "fr" ? "fr/" : "") + m[2] : up + audioPath;
 }
 
 function slugOf(audioPath) {
@@ -396,7 +426,7 @@ ${MARKER}
 
 <script type="application/json" id="story-data">${storyData}</script>${status || video ? `
 <script src="${root}js/share-sheet.js" defer></script>` : ""}${quiz ? `
-<script src="${root}js/quiz.js" defer></script>` : ""}
+<script src="${root}${L.quizJs || "js/quiz.js"}" defer></script>` : ""}
 <script src="${root}js/tier.js" defer></script>
 <script src="${root}js/progress.js" defer></script>
 <script src="${root}js/story.js" defer></script>

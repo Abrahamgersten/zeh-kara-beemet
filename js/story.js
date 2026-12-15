@@ -185,7 +185,7 @@
 
     // "המשך מאיפה שעצרתם" (אברהם, 2026-10-23) ומדידת ההאזנה לנקודות הנטישה - js/progress.js.
     // אותו מקום שמור כמו באתר המלא, לפי ההקלטה והשפה.
-    const lang = STORY.lang === "en" ? "en" : "he";
+    const lang = STORY.lang === "en" || STORY.lang === "fr" ? STORY.lang : "he"; // fr: its own resume point, not the Hebrew one
     let resumeAt = 0;
     let savedAt = -1;
     let session = null;

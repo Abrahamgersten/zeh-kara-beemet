@@ -829,7 +829,7 @@ function setupStoryShare() {
     if (!card.closest("#cat-jokes") && !zkbShareInviteDue()) return;
     const slug = btn.dataset.shareSlug;
     const titleEl = card.querySelector(".content-card__title");
-    return; /* French: no share invite before the story pages exist */
+    if (statuses[slug]) trackStatus(slug, "popup");
     window.ZkbShareSheet.invite({ title: titleEl ? titleEl.textContent : "", slug, status: appStatus(slug), track: (ev) => trackStatus(slug, ev),
       isStory: btn.dataset.shareKind !== "recording", onMessage: () => shareAsMessage(card, slug) });
   };
