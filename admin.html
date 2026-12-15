@@ -164,8 +164,8 @@
     <form id="grant-form" class="admin-form-row">
       <input type="email" id="grant-email" placeholder="email@example.com" required autocomplete="off">
       <select id="grant-plan" aria-label="תוכנית">
-        <option value="full">המנוי המלא (26 ₪)</option>
-        <option value="daily">פרק חדש כל יום (22 ₪)</option>
+        <option value="full">המנוי המלא (29 ₪)</option>
+        <option value="daily">פרק חדש כל יום (26 ₪)</option>
       </select>
       <button type="submit" class="btn btn--primary" data-grant-type="permanent">הענק גישה לצמיתות</button>
       <button type="submit" class="btn btn--outline" data-grant-type="trial">הענק גישת נסיון לחודש</button>
@@ -323,7 +323,7 @@
     else if (!data.length) host.textContent = "עדיין אין בקשות.";
     else {
       host.innerHTML = `<table class="admin-table"><thead><tr><th>מתי</th><th>תוכנית</th><th>טלפון</th><th>מייל</th><th></th></tr></thead><tbody>${data
-        .map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" })}</td><td>${r.plan === "daily" ? "פרק חדש כל יום (22 ₪)" : "המנוי המלא (26 ₪)"}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.email)}</td><td><button type="button" class="btn btn--outline" data-fill-email="${esc(r.email)}" data-fill-plan="${r.plan}">למלא בהענקת גישה</button></td></tr>`)
+        .map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" })}</td><td>${r.plan === "daily" ? "פרק חדש כל יום (26 ₪)" : "המנוי המלא (29 ₪)"}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.email)}</td><td><button type="button" class="btn btn--outline" data-fill-email="${esc(r.email)}" data-fill-plan="${r.plan}">למלא בהענקת גישה</button></td></tr>`)
         .join("")}</tbody></table>`;
     }
     const subs = await supabase.rpc("admin_list_subscribers");

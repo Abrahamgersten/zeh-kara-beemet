@@ -27,7 +27,7 @@
     "Open in the full plan": "Ouvert dans l'abonnement complet",
   };
   const L = (he, en) => (LANG === "en" ? en : LANG === "fr" ? FR[en] || en : he);
-  const P = window.ZKB_PLANS || { daily: { price: 22, days: 14 }, full: { price: 26 }, offerUrl: "offer.html" };
+  const P = window.ZKB_PLANS || { daily: { price: 26, days: 14 }, full: { price: 29 }, offerUrl: "offer.html" };
   let rows = null; // null: the full plan, nothing here runs
   let open = null;
   const FREE = "#cat-jokes"; // the whole jokes section is open in the daily plan (Avraham, 10.12)
