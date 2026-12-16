@@ -84,4 +84,15 @@ fs.writeFileSync(path.join(REPO, "s/dream/index.html"), `<!DOCTYPE html>
 <body><p><a href="../../dream/">ידעני והחלום הגדול</a></p></body>
 </html>
 `);
+// yedani/ = the buyers' address (Avraham, 16.12): the same full site, behind the personal entry by phone (dream/js/gate.js).
+// The page is a copy of dream/index.html that takes every file from ../dream/, so there is one site to maintain.
+{
+  let page = fs.readFileSync(path.join(REPO, "dream/index.html"), "utf8");
+  page = page.replace(/\b(href|src)="(css\/|js\/|icons\/|img\/|manifest\.json)/g, '$1="../dream/$2');
+  if (!page.includes('<link rel="stylesheet" href="../dream/css/motion.css">')) throw new Error("yedani/: the stylesheet line moved in dream/index.html");
+  page = page.replace('<link rel="stylesheet" href="../dream/css/motion.css">',
+    '<link rel="stylesheet" href="../dream/css/motion.css">\n<meta name="robots" content="noindex">\n<script src="../dream/js/gate.js"></script>');
+  fs.mkdirSync(path.join(REPO, "yedani"), { recursive: true });
+  fs.writeFileSync(path.join(REPO, "yedani/index.html"), page);
+}
 console.log(`dream/js/data.js: ${chapters.length} chapters, ${chapters.filter((c) => c.quiz).length} with questions, notebook ${notebook || "none"}`);

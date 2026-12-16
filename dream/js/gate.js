@@ -1,6 +1,7 @@
 /* כניסה אישית לאתר המלא של "ידעני והחלום הגדול" (החלטת אברהם, 16.12.2026): הרוכש נכנס עם הטלפון שלו.
    השרת (dream_enter, supabase/migrations/0039) בודק שהמספר שילם ושלא עברו את מספר המכשירים של המסלול.
-   הנוסחים כאן למטה, ב-TEXT. על מחשב הפיתוח אין שער, אלא אם מוסיפים ?gate=1. */
+   הנוסחים כאן למטה, ב-TEXT. השער פועל רק בכתובת של הרוכשים, yedani/ (העמוד נבנה מ-dream/index.html). dream/ נשאר פתוח למי שיש לו את הקישור.
+   על מחשב הפיתוח אין שער, אלא אם מוסיפים ?gate=1. */
 (function () {
   "use strict";
   var TEXT = {
@@ -19,6 +20,9 @@
   var API = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/dream_enter";
   var KEY = "sb_publishable_AcpmlZnxKM4yJxr1OsoSjw_CG6Kt2pz"; // the publishable key, as in chalom/js/common.js
   var LIVE = location.hostname === "abrahamgersten.github.io";
+  // the gate lives only on the buyers' address (yedani/, built by tools/build_dream_site.mjs). dream/ itself stays open
+  // to whoever holds its link (Avraham, 16.12: buyers get "another link that opens only for subscribers").
+  if (!/\/yedani\//.test(location.pathname)) return;
   if (!LIVE && !/[?&]gate=1/.test(location.search)) return;
   var root = document.documentElement;
 
@@ -63,7 +67,7 @@
     box.className = "yd-gate";
     box.innerHTML =
       '<form class="yd-gate__card" novalidate>' +
-      '<img class="yd-gate__img" src="icons/icon-192.png" alt="" width="84" height="84">' +
+      '<img class="yd-gate__img" src="../dream/icons/icon-192.png" alt="" width="84" height="84">' +
       '<h1 class="yd-gate__title"></h1><p class="yd-gate__lead"></p>' +
       '<label class="yd-gate__label" for="yd-gate-phone"></label>' +
       '<input class="yd-gate__input" id="yd-gate-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-0000000" aria-describedby="yd-gate-msg">' +
