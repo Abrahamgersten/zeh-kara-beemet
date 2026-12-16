@@ -422,6 +422,7 @@ const CATEGORIES = [
   },
   {
     id: "what-to-do",
+    oldestFirst: true, // Avraham 16.12: this section is listed from the first episode to the newest
     name: "I've Got a Clue!",
     icon: "🙋‍♂️",
     color: "#22bcc7",
@@ -2024,7 +2025,7 @@ function renderCategorySections() {
   host.innerHTML = CATEGORIES.map((cat) => {
     // הפרק שנוסף אחרון מוצג ראשון, בלי קשר לסדר בו הוא נוסף למערך הנתונים.
     // a serial story (cat.serial, "סיפורים בהמשכים", Avraham 2026-11-11) is listed from chapter 1 on, as written
-    let episodesNewestFirst = cat.serial ? [...cat.episodes] : [...cat.episodes].reverse();
+    let episodesNewestFirst = cat.serial || cat.oldestFirst ? [...cat.episodes] : [...cat.episodes].reverse();
     // מדורי הפרשה: הפרשה של השבת הקרובה בראש, ואחריה הבאות בתור (js/parasha-order.js).
     if (PARASHA_CATEGORY_IDS.includes(cat.id) && typeof orderEpisodesByParasha === "function") {
       episodesNewestFirst = orderEpisodesByParasha(episodesNewestFirst);
