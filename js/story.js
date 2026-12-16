@@ -73,22 +73,23 @@
      tools/build_story_pages.mjs. What is measured: who goes on to the gift link (the "enter" step is counted there, by
      js/guest.js, with the letter kept here). ?ab=a / ?ab=b shows one of them, for looking at it. */
   const FROM_STATUS = new URLSearchParams(location.search).get("from") === "status";
-  const INVITE = !FROM_STATUS && STORY.invite && STORY.invite.plain ? STORY.invite : null;
-  const ARM = INVITE ? (() => {
-    const forced = new URLSearchParams(location.search).get("ab");
-    if (forced === "a" || forced === "b") return forced;
-    const pick = () => (Math.random() < 0.5 ? "a" : "b");
+  /* Which invitation the page gives (Avraham, 2026-12-16; this ends the before/after test of 17.11):
+       Thursday (the day he gives the gift to the free groups): the story as it is, then his recorded invitation to the
+                 gift story AFTER it, and the window with the button to the gift story.
+       every other day (Monday's story): no gift invitation at all. The recording with his "share it" ending
+                 (<slug>-link.mp3, as before 17.11) and the window that invites to share the story in a status.
+     The day is the day in Israel. ?mode=gift / ?mode=status shows one of them, for looking at it. */
+  const MODE = (() => {
+    const q = new URLSearchParams(location.search).get("mode");
+    if (q === "gift" || q === "status") return q;
     try {
-      let v = localStorage.getItem("zkb_ab_story");
-      if (v !== "a" && v !== "b") {
-        v = pick();
-        localStorage.setItem("zkb_ab_story", v);
-      }
-      return v;
+      return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short" }).format(new Date()) === "Thu" ? "gift" : "status";
     } catch (e) {
-      return pick(); // private browsing: a letter for this visit
+      return new Date().getDay() === 4 ? "gift" : "status";
     }
-  })() : null;
+  })();
+  const INVITE = !FROM_STATUS && MODE === "gift" && STORY.invite && STORY.invite.plain ? STORY.invite : null;
+  const ARM = INVITE ? "b" : null; // the invitation always comes after the story; the letter stays for the counter
   const abSent = new Set();
   function ab(event) {
     if (!ARM || TEST || abSent.has(event) || location.hostname !== "abrahamgersten.github.io") return;
