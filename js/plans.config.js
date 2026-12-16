@@ -10,7 +10,7 @@ window.ZKB_PLANS = {
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
   subscribersGroup: {
-    text: "*{title}*\n\n{description}\n\n🎧 להאזנה באתר, יחד עם כל שאר התכנים שלכם:\n{link}",
+    text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
     messageButton: "לקבוצת המנויים",
     audioButton: "שליחת ההקלטה",
   },

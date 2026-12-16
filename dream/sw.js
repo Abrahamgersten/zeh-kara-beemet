@@ -1,7 +1,7 @@
 // ידעני והחלום הגדול: the island's service worker. The shell is fetched from the network first; pictures and recordings
 // (which live in the mother site's assets/) are kept once they were seen or played. A file that changes gets a new name.
 const DATA_VERSION = "83a7zr";
-const SHELL_CACHE = "yedani-dream-shell-v2-" + DATA_VERSION;
+const SHELL_CACHE = "yedani-dream-shell-v3-" + DATA_VERSION;
 const MEDIA_CACHE = "yedani-dream-media-v1";
 
 const SHELL_ASSETS = [
@@ -12,6 +12,7 @@ const SHELL_ASSETS = [
   "./css/dream.css",
   "./css/motion.css",
   "./js/motion.js",
+  "./js/gate.js",
   "./js/app.js",
   "./js/data.js",
   "../js/quiz.js",

@@ -115,3 +115,28 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__photo, .pinkas__cover { transform: none; }
 }
+
+/* ---- כניסה אישית לרוכשים (js/gate.js, 16.12) ---- */
+html.yd-locked body > *:not(#yd-gate) { display: none !important; }
+html.yd-locked body { background: var(--teal-950); }
+.yd-gate {
+  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(120% 80% at 50% 0%, var(--teal-800) 0%, var(--teal-950) 70%);
+}
+.yd-gate__card {
+  width: min(100%, 440px); background: var(--sand-50); color: var(--ink); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); padding: 28px 22px 24px; text-align: center; display: grid; gap: 12px;
+}
+.yd-gate__img { margin: 0 auto; border-radius: 20px; }
+.yd-gate__title { font-family: var(--font-display); font-size: clamp(1.45rem, 5.5vw, 1.8rem); line-height: 1.25; margin: 0; color: var(--teal-900); }
+.yd-gate__lead { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.yd-gate__label { font-weight: 700; text-align: start; margin-top: 6px; }
+.yd-gate__input {
+  font: inherit; font-size: 1.25rem; text-align: center; padding: 13px 14px; border-radius: var(--radius-sm);
+  border: 2px solid var(--teal-300); background: var(--white); color: var(--ink); width: 100%;
+}
+.yd-gate__input:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; border-color: var(--teal-600); }
+.yd-gate__msg { margin: 0; min-height: 1.5em; color: #a12a1c; font-weight: 600; line-height: 1.5; }
+.yd-gate__btn { width: 100%; justify-content: center; font-size: 1.1rem; }
+.yd-gate__btn:disabled { opacity: 0.6; cursor: wait; }
+.yd-gate__taste { color: var(--teal-700); font-weight: 600; padding: 8px; }

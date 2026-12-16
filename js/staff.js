@@ -1,6 +1,6 @@
 /* Buttons that only Avraham and the site's admins see (Avraham, 2026-12-16): on every recording card
      "לקבוצת המנויים"  shares the episode with the text for the subscribers' WhatsApp group: no invitation to the free
-                       group, and a link that opens this episode inside the site (#ep-<slug>; each subscriber enters by
+                       group, and a link to the site in general (since 16.12, his word; not #ep-<slug>; each subscriber enters by
                        their own plan, js/plan.js);
      "שליחת ההקלטה"    shares the recording itself as an audio file (the way the bots send it: a regular MP3, no text).
    Who sees them: whoever is_admin() says yes to (the same list as admin.html). The texts: ZKB_PLANS.subscribersGroup
@@ -9,7 +9,7 @@ import { getSupabaseClient } from "./auth.js";
 
 const SITE = "https://abrahamgersten.github.io/zeh-kara-beemet/";
 const DEFAULTS = {
-  text: "*{title}*\n\n{description}\n\n🎧 להאזנה באתר, יחד עם כל שאר התכנים שלכם:\n{link}",
+  text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
   messageButton: "לקבוצת המנויים",
   audioButton: "שליחת ההקלטה",
 };
@@ -51,7 +51,7 @@ const safeName = (s) => s.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").tr
 
 async function shareMessage(btn, card) {
   const c = conf(), ep = cardInfo(card);
-  const text = c.text.replace("{title}", ep.title).replace("{description}", ep.description).replace("{link}", `${SITE}#ep-${ep.slug}`)
+  const text = c.text.replace("{title}", ep.title).replace("{description}", ep.description).replace("{link}", SITE) /* the site in general, not this episode: the recording itself follows in the group (Avraham, 16.12) */
     .replace(/\n{3,}/g, "\n\n");
   const whatsapp = "https://wa.me/?text=" + encodeURIComponent(text);
   if (typeof navigator.share !== "function") { window.open(whatsapp, "_blank", "noopener"); return; }
