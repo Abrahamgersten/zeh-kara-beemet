@@ -1835,6 +1835,20 @@ const CATEGORIES = [
         image: "assets/images/parasha-miketz.jpeg",
         audio: "assets/audio/parasha-miketz-sfx6.mp3",
       },
+      {
+        title: "פרשת ויגש",
+        parasha: "ויגש",
+        description: "יהודה ניגש אל יוסף ומוכן להישאר עבד במצרים במקום בנימין, יוסף מתגלה לאחיו ומרגיע אותם, העגלות ששלח יוסף מחיות את רוחו של יעקב, ויעקב וכל משפחתו, שבעים נפש, יורדים למצרים ומתיישבים בארץ גושן.",
+        image: "assets/images/parasha-vayigash.jpeg",
+        audio: "assets/audio/parasha-vayigash-sfx4.mp3",
+      },
+      {
+        title: "פרשת ויחי",
+        parasha: "ויחי",
+        description: "יעקב אבינו מברך את אפרים ומנשה בברכה \"ישימך אלוקים כאפרים וכמנשה\", מברך את כל בניו לפני פטירתו ונקבר במערת המכפלה כפי שביקש, יוסף מרגיע את אחיו, וכאן מסתיים ספר בראשית.",
+        image: "assets/images/parasha-vayechi.jpeg",
+        audio: "assets/audio/parasha-vayechi-sfx4.mp3",
+      },
     ],
   },
   {
