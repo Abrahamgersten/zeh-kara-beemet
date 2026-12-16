@@ -1840,7 +1840,7 @@ const CATEGORIES = [
         parasha: "ויגש",
         description: "יהודה ניגש אל יוסף ומוכן להישאר עבד במצרים במקום בנימין, יוסף מתגלה לאחיו ומרגיע אותם, העגלות ששלח יוסף מחיות את רוחו של יעקב, ויעקב וכל משפחתו, שבעים נפש, יורדים למצרים ומתיישבים בארץ גושן.",
         image: "assets/images/parasha-vayigash.jpeg",
-        audio: "assets/audio/parasha-vayigash-sfx4.mp3",
+        audio: "assets/audio/parasha-vayigash-sfx5.mp3",
       },
       {
         title: "פרשת ויחי",
