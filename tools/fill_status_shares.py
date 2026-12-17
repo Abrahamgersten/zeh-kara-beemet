@@ -28,7 +28,9 @@ const a = src.indexOf("const CATEGORIES = ["), b = src.indexOf("\\n];", a);
 const cats = vm.runInNewContext("(" + src.slice(a + "const CATEGORIES = ".length, b + 2) + ")", {});
 const out = [];
 for (const c of cats) for (const e of c.episodes || []) {
-  if (!e.audio || e.sample) continue;
+  // no picture yet (17.12: an episode can go up before its picture): no status entry, it is shared as a message only;
+  // the entry is added on the first run after the picture is in
+  if (!e.audio || e.sample || !(e.images || e.image)) continue;
   const n = e.audio.split("/").pop();
   const slug = n.includes("-sfx") ? n.slice(0, n.lastIndexOf("-sfx")) : n.replace(/[.][^.]+$/, "");
   out.push({ slug, cat: c.id, title: e.title, description: e.description || "", eyebrow: e.eyebrow || "" });

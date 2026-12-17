@@ -41,7 +41,8 @@ const a = src.indexOf("const CATEGORIES = ["), b = src.indexOf("\\n];", a);
 const cats = vm.runInNewContext("(" + src.slice(a + "const CATEGORIES = ".length, b + 2) + ")", {});
 const out = {};
 for (const c of cats) for (const e of c.episodes || []) {
-  if (!e.audio || e.sample) continue;
+  // an episode that went up before its picture (17.12: the picture waits for his OK on a paid image) has no status picture yet
+  if (!e.audio || e.sample || !(e.images || e.image)) continue;
   const n = e.audio.split("/").pop();
   const slug = n.includes("-sfx") ? n.slice(0, n.lastIndexOf("-sfx")) : n.replace(/[.][^.]+$/, "");
   out[slug] = [e.title, (e.images || [e.image])[0]];
