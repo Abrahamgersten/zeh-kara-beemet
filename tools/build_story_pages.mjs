@@ -40,6 +40,8 @@ const LANGS = {
     fonts: "https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap",
     brand: "זה קרה באמת",
     quiz: "📖 בדוק את עצמך",
+    // the dvar Torah sheet of "רעיון בפרשה" (ep.pdf), same words as pdfReportHTML in js/app.js (2026-12-17)
+    pdf: '📄 הורידו את דף "דבר תורה" להדפסה',
     about: "על הפרק: ",
     play: "הפעל הקראה",
     pause: "השהה",
@@ -72,6 +74,7 @@ const LANGS = {
     fonts: "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@300;400;500;600;700;800&display=swap",
     brand: "It Really Happened",
     quiz: "📖 Check yourself",      // the English questions (en/js/app.js), 2026-11-12
+    pdf: '📄 Download the printable "dvar Torah" page',
     about: "About this episode: ",
     play: "Play narration",
     pause: "Pause",
@@ -101,6 +104,7 @@ const LANGS = {
     fonts: "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@300;400;500;600;700;800&display=swap",
     brand: "C'est vraiment arrivé",
     quiz: "📖 Teste-toi",
+    pdf: "📄 Télécharger la page de dvar Torah à imprimer",
     quizJs: "fr/js/quiz.js",          // the French copy of js/quiz.js (js/quiz.js itself knows Hebrew and English)
     about: "Dans cet épisode : ",
     play: "Écouter le récit",
@@ -280,6 +284,8 @@ function shareMessage(L, lang, cat, ep, slug, pageUrl) {
 
 function pageHTML(L, lang, cat, ep, slug) {
   const up = "../../";                                   // s/<slug>/ -> the language's root (where the catalog paths start)
+  // a printable sheet: ep.printable (its own label), or the dvar Torah sheet of "רעיון בפרשה" (ep.pdf, 2026-12-17)
+  const printable = ep.printable || (ep.pdf && L.pdf ? { href: ep.pdf, label: L.pdf } : null);
   const root = L.langRoot ? up + "../" : up;             // -> the repo root (css, js, icons)
   const pageUrl = new URL(`${L.langRoot ? L.langRoot + "/" : ""}s/${slug}/`, SITE_URL).href;
   const langUrl = new URL(L.langRoot ? L.langRoot + "/" : "", SITE_URL);
@@ -394,8 +400,8 @@ ${MARKER}
             </div>
             <p class="story-player-error" role="alert" hidden>${esc(L.loadError)}</p>
           </div>${quiz ? `
-          <div class="content-card__quiz"><button class="btn btn--primary content-card__quiz-btn" type="button" data-quiz>${esc(L.quiz)}</button></div>` : ""}${ep.printable ? `
-          <div class="content-card__pdf"><a class="btn btn--outline content-card__pdf-btn" href="${esc(up + ep.printable.href)}" target="_blank" download>${esc(ep.printable.label)}</a></div>` : ""}
+          <div class="content-card__quiz"><button class="btn btn--primary content-card__quiz-btn" type="button" data-quiz>${esc(L.quiz)}</button></div>` : ""}${printable ? `
+          <div class="content-card__pdf"><a class="btn btn--outline content-card__pdf-btn" href="${esc(up + printable.href)}" target="_blank" download>${esc(printable.label)}</a></div>` : ""}
         </div>
       </article>
 
