@@ -1161,7 +1161,7 @@ const CATEGORIES = [
         title: "ברכת המזון",
         description: "ידעני והחברים גמרו לאכול כריכים בגינה ורצים לשחק כדורגל, אבל הרב קורא להם מהספסל: ומה עם ברכת המזון? למה מברכים אחרי האוכל, מי באמת נותן לנו את הלחם, ומה יש בארבע הברכות.",
         image: "assets/images/birkat-hamazon.jpeg",
-        audio: "assets/audio/birkat-hamazon-sfx7.mp3",
+        audio: "assets/audio/birkat-hamazon-sfx8.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1203,14 +1203,14 @@ const CATEGORIES = [
         title: "פרשת השבוע",
         description: "למה קוראים בכל שבת פרשה אחרת בתורה, מה זה קשור אלינו אחרי אלפי שנים, ואיך אפשר להקשיב לקריאה ולשאול: מה הפרשה הזאת רוצה ללמד אותי?",
         image: "assets/images/parasha-of-the-week.jpeg",
-        audio: "assets/audio/parasha-of-the-week-sfx5.mp3",
+        audio: "assets/audio/parasha-of-the-week-sfx6.mp3",
         hidden: true,   // אברהם, 2026-11-10: להסתיר לעת עתה, כי הוא פרק יחיד מחוץ לנישה. להחזרה: למחוק את השורה
       },
       {
         title: "למה מברכים?",
         description: "ידעני \"רק טועם\" פירור מעוגייה בקונדיטוריה, והרב רואה אותו. למה מברכים לפני שאוכלים, האם מברכים גם על פירור קטן, ואולי אפשר פשוט לברך \"שהכל\" על הכול?",
         image: "assets/images/why-we-bless.jpeg",
-        audio: "assets/audio/why-we-bless-sfx7.mp3",
+        audio: "assets/audio/why-we-bless-sfx8.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1252,7 +1252,7 @@ const CATEGORIES = [
         title: "כמה זמן מותר לחכות בין הברכה לאכילה?",
         description: "ידעני בירך על תפוח בהפסקה, ראה את הרב והתחיל לספר לו על הטיול השנתי. רק אז נזכר שעוד לא אכל אפילו ביס! מתי צריך לברך שוב, ומתי מותר להתעכב בין הברכה לאכילה.",
         image: "assets/images/bracha-to-eating-gap.jpeg",
-        audio: "assets/audio/bracha-to-eating-gap-sfx7.mp3",
+        audio: "assets/audio/bracha-to-eating-gap-sfx8.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1293,7 +1293,7 @@ const CATEGORIES = [
         title: "מה מברכים על תרופות?",
         description: "ידעני חולה, והרב בא לבקר אותו. מברכים על תרופה? ועל המים ששותים כדי לבלוע אותה? ומה עושים כשנזכרים באמצע העוגייה ששכחנו לברך?",
         image: "assets/images/bracha-on-medicine.jpeg",
-        audio: "assets/audio/bracha-on-medicine-sfx7.mp3",
+        audio: "assets/audio/bracha-on-medicine-sfx8.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1335,7 +1335,7 @@ const CATEGORIES = [
         title: "עיקר וטפל בברכות",
         description: "בקידוש של בר המצווה ידעני בונה מגדל טונה על קרקר אחד. צריך לברך גם על הקרקר? הרב מסביר מה זה עיקר וטפל, ולמה לא מברכים על המים ששותים אחרי פלפל חריף.",
         image: "assets/images/bracha-ikar-tafel.jpeg",
-        audio: "assets/audio/bracha-ikar-tafel-sfx7.mp3",
+        audio: "assets/audio/bracha-ikar-tafel-sfx8.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1377,7 +1377,7 @@ const CATEGORIES = [
         title: "סדר קדימה בברכות",
         description: "ידעני מגיע לחנוכת הבית של הרב ומוצא צלחת ענקית: עוגיות, ענבים, תמרים, תפוחים ומלפפונים. על מה מברכים קודם? הסימן מגע\"ש, הפרי שהכי אוהבים ושבעת המינים.",
         image: "assets/images/bracha-precedence.jpeg",
-        audio: "assets/audio/bracha-precedence-sfx9.mp3",
+        audio: "assets/audio/bracha-precedence-sfx10.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1419,7 +1419,7 @@ const CATEGORIES = [
         title: "מה עושים כשהשוקו נשפך?",
         description: "ידעני בירך על כוס שוקו, והחתולה שפכה אותה. צריך לברך שוב על הכוס החדשה? ומה עושים עם תפוז שנפל על הרצפה מיד אחרי הברכה? שיחה בין ידעני לרב.",
         image: "assets/images/spilled-chocolate-milk.jpeg",
-        audio: "assets/audio/spilled-chocolate-milk-sfx9.mp3",
+        audio: "assets/audio/spilled-chocolate-milk-sfx10.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1461,7 +1461,7 @@ const CATEGORIES = [
         title: "מה מברכים על פיצה?",
         description: "ידעני עולה אל הרב עם שאלה: נכון שעל משולש אחד מברכים מזונות ועל שניים המוציא? מה נוהגים בני ספרד ובני אשכנז, ולמה הכמות שאוכלים יכולה לשנות את הברכה.",
         image: "assets/images/bracha-on-pizza.jpeg",
-        audio: "assets/audio/bracha-on-pizza-sfx8.mp3",
+        audio: "assets/audio/bracha-on-pizza-sfx9.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1503,7 +1503,7 @@ const CATEGORIES = [
         title: "מה מברכים כשרק טועמים?",
         description: "אמא מבקשת מידעני לטעום מהמרק של שבת ולבדוק אם חסר מלח, ובדיוק אז הרב דופק בדלת. צריך לברך על טעימה? מה עושים כשרוצים גם לטעום וגם לבלוע, ומה מברכים כשאוכלים או שותים רק כדי לבלוע משהו שנתקע בגרון?",
         image: "assets/images/bracha-when-tasting.jpeg",
-        audio: "assets/audio/bracha-when-tasting-sfx4.mp3",
+        audio: "assets/audio/bracha-when-tasting-sfx5.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1587,7 +1587,7 @@ const CATEGORIES = [
         title: "איך אפשר לצאת ידי חובה בברכה של חבר?",
         description: "במסיבה בכיתה ידעני שומע את שמוליק מברך על העוגייה שלו, וחושב שעכשיו הוא יכול לאכול בלי לברך. הרב עוצר אותו רגע לפני הביס ומסביר: מתי יוצאים ידי חובה בברכה של מישהו אחר, אילו ארבעה פרטים צריך להכיר, ומה מיוחד בברכה אחרונה.",
         image: "assets/images/bracha-from-another.jpeg",
-        audio: "assets/audio/bracha-from-another-sfx4.mp3",
+        audio: "assets/audio/bracha-from-another-sfx5.mp3",
         niche: "brachot",
         quiz: [
           {
