@@ -2365,13 +2365,13 @@ const CATEGORIES = [
         title: "למה חשוב לשטוף ידיים?",
         description: "ידעני רץ לאכול אחרי משחק בחצר, וטוביה הטבח עוצר אותו. למה ידיים שנראות נקיות מלאות בחיידקים, למה מים לבד לא מספיקים, כמה זמן משפשפים, ומתי חייבים לשטוף.",
         image: "assets/images/hand-washing-v2.jpeg",
-        audio: "assets/audio/hand-washing-sfx6.mp3",
+        audio: "assets/audio/hand-washing-sfx7.mp3",
       },
       {
         title: "איך לשמור על חום הגוף כשקר?",
         description: "בוקר חורפי, וידעני רועד בדרך לבית הספר. פישל הדוור, שנמצא בחוץ כל היום, מגלה לו איך הגוף מחמם את עצמו, למה עדיף כמה שכבות דקות ממעיל אחד עבה, ולמה כדאי לנשום דרך האף. ומה עושים עם אף אדום?",
         image: "assets/images/keeping-warm.jpeg",
-        audio: "assets/audio/keeping-warm-sfx6.mp3",
+        audio: "assets/audio/keeping-warm-sfx7.mp3",
       },
       {
         title: "יתרונות השינה הטובה",
