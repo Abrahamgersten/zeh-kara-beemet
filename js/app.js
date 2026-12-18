@@ -28,7 +28,7 @@ const CATEGORIES = [
         title: "השיכור של כל נדרי",
         description: "סיפור אמיתי על האדמו\"ר הזקן, רבי שניאור זלמן מלאדי, ועל רבי שמואל - יהודי שעשה דבר יוצא דופן בערב יום כיפור כדי להציל משפחה יהודית מבית הסוהר, ולמה הרבי אמר שליבו כבר הגיע לשמחת תורה.",
         image: "assets/images/kol-nidrei-drunkard.jpeg",
-        audio: "assets/audio/kol-nidrei-drunkard-sfx4.mp3",
+        audio: "assets/audio/kol-nidrei-drunkard-sfx5.mp3",
       },
       {
         title: "חוב של הכרת הטוב",
@@ -46,13 +46,13 @@ const CATEGORIES = [
         title: "טעות בחישוב",
         description: "סיפור אמיתי על החזון איש, רבי אברהם ישעיהו קרליץ, מגדולי פוסקי ההלכה בדור האחרון - ועל הלילה שתלמידו מצא אותו שוכב על הרצפה, ומה הוא סיפר לו שהשתבש.",
         image: "assets/images/chazon-ish-calculation.jpeg",
-        audio: "assets/audio/chazon-ish-calculation-sfx4.mp3",
+        audio: "assets/audio/chazon-ish-calculation-sfx5.mp3",
       },
       {
         title: "לכל אחד יש מה לתת",
         description: "סיפור אמיתי על רבי שמואל הלוי ווזנר, שביקר חולה סובל בבית החולים וסיפר לו סיפור מנעוריו - על חולה אחר שגילה שגם לו, כשנדמה שאין לו כלום לתת, עדיין יש מה לתת.",
         image: "assets/images/something-to-give.jpeg",
-        audio: "assets/audio/something-to-give-sfx4.mp3",
+        audio: "assets/audio/something-to-give-sfx5.mp3",
       },
       {
         title: "מים במדבר",
@@ -94,7 +94,7 @@ const CATEGORIES = [
         title: "הרב מרדכי אליהו והחתול",
         description: "יום עמוס ומלא אנשים בבית הרב הראשי לישראל, ובדיוק כשהוא צריך לצאת - שאלה אחת ממתינה לו. לא שאלה הלכתית גדולה, אלא שאלה על חתול שלא אוכל. איך רואים גדלות אמיתית מתוך הדברים ה\"קטנים\"?",
         image: "assets/images/mordechai-eliyahu-cat.jpeg",
-        audio: "assets/audio/mordechai-eliyahu-cat-sfx4.mp3",
+        audio: "assets/audio/mordechai-eliyahu-cat-sfx5.mp3",
       },
       {
         title: "השם לא חייב לנו כלום",
@@ -119,13 +119,13 @@ const CATEGORIES = [
         title: "כבוד תלמידי חכמים",
         description: "סיפור אמיתי על רבי שמואל סלנט, רבה של ירושלים, ועל נדבן עשיר מאמריקה שלא הבין למה הרב מכבד כל כך אברך עני בבגדים קרועים, עד שהציץ בלילה דרך החלון של ביתו.",
         image: "assets/images/honor-torah-scholars.jpeg",
-        audio: "assets/audio/honor-torah-scholars-sfx4.mp3",
+        audio: "assets/audio/honor-torah-scholars-sfx5.mp3",
       },
       {
         title: "הכתב סופר והמטבע שנעלמה",
         description: "סיפור אמיתי על הכתב סופר: בכינוס חגיגי של גדולי הונגריה הוא מעביר בין המסובים מטבע נדיר מזמן בית המקדש, ופתאום המטבע נעלם. מדוע תלמיד חכם זקן מבקש שוב ושוב לחכות עוד רבע שעה, ומה למדו כולם על לדון לכף זכות?",
         image: "assets/images/ktav-sofer-lost-coin.jpeg",
-        audio: "assets/audio/ktav-sofer-lost-coin-sfx5.mp3",
+        audio: "assets/audio/ktav-sofer-lost-coin-sfx6.mp3",
       },
       {
         title: "חסד בלי גבולות",
@@ -137,13 +137,13 @@ const CATEGORIES = [
         title: "מי ישלם לחייט?",
         description: "סיפור אמיתי על רבי זושה מאניפולי: הרבנית מעניקה לחייט עני את השמלה החדשה שלה, לכבוד החתונה של בתו. רבי זושה מתפעל מהחסד, אבל שואל אותה שאלה אחת קטנה. מה הוא שאל, ומה הוא לימד אותנו על חסד אמיתי?",
         image: "assets/images/who-pays-the-tailor.jpeg",
-        audio: "assets/audio/who-pays-the-tailor-sfx4.mp3",
+        audio: "assets/audio/who-pays-the-tailor-sfx5.mp3",
       },
       {
         title: "המלאך של מנדלה שואב המים",
         description: "סיפור אמיתי על החפץ חיים כשהיה ילד בן תשע: ילדי העיירה השובבים ממלאים בכל ערב את הדליים של מנדלה שואב המים, כדי שיקפאו בקור של הלילה. אבל בבוקר המים לא קפואים. מי יוצא בכל לילה בסתר לשפוך אותם?",
         image: "assets/images/water-carrier-angel.jpeg",
-        audio: "assets/audio/water-carrier-angel-sfx4.mp3",
+        audio: "assets/audio/water-carrier-angel-sfx5.mp3",
       },
       {
         title: "בזכות רגע אחד של ויתור",
