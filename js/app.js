@@ -971,7 +971,7 @@ const CATEGORIES = [
         title: "פרק 1: הילד שחיכו לו",
         description: "משה וצילה חיכו שנים לילד, והרופאים אמרו שזה לא יקרה. הם לא הפסיקו להתפלל, ויום אחד נולד להם בן: אמיצור, שכולם קוראים לו אמיץ. הוא נראה כמו כל תינוק, אבל בגוף הקטן שלו מסתתר סוד.",
         image: "assets/images/hidden-power-ch01-v2.jpeg",
-        audio: "assets/audio/hidden-power-ch01-sfx5.mp3",
+        audio: "assets/audio/hidden-power-ch01-sfx6.mp3",
       },
       {
         niche: "hidden-power",
@@ -979,7 +979,7 @@ const CATEGORIES = [
         title: "פרק 2: הצעצוע המוזר",
         description: "רעשן ממתכת מתעקם לגמרי, ונשכן מגומי קשה חוזר עם ביס חסר. המוכר בחנות לא מבין איך זה קרה, ומשה וצילה מתחילים לחשוד: שני הצעצועים התקלקלו בדיוק אחרי שאמיץ שיחק בהם.",
         image: "assets/images/hidden-power-ch02-v2.jpeg",
-        audio: "assets/audio/hidden-power-ch02-sfx5.mp3",
+        audio: "assets/audio/hidden-power-ch02-sfx6.mp3",
       },
       {
         niche: "hidden-power",
@@ -987,7 +987,7 @@ const CATEGORIES = [
         title: "פרק 3: לוקחים את אמיץ לרופא",
         description: "אמיץ יוצא מהלול דרך סורגי מתכת עקומים, וההורים לוקחים אותו לד\"ר ולדימיר, רופא ילדים ידוע. הבדיקה מסתיימת במקלון שבור, בכלי מתכת מעוקם וברופא כועס אחד.",
         image: "assets/images/hidden-power-ch03-v2.jpeg",
-        audio: "assets/audio/hidden-power-ch03-sfx4.mp3",
+        audio: "assets/audio/hidden-power-ch03-sfx5.mp3",
       },
       {
         niche: "hidden-power",
@@ -995,7 +995,7 @@ const CATEGORIES = [
         title: "פרק 4: הילד החזק בעולם",
         description: "אמיץ גדל, ורק רוצה לשחק כמו כולם. אבל טפיחה על הכתף מעיפה את יוסי לערמת חול, בעיטה אחת שולחת את הכדור אל העננים, ועץ שלם שוקע באדמה. ההורים מבינים שצריך למצוא מי שילמד אותו להיות עדין.",
         image: "assets/images/hidden-power-ch04-v2.jpeg",
-        audio: "assets/audio/hidden-power-ch04-sfx5.mp3",
+        audio: "assets/audio/hidden-power-ch04-sfx6.mp3",
       },
       {
         niche: "hidden-power",
@@ -1003,7 +1003,7 @@ const CATEGORIES = [
         title: "פרק 5: ללמוד להיות עדין",
         description: "משה וצילה מוצאים מאמנת מיוחדת, גברת רחל, והיא נותנת לאמיץ משימות שנשמעות קלות: להחזיק ביצה, להרים כוס מים, לפתוח דלת. אחרי הרבה ביצים שבורות אמיץ לומד להיות עדין, עד כדי כך שהוא שוכח שיש לו כוח מיוחד.",
         image: "assets/images/hidden-power-ch05.jpeg",
-        audio: "assets/audio/hidden-power-ch05-sfx5.mp3",
+        audio: "assets/audio/hidden-power-ch05-sfx6.mp3",
       },
       {
         niche: "hidden-power",
@@ -1011,7 +1011,7 @@ const CATEGORIES = [
         title: "פרק 6: האדמה רועדת",
         description: "אמיץ כבר בן שמונה עשרה, בחור רגיל לגמרי. יום אחד האדמה רועדת, בית קורס, ומשפחה אחת מגלה שהבן שלה, חיים, נשאר במקלט שמתחת להריסות. אמיץ מביט בידיים שלו ונזכר בילד שהיה פעם.",
         image: "assets/images/hidden-power-ch06.jpeg",
-        audio: "assets/audio/hidden-power-ch06-sfx4.mp3",
+        audio: "assets/audio/hidden-power-ch06-sfx5.mp3",
       },
       {
         niche: "hidden-power",
@@ -1019,7 +1019,7 @@ const CATEGORIES = [
         title: "פרק 7: הכוח חוזר",
         description: "מול עיני השכנים הנדהמים אמיץ מרים קורת בטון ענקית ומפנה את הדרך למקלט. הוא משלשל חבל לחיים, מושך, והילד עף החוצה כמעט כמו טיל. אבל ההפתעה הגדולה ביותר עדיין לפנינו.",
         image: "assets/images/hidden-power-ch07.jpeg",
-        audio: "assets/audio/hidden-power-ch07-sfx5.mp3",
+        audio: "assets/audio/hidden-power-ch07-sfx6.mp3",
       },
       {
         niche: "hidden-power",
@@ -1027,7 +1027,7 @@ const CATEGORIES = [
         title: "פרק 8: הכוח שנמצא אצל כולנו",
         description: "אמיץ נולד עם כוח עצום בידיים. אבל מה אם גם לכם יש כוח נסתר, כוח עצום שאתם אפילו לא יודעים עליו? לא בידיים, אלא בפה: כוח הדיבור והתפילה. מה מלמדת אותנו התולעת הקטנה, ואיך שומרים על הכוח הזה ומשתמשים בו לדברים טובים?",
         image: "assets/images/hidden-power-ch08-v2.jpeg",
-        audio: "assets/audio/hidden-power-ch08-sfx4.mp3",
+        audio: "assets/audio/hidden-power-ch08-sfx5.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1035,7 +1035,7 @@ const CATEGORIES = [
         title: "פרק 1: ברוך העצלן",
         description: "יעקב האיכר קם כל בוקר לפני התרנגולים, ואילו הבן שלו, ברוך, היה זוכה במקום הראשון בתחרות עולמית בעצלנות. ערב אחד יעקב אומר לו שמחר הם צריכים לדבר על משהו חשוב מאוד.",
         image: "assets/images/lazy-sleeper-ch01.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch01-sfx5.mp3",
+        audio: "assets/audio/lazy-sleeper-ch01-sfx6.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1051,7 +1051,7 @@ const CATEGORIES = [
         title: "פרק 3: המאמץ האחרון",
         description: "הגיע היום הגדול, ונשאר רק לקצור. אבל ברוך שוכב במיטה ומודיע שהוא גמר עם השדה: אם החיטים רוצות להיקצר, שיקצרו את עצמן לבד.",
         image: "assets/images/lazy-sleeper-ch03.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch03-sfx5.mp3",
+        audio: "assets/audio/lazy-sleeper-ch03-sfx6.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1059,7 +1059,7 @@ const CATEGORIES = [
         title: "פרק 4: הקציר שלא נקצר",
         description: "יעקב יוצא לבדו לשדה, קוצר, אוסף ומוכר, וחוזר עם שק מלא מטבעות. ומה עם ברוך, שעבד כל השנה? סוף הסיפור והנמשל: מה צריך לעשות כדי לא להפסיד את כל מה שלמדנו.",
         image: "assets/images/lazy-sleeper-ch04.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch04-sfx5.mp3",
+        audio: "assets/audio/lazy-sleeper-ch04-sfx6.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1067,7 +1067,7 @@ const CATEGORIES = [
         title: "פרק 1: המלך שהיה לו הכול (חוץ מדבר אחד)",
         description: "למלך טוב הלב יש ארמון, גנים ואוצרות, ורק דבר אחד חסר לו. הרופאים שמגיעים לעזור מביאים איתם עצות מוזרות מאוד, ושום דבר לא עובד.",
         image: "assets/images/wondrous-map-ch01.jpeg",
-        audio: "assets/audio/wondrous-map-ch01-sfx4.mp3",
+        audio: "assets/audio/wondrous-map-ch01-sfx5.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1075,7 +1075,7 @@ const CATEGORIES = [
         title: "פרק 2: האורח שלא היה אמור להיכנס",
         description: "עני עייף ורעב עומד בשער הארמון, והשומרים רוצים לגרש אותו. המלך מחליט אחרת, והאורח נפרד ממנו בברכה שהמלך עוד לא יודע כמה היא שווה.",
         image: "assets/images/wondrous-map-ch02.jpeg",
-        audio: "assets/audio/wondrous-map-ch02-sfx5.mp3",
+        audio: "assets/audio/wondrous-map-ch02-sfx6.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1083,7 +1083,7 @@ const CATEGORIES = [
         title: "פרק 3: פרדינן",
         description: "שמחה גדולה בארמון: למלך נולד בן, ושמו פרדינן. ילד סקרן ותמים שמשחק בקוביות על מדרגות כיסא המלכות ושואל שאלות על הכול.",
         image: "assets/images/wondrous-map-ch03.jpeg",
-        audio: "assets/audio/wondrous-map-ch03-sfx4.mp3",
+        audio: "assets/audio/wondrous-map-ch03-sfx5.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1099,7 +1099,7 @@ const CATEGORIES = [
         title: "פרק 5: הרעיון המבריק",
         description: "היועץ הזקן, שכמעט אף פעם לא מדבר, קם ומציע רעיון אחד: מפה. שמונה שנים של מדידות בהרים ובנהרות, עד שהמפה הגדולה נתלית מאחורי כס המלכות.",
         image: "assets/images/wondrous-map-ch05.jpeg",
-        audio: "assets/audio/wondrous-map-ch05-sfx6.mp3",
+        audio: "assets/audio/wondrous-map-ch05-sfx7.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1123,7 +1123,7 @@ const CATEGORIES = [
         title: "פרק 8: איפה המפה?",
         description: "המלך חוזר וצריך את המפה מיד, אבל הקיר ריק, ועל הרצפה פזורות עשרות חתיכות קטנות. איך אפשר לחבר מפה שבה הכול נראה אותו דבר?",
         image: "assets/images/wondrous-map-ch08.jpeg",
-        audio: "assets/audio/wondrous-map-ch08-sfx6.mp3",
+        audio: "assets/audio/wondrous-map-ch08-sfx7.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1131,7 +1131,7 @@ const CATEGORIES = [
         title: "פרק 9: הפתרון המפתיע",
         description: "המלך והיועצים יושבים בלי פתרון, ואז נשמעת דפיקה קלה בדלת. פרדינן נכנס עם יריעה מגולגלת ביד, וסוד קטן שמסתתר בצד השני שלה.",
         image: "assets/images/wondrous-map-ch09.jpeg",
-        audio: "assets/audio/wondrous-map-ch09-sfx5.mp3",
+        audio: "assets/audio/wondrous-map-ch09-sfx6.mp3",
       },
       {
         niche: "wondrous-map",
