@@ -1545,7 +1545,7 @@ const CATEGORIES = [
         title: "מה מברכים על לימון?",
         description: "ידעני פתח דוכן ליד הבית, ובינתיים הקונה היחיד הוא הוא עצמו. כשהרב עובר שם, ידעני שואל: מה מברכים על לימון, ומה משתנה כשמפזרים עליו סוכר? וגם: מה מברכים על פופקורן ועל בננה, ומה עושים כשלא זוכרים אם בירכנו.",
         image: "assets/images/bracha-on-lemon.jpeg",
-        audio: "assets/audio/bracha-on-lemon-sfx4.mp3",
+        audio: "assets/audio/bracha-on-lemon-sfx5.mp3",
         niche: "brachot",
         quiz: [
           {
