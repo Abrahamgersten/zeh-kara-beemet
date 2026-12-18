@@ -875,7 +875,7 @@ const CATEGORIES = [
         title: "פרק 1: משפחה בצריף הקר",
         description: "משפחתו הענייה של משה מתמודדת עם עוד לילה קשה, ומשה מחליט שמחר הכול עומד להשתנות.",
         image: "assets/images/diamond-island-ch01.jpg",
-        audio: "assets/audio/diamond-island-ch01-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch01-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -883,7 +883,7 @@ const CATEGORIES = [
         title: "פרק 2: יום בשוק",
         description: "משה מחפש עבודה בשוק הסואן, ופתאום שומע שמועה מוזרה שתשנה לו את החיים.",
         image: "assets/images/diamond-island-ch02.jpg",
-        audio: "assets/audio/diamond-island-ch02-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch02-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -891,7 +891,7 @@ const CATEGORIES = [
         title: "פרק 3: השמועה על אי היהלומים",
         description: "אי רחוק, שכולו עשוי יהלומים? ספינה אחת בלבד מפליגה אליו, והיא יוצאת לדרך כבר מחר.",
         image: "assets/images/diamond-island-ch03.jpg",
-        audio: "assets/audio/diamond-island-ch03-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch03-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -899,7 +899,7 @@ const CATEGORIES = [
         title: "פרק 4: הדרך לנמל",
         description: "משה נפרד ביד כבדה ממשפחתו, ויוצא להרפתקה הגדולה של חייו.",
         image: "assets/images/diamond-island-ch04.jpg",
-        audio: "assets/audio/diamond-island-ch04-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch04-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -907,7 +907,7 @@ const CATEGORIES = [
         title: "פרק 5: ההפלגה הארוכה",
         description: "חודשיים בלב ים, גלים, מחלת ים, וציפייה ענקית לרגע שבו סוף־סוף יראה את האי.",
         image: "assets/images/diamond-island-ch05.jpg",
-        audio: "assets/audio/diamond-island-ch05-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch05-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -915,7 +915,7 @@ const CATEGORIES = [
         title: "פרק 6: חוף היהלומים",
         description: "החוף כולו נוצץ באלפי יהלומים אמיתיים! אבל משה עומד לגלות שהוא לגמרי לבד באי.",
         image: "assets/images/diamond-island-ch06.jpg",
-        audio: "assets/audio/diamond-island-ch06-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch06-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -923,7 +923,7 @@ const CATEGORIES = [
         title: "פרק 7: אל תוך הג'ונגל",
         description: "מעבר לג'ונגל הסבוך מחכה הפתעה גדולה: כפר שלם, עם רחוב מרוצף ביהלומים.",
         image: "assets/images/diamond-island-ch07.jpg",
-        audio: "assets/audio/diamond-island-ch07-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch07-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -931,7 +931,7 @@ const CATEGORIES = [
         title: "פרק 8: מסעדת גפילטע פיש",
         description: "משה מגלה משהו מוזר מאוד: באי הזה, יהלומים לא שווים כלום.",
         image: "assets/images/diamond-island-ch08.jpg",
-        audio: "assets/audio/diamond-island-ch08-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch08-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -939,7 +939,7 @@ const CATEGORIES = [
         title: "פרק 9: כשהמטבח הופך לבמה",
         description: "שטיפת כלים רגילה הופכת פתאום למופע שכולם עוצרים כדי לצפות בו.",
         image: "assets/images/diamond-island-ch09.jpg",
-        audio: "assets/audio/diamond-island-ch09-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch09-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -947,7 +947,7 @@ const CATEGORIES = [
         title: "פרק 10: כששטיפת כלים הופכת למופע מצליח",
         description: "אמרגן מפורסם מציע למשה הצעה שתשנה הכול.",
         image: "assets/images/diamond-island-ch10.jpg",
-        audio: "assets/audio/diamond-island-ch10-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch10-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -955,7 +955,7 @@ const CATEGORIES = [
         title: "פרק 11: חצי שנה של הצלחה, ורגע אחד של געגוע",
         description: "משה הופך לכוכב הגדול של האי, אבל לבו נמשך הביתה, אל מי שהכי אוהב.",
         image: "assets/images/diamond-island-ch11.jpg",
-        audio: "assets/audio/diamond-island-ch11-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch11-sfx4.mp3",
       },
       {
         niche: "diamond-island",
@@ -963,7 +963,7 @@ const CATEGORIES = [
         title: "פרק 12: הפרידה מהאי",
         description: "משה חוזר סוף־סוף הביתה. אבל האם הביא איתו את הדבר הכי חשוב באמת?",
         image: "assets/images/diamond-island-ch12.jpg",
-        audio: "assets/audio/diamond-island-ch12-sfx3.mp3",
+        audio: "assets/audio/diamond-island-ch12-sfx4.mp3",
       },
       {
         niche: "hidden-power",
@@ -1043,7 +1043,7 @@ const CATEGORIES = [
         title: "פרק 2: העסקה הגדולה",
         description: "יעקב מציע לברוך עסקה: השדה והרווחים יהיו שלו. יש רק דבר אחד קטן, הוא יצטרך לעבוד. ברוך חורש, זורע, משקה ומתלונן, עד שהשדה כולו הופך לים זהוב.",
         image: "assets/images/lazy-sleeper-ch02.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch02-sfx6.mp3",
+        audio: "assets/audio/lazy-sleeper-ch02-sfx7.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1091,7 +1091,7 @@ const CATEGORIES = [
         title: "פרק 4: ממלכה בלי תמונה ברורה",
         description: "המלך יודע כמה זהב יש באוצר וכמה חיילים יש בצבא, אבל הוא לא יודע איך הממלכה שלו באמת נראית. ואיך מגינים על ממלכה כשלא יודעים איפה הנהר הצפוני?",
         image: "assets/images/wondrous-map-ch04.jpeg",
-        audio: "assets/audio/wondrous-map-ch04-sfx5.mp3",
+        audio: "assets/audio/wondrous-map-ch04-sfx6.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1107,7 +1107,7 @@ const CATEGORIES = [
         title: "פרק 6: משחק קטן, בעיה גדולה",
         description: "שליח פורץ לאולם, המלך והשרים ממהרים לחדר המלחמה, ופרדינן נשאר לבד עם הצבעים שלו. הוא מחפש דף לצייר עליו, ואז מרים את הראש.",
         image: "assets/images/wondrous-map-ch06.jpeg",
-        audio: "assets/audio/wondrous-map-ch06-sfx6.mp3",
+        audio: "assets/audio/wondrous-map-ch06-sfx7.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1115,7 +1115,7 @@ const CATEGORIES = [
         title: "פרק 7: המשחק שהסתבך",
         description: "פרדינן מצייר על הצד הריק של המפה אדם עם כובע גדול, ואחר כך עולה לו רעיון חדש: להכין ממנה פאזל. ובדיוק אז נשמעים צעדים במסדרון.",
         image: "assets/images/wondrous-map-ch07.jpeg",
-        audio: "assets/audio/wondrous-map-ch07-sfx6.mp3",
+        audio: "assets/audio/wondrous-map-ch07-sfx7.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1139,7 +1139,7 @@ const CATEGORIES = [
         title: "פרק 10: איך מתקנים את העולם?",
         description: "מה הסיפור על המלך, על המפה ועל פרדינן מלמד אותנו? המשל והנמשל: איך מתקנים עולם שלם, ומאיפה מתחילים.",
         image: "assets/images/wondrous-map-ch10.jpeg",
-        audio: "assets/audio/wondrous-map-ch10-sfx5.mp3",
+        audio: "assets/audio/wondrous-map-ch10-sfx6.mp3",
       },
     ],
   },
