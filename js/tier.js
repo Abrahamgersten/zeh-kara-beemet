@@ -78,6 +78,8 @@ window.ZkbTier = (() => {
     const s = String(src || "");
     let m = /zeh-kara-beemet-audio\/links\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
     if (m) return { key: "links", name: m[1], q: m[2] || "" };
+    m = /zeh-kara-beemet-audio-en\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s); // an English recording in its own repo (English story and map pages, 20.12)
+    if (m) return { key: "en", name: m[1], q: m[2] || "" };
     m = /zeh-kara-beemet-audio-mid(-en|-links)?\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s); // a mid copy that is playing
     if (m) return { key: m[1] === "-en" ? "en" : m[1] === "-links" ? "links" : "he", name: m[2], q: m[3] || "" };
     m = /(?:^|\/)assets\/audio\/(en\/)?([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
