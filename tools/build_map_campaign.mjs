@@ -246,7 +246,7 @@ ${MARKER}
 <script type="application/json" id="map-config">${data}</script>
 <script type="application/json" id="serial-data">{}</script>
 <script src="${up}js/progress.js" defer></script>
-<script src="${up}js/map-campaign.js?v=5" defer></script>
+<script src="${up}js/map-campaign.js?v=6" defer></script>
 </body>
 </html>
 `;

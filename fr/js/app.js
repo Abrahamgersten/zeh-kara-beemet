@@ -527,6 +527,12 @@ function renderCatNav() {
 /* ---------------------------------------------------------------
    Render: episode / content cards per type
 --------------------------------------------------------------- */
+// a light copy of each picture (WebP, 800 wide) sits in the copies repo; if it is missing the browser falls back to the original (19.12)
+const IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+function imgSrc(src) {
+  const m = /(?:^|\/)assets\/images\/((?:serials\/|en\/|jokes\/)?[^\/?#"']+\.(?:jpe?g|png))$/i.exec(src || "");
+  return m ? `src="${IMG_COPY}${m[1]}.webp" onerror="this.onerror=null;this.src='${src}'"` : `src="${src}"`;
+}
 function mediaHTML(cat, ep, idx) {
   const badge = ep.sample ? `<span class="content-card__badge">Exemple de contenu</span>` : "";
   // ep.images: [main, thumb] - a second illustration per episode (same pattern as the "Diamond Island" site): the
@@ -536,13 +542,13 @@ function mediaHTML(cat, ep, idx) {
   if (main) {
     const thumbHTML = thumb
       ? `<button class="content-card__thumb" type="button" data-swap aria-label="Passer à la deuxième image">
-           <img src="${thumb}" alt="${ep.title}" loading="lazy">
+           <img ${imgSrc(thumb)} data-full="${thumb}" alt="${ep.title}" loading="lazy">
          </button>`
       : "";
     return `
       <div class="content-card__media">
         ${badge}
-        <img class="content-card__main-img" src="${main}" alt="${ep.title}" loading="lazy" data-full="${main}">
+        <img class="content-card__main-img" ${imgSrc(main)} alt="${ep.title}" loading="lazy" data-full="${main}">
         ${thumbHTML}
       </div>`;
   }
@@ -1110,12 +1116,13 @@ function setupMediaInteractions() {
       const media = swapBtn.closest(".content-card__media");
       const mainImg = media.querySelector(".content-card__main-img");
       const thumbImg = swapBtn.querySelector("img");
-      const tmpSrc = mainImg.src;
+      const tmpSrc = mainImg.src, tmpFull = mainImg.dataset.full;
       mainImg.style.opacity = "0";
       setTimeout(() => {
         mainImg.src = thumbImg.src;
-        mainImg.dataset.full = thumbImg.src;
+        mainImg.dataset.full = thumbImg.dataset.full || thumbImg.src;
         thumbImg.src = tmpSrc;
+        if (tmpFull) thumbImg.dataset.full = tmpFull;
         mainImg.style.opacity = "1";
       }, 120);
       return;

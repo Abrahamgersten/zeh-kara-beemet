@@ -92,6 +92,13 @@ for (const ep of chapters) {
 
 const pageUrl = new URL(`s/${id}/`, SITE_URL).href;
 const up = "../../";
+// a light copy of each picture (WebP, 800 wide) in the copies repo, and the original if it is missing (19.12)
+const IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+const imgSrc = (rel) => {
+  const full = up + esc(rel);
+  const m = /(?:^|\/)assets\/images\/((?:serials\/|en\/|jokes\/)?[^\/?#"']+\.(?:jpe?g|png))$/i.exec(rel || "");
+  return m ? `src="${IMG_COPY}${m[1]}.webp" onerror="this.onerror=null;this.src='${full}'"` : `src="${full}"`;
+};
 const n = chapters.length;
 const description = niche.blurb || "";
 const shareText = `🎧 *${niche.name}*\nסיפור בהמשכים לילדים, ${n} פרקים להאזנה בחינם:\n${pageUrl}`;
@@ -115,7 +122,7 @@ const chapterHTML = chapters
     const media = ep.image
       ? `
         <div class="content-card__media">
-          <img class="content-card__main-img" src="${up}${esc(ep.image)}" alt="${esc(ep.title)}"${dims(ep.image)}${i ? ' loading="lazy"' : ""}>
+          <img class="content-card__main-img" ${imgSrc(ep.image)} alt="${esc(ep.title)}"${dims(ep.image)}${i ? ' loading="lazy"' : ""}>
         </div>`
       : "";
     return `
@@ -212,7 +219,7 @@ ${MARKER}
     <div class="category-section__inner">
       <article class="content-card is-visible serial-hero">${niche.image ? `
         <div class="content-card__media">
-          <img class="content-card__main-img" src="${up}${esc(niche.image)}" alt="${esc(niche.name)}"${dims(niche.image)} fetchpriority="high">
+          <img class="content-card__main-img" ${imgSrc(niche.image)} alt="${esc(niche.name)}"${dims(niche.image)} fetchpriority="high">
         </div>` : ""}
         <div class="content-card__body">
           <span class="content-card__eyebrow">סיפור בהמשכים · ${n} פרקים</span>

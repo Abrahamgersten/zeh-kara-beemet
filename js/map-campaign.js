@@ -72,11 +72,18 @@
   }
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // a light copy of the picture (WebP, 800 wide) in the copies repo, and the original if it is missing (19.12)
+  const IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+  const imgSrc = (rel) => {
+    const full = esc(url(rel));
+    const m = /(?:^|\/)assets\/images\/((?:serials\/|en\/|jokes\/)?[^\/?#"']+\.(?:jpe?g|png))$/i.exec(rel || "");
+    return m ? `src="${IMG_COPY}${m[1]}.webp" onerror="this.onerror=null;this.src='${full}'"` : `src="${full}"`;
+  };
   const num = (n) => Number(n).toLocaleString(T.locale);
 
   function chapterHTML(ch, i, total, now) {
     const media = ch.image
-      ? `<div class="content-card__media"><img class="content-card__main-img" src="${esc(url(ch.image))}" alt="${esc(ch.title)}" width="1024" height="1024"${now ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`
+      ? `<div class="content-card__media"><img class="content-card__main-img" ${imgSrc(ch.image)} alt="${esc(ch.title)}" width="1024" height="1024"${now ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`
       : "";
     const row = now && i > 0
       ? `<div class="map-row"><button class="btn btn--outline" type="button" id="map-play-all">${esc(T.playAll)}</button></div>`
