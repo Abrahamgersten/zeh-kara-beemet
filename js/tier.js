@@ -88,7 +88,11 @@ window.ZkbTier = (() => {
     if (!p || level === "full") return null;
     const light = BASE + LIGHT + p.key + "/" + p.name + ".ogg" + p.q;
     const mid = BASE + MID[p.key] + p.name + ".mp3" + p.q;
-    if (level === "light" && !bad.has(light) && sure("light", p.key, p.name)) return light;
+    // at the start the light copy is chosen even before its list has arrived: a story page sets its recording the
+    // moment it opens, and on 19.12 that gave the heavier copy to whoever was on weak reception. A copy that is not
+    // there fails within one round trip and the player steps up. Only the move in the middle of playing waits for the
+    // list (watch, sure()), since that is where a missing copy stopped the sound (20.12).
+    if (level === "light" && !bad.has(light) && ready("light", p.key, p.name)) return light;
     return bad.has(mid) || !ready("mid", p.key, p.name) ? null : mid;
   }
   function failed(url) {
