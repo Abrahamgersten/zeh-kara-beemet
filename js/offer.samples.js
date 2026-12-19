@@ -10,7 +10,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#f0812c",
     "title": "השיכור של כל נדרי",
     "image": "assets/images/offer/kol-nidrei-drunkard.webp",
-    "audio": "assets/audio/kol-nidrei-drunkard-sfx4.mp3",
+    "audio": "assets/audio/kol-nidrei-drunkard-sfx5.mp3",
     "seconds": 75,
     "about": "סיפור אמיתי על צדיקים"
   },
@@ -21,7 +21,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#c98a2b",
     "title": "משפחה בצריף הקר",
     "image": "assets/images/offer/diamond-island-ch01.webp",
-    "audio": "assets/audio/diamond-island-ch01-sfx3.mp3",
+    "audio": "assets/audio/diamond-island-ch01-sfx4.mp3",
     "seconds": 75,
     "about": "טעימה מהסיפור אי היהלומים"
   },
@@ -32,7 +32,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#4caf6d",
     "title": "הבונה החכם",
     "image": "assets/images/offer/wise-builder.webp",
-    "audio": "assets/audio/wise-builder-sfx7.mp3",
+    "audio": "assets/audio/wise-builder-sfx8.mp3",
     "seconds": 75,
     "about": "סיור קולי בעולם הטבע"
   },
@@ -43,7 +43,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#22bcc7",
     "title": "ברכת המזון",
     "image": "assets/images/offer/birkat-hamazon.webp",
-    "audio": "assets/audio/birkat-hamazon-sfx7.mp3",
+    "audio": "assets/audio/birkat-hamazon-sfx8.mp3",
     "seconds": 75,
     "about": "שאלה הלכתית לילדים, עם התשובה"
   },
@@ -54,7 +54,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#3aa8e0",
     "title": "פרשת בראשית",
     "image": "assets/images/offer/parasha-bereishit.webp",
-    "audio": "assets/audio/parasha-bereishit-sfx4.mp3",
+    "audio": "assets/audio/parasha-bereishit-sfx5.mp3",
     "seconds": 75,
     "about": "פרשת השבוע בשפה פשוטה"
   },
@@ -65,7 +65,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#f2c230",
     "title": "רעיון לפרשת בראשית",
     "image": "assets/images/offer/parasha-idea-bereishit.webp",
-    "audio": "assets/audio/parasha-idea-bereishit-sfx6.mp3",
+    "audio": "assets/audio/parasha-idea-bereishit-sfx8.mp3",
     "seconds": 75,
     "about": "רעיון אחד מתוך הפרשה"
   },
@@ -76,7 +76,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#9b6fd1",
     "title": "איך עובדים הטריקים של הקוסמים?",
     "image": "assets/images/offer/how-magic-tricks-work.webp",
-    "audio": "assets/audio/how-magic-tricks-work-sfx4.mp3",
+    "audio": "assets/audio/how-magic-tricks-work-sfx5.mp3",
     "seconds": 75,
     "about": "ידע כללי ומדע"
   },
@@ -87,7 +87,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#7cb342",
     "title": "חשיבות ארוחת הבוקר",
     "image": "assets/images/offer/healthy-breakfast.webp",
-    "audio": "assets/audio/healthy-breakfast-sfx6.mp3",
+    "audio": "assets/audio/healthy-breakfast-sfx7.mp3",
     "seconds": 75,
     "about": "על הגוף, התזונה והבריאות"
   },
