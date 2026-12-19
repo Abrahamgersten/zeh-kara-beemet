@@ -1,4 +1,4 @@
-const SHELL_CACHE = "zkb-shell-v112";
+const SHELL_CACHE = "zkb-shell-v113";
 const MEDIA_CACHE = "zkb-media-v45";
 
 const SHELL_ASSETS = [
@@ -49,6 +49,11 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Only this site's own files. The lighter copies of the recordings and the link versions live in other repos on the
+  // same github.io address; they went through the network-first branch below ({cache:"reload"}), so every play
+  // downloaded them again past the phone's own cache (Avraham, 19.12: "it takes too long to load"). The browser
+  // handles them now, with its normal cache.
+  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
   // the next episode of "play in a row", downloaded whole by js/app.js while the current one plays: not ours to cache
   if (url.searchParams.has("row")) return;
 

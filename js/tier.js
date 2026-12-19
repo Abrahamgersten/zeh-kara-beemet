@@ -38,10 +38,42 @@ window.ZkbTier = (() => {
   if (level === "light" && !opus) level = "mid";
   const bad = new Set(); // copies that did not load in this visit
 
+  /* Which copies are really there: the manifest.json that sync.py keeps next to them ({"<name>.mp3": hash}).
+     Avraham, 19.12: "I press play, it takes too long to load, plays three seconds and stops". A recording newer than
+     the last sync had no copy, so the player first asked for a copy that was not there, and when reception dipped it
+     moved to a light copy that was not there either, and stopped again. Now a copy that is not in the list is never
+     asked for. Until a list has arrived (or if it cannot be read), everything works as before. */
+  const have = {}; // "mid:he" -> the manifest
+  function list(kind, key) {
+    const id = kind + ":" + key;
+    if (id in have) return have[id];
+    have[id] = undefined; // on its way
+    const url = kind === "mid" ? BASE + MID[key] + "manifest.json" : BASE + LIGHT + key + "/manifest.json";
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && typeof j === "object") have[id] = j;
+      })
+      .catch(() => {});
+    return undefined;
+  }
+  function ready(kind, key, name) {
+    const l = list(kind, key);
+    return l ? Object.prototype.hasOwnProperty.call(l, name + ".mp3") : true;
+  }
+  if (level !== "full") {
+    (/\/en\//.test(location.pathname) ? ["en"] : ["he", "links"]).forEach((k) => {
+      list("mid", k);
+      if (opus) list("light", k);
+    });
+  }
+
   function parse(src) {
     const s = String(src || "");
     let m = /zeh-kara-beemet-audio\/links\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
     if (m) return { key: "links", name: m[1], q: m[2] || "" };
+    m = /zeh-kara-beemet-audio-mid(-en|-links)?\/([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s); // a mid copy that is playing
+    if (m) return { key: m[1] === "-en" ? "en" : m[1] === "-links" ? "links" : "he", name: m[2], q: m[3] || "" };
     m = /(?:^|\/)assets\/audio\/(en\/)?([^/?#]+)\.mp3(\?[^#]*)?$/.exec(s);
     return m ? { key: m[1] ? "en" : "he", name: m[2], q: m[3] || "" } : null;
   }
@@ -50,8 +82,8 @@ window.ZkbTier = (() => {
     if (!p || level === "full") return null;
     const light = BASE + LIGHT + p.key + "/" + p.name + ".ogg" + p.q;
     const mid = BASE + MID[p.key] + p.name + ".mp3" + p.q;
-    if (level === "light" && !bad.has(light)) return light;
-    return bad.has(mid) ? null : mid;
+    if (level === "light" && !bad.has(light) && ready("light", p.key, p.name)) return light;
+    return bad.has(mid) || !ready("mid", p.key, p.name) ? null : mid;
   }
   function failed(url) {
     const u = String(url || "").replace(/([?&])row=1$/, "").replace(/[?&]$/, "");
@@ -70,6 +102,9 @@ window.ZkbTier = (() => {
     const down = () => {
       clear();
       if (level !== "mid" || !opus) return;
+      // no light copy of what is playing: moving would only stop the sound and come back to the same file (19.12)
+      const p = parse(audio.currentSrc);
+      if (p && !ready("light", p.key, p.name)) return;
       level = "light";
       try {
         sessionStorage.setItem("zkbTier", "light");
