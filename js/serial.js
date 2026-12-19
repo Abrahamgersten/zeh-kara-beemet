@@ -8,6 +8,10 @@
    (js/progress.js). המונה: open לסיפור כולו, play/finish לכל פרק (log_story_event, כמו js/story.js).
 --------------------------------------------------------------- */
 (function () {
+  // the lighter copies of the recordings (js/tier.js), as on the site (Avraham, 19.12: "it takes too long to load, and
+  // the customers who listen today to chapter 5 of the map are disappointed")
+  const HERE = document.currentScript && document.currentScript.src;
+  const tierSrc = (src) => (window.ZkbTier && window.ZkbTier.pick(src)) || src;
   let DATA = {};
   try {
     DATA = JSON.parse(document.getElementById("serial-data").textContent) || {};
@@ -75,7 +79,7 @@
     duration: el.querySelector(".player__duration"),
     error: el.parentElement.querySelector(".story-player-error"),
     card: el.closest(".serial-chapter"),
-    known: null, // the chapter's length, once known
+    known: Number(el.dataset.seconds) || null, // the chapter's length: written into the page (19.12), or read later
     order: Number(el.dataset.order) || 0,
   }));
   if (!players.length) return;
@@ -105,10 +109,47 @@
   document.querySelectorAll("[data-join]").forEach((a) => a.addEventListener("click", () => track(DATA.serial, "join")));
   document.querySelectorAll("[data-share]").forEach((a) => a.addEventListener("click", () => track(DATA.serial, "share")));
 
-  // the length of every chapter right away (metadata only), as on the story page
-  players.forEach((p) => {
+  // The length of every chapter, one chapter at a time, and never while the chapter someone pressed is still loading.
+  // 19.12: all the chapters were asked for at once when the page opened, each a whole recording, so on a phone with
+  // ordinary reception the pressed chapter got a fifth of the line, and chapter 5 of the map gave no sound for a minute.
+  // Each probe stops downloading as soon as the length is known.
+  let probing = null;
+  let probingFor = null; // the chapter whose length is being read
+  const busy = () => active && !(audio.readyState >= 4 || (audio.paused && audio.readyState >= 1));
+  function stopProbe() {
+    if (!probing) return;
+    probing.removeAttribute("src");
+    probing.load();
+    probing = null;
+    probingFor = null;
+  }
+  // lengths that the page already gives: shown at once, with the place where the listener stopped
+  players.filter((p) => p.known).forEach((p) => {
+    p.duration.textContent = formatTime(p.known);
+    const saved = window.ZkbResume ? window.ZkbResume.get(LANG, p.slug) : null;
+    if (saved) {
+      p.current.textContent = formatTime(saved.t);
+      p.seek.value = (saved.t / p.known) * 100;
+    }
+  });
+  const queue = players.filter((p) => !p.known);
+  function probeNext() {
+    if (probing) return;
+    if (busy()) {
+      setTimeout(probeNext, 1000);
+      return;
+    }
+    const p = queue.shift();
+    if (!p) return;
     const probe = new Audio();
+    probing = probe;
+    probingFor = p;
     probe.preload = "metadata";
+    const done = () => {
+      if (probing !== probe) return;
+      stopProbe();
+      setTimeout(probeNext, 200);
+    };
     probe.addEventListener("loadedmetadata", () => {
       p.known = probe.duration;
       if (p !== active) p.duration.textContent = formatTime(probe.duration);
@@ -117,9 +158,12 @@
         p.current.textContent = formatTime(saved.t);
         p.seek.value = (saved.t / probe.duration) * 100;
       }
+      done();
     }, { once: true });
-    probe.src = p.src;
-  });
+    probe.addEventListener("error", done, { once: true });
+    probe.src = tierSrc(p.src);
+  }
+  setTimeout(probeNext, 1500);
 
   function paint() {
     players.forEach((p) => {
@@ -145,7 +189,10 @@
     session = null;
     active = p;
     p.error.hidden = true;
-    audio.src = p.src;
+    if (probingFor && !probingFor.known) queue.unshift(probingFor); // read its length later
+    stopProbe(); // the whole line to the chapter that was pressed
+    setTimeout(probeNext, 1000); // the other lengths once it plays
+    audio.src = tierSrc(p.src);
     const saved = !fromStart && window.ZkbResume ? window.ZkbResume.get(LANG, p.slug) : null;
     if (saved) {
       audio.addEventListener("loadedmetadata", () => {
@@ -241,10 +288,31 @@
       paint();
     }
   });
+  // a lighter copy that is not there (a recording newer than the last sync): the recording itself, from the same second
+  function reload(fromCopy) {
+    if (!active) return;
+    const t = audio.currentTime;
+    const playing = !audio.paused || fromCopy;
+    audio.src = fromCopy ? active.src : tierSrc(active.src);
+    if (t > 0) audio.addEventListener("loadedmetadata", () => { audio.currentTime = t; }, { once: true });
+    if (playing) audio.play().catch(() => paint());
+  }
   audio.addEventListener("error", () => {
+    if (active && audio.error && audio.error.code >= 3 && window.ZkbTier && window.ZkbTier.failed(audio.currentSrc)) {
+      reload(true);
+      return;
+    }
     if (active && audio.src) active.error.hidden = false;
     paint();
   });
+  if (!window.ZkbTier && HERE) {
+    const s = document.createElement("script");
+    s.src = new URL("tier.js", HERE).href;
+    s.onload = () => window.ZkbTier && window.ZkbTier.watch(audio, () => reload(false));
+    document.head.appendChild(s);
+  } else if (window.ZkbTier) {
+    window.ZkbTier.watch(audio, () => reload(false));
+  }
   window.addEventListener("pagehide", () => {
     savePlace();
     if (session) session.flush();

@@ -87,7 +87,7 @@
         <h2 class="content-card__title">${esc(ch.title)}</h2>
         ${ch.description ? `<p class="content-card__desc">${esc(ch.description)}</p>` : ""}
         <div class="player-wrap">
-          <div class="player" data-src="${esc(url(ch.audio))}" data-slug="${esc(ch.slug)}" data-title="${esc(ch.title)}" data-order="${i + 1}">
+          <div class="player" data-src="${esc(url(ch.audio))}" data-slug="${esc(ch.slug)}" data-title="${esc(ch.title)}" data-order="${i + 1}" data-seconds="${Number(ch.seconds) || ""}">
             <button class="player__btn" type="button" aria-label="${esc(T.play + ch.title)}">▶</button>
             <div class="player__body">
               <input class="player__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="${esc(T.seek + ch.title)}">
@@ -140,7 +140,7 @@
 
   function startPlayer() {
     const s = document.createElement("script");
-    s.src = UP + "js/serial.js?v=3";
+    s.src = UP + "js/serial.js?v=4";
     s.onload = () => {
       const all = $("map-play-all");
       if (all && window.ZkbSerial) all.addEventListener("click", () => { step("play-all"); window.ZkbSerial.playAll(); });

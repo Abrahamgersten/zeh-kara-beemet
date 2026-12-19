@@ -17,6 +17,16 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
+// each chapter's length, written into the page, so the player does not download the recordings to learn it (19.12)
+import { execFileSync } from "node:child_process";
+const secondsOf = (rel) => {
+  try {
+    return Math.round(Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(REPO, rel)]).toString().trim())) || 0;
+  } catch (e) {
+    return 0;
+  }
+};
+
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://abrahamgersten.github.io/zeh-kara-beemet/";
 const AUDIO_URL = "https://abrahamgersten.github.io/zeh-kara-beemet-audio/";
@@ -59,7 +69,7 @@ if (!cat) throw new Error(`no serial niche "${ID}" in js/app.js`);
 const niche = cat.niches.find((n) => n.id === ID);
 const chapters = (cat.episodes || [])
   .filter((e) => e.niche === ID && e.audio && !e.sample)
-  .map((ep) => ({ slug: slugOf(ep.audio), title: ep.title, description: ep.description || "", image: ep.image || "", audio: ep.audio }));
+  .map((ep) => ({ slug: slugOf(ep.audio), title: ep.title, description: ep.description || "", image: ep.image || "", audio: ep.audio, seconds: secondsOf(ep.audio) }));
 if (!chapters.length) throw new Error(`"${ID}" has no chapters`);
 for (const ch of chapters) {
   for (const rel of [ch.audio, ch.image].filter(Boolean)) {

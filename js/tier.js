@@ -61,6 +61,12 @@ window.ZkbTier = (() => {
     const l = list(kind, key);
     return l ? Object.prototype.hasOwnProperty.call(l, name + ".mp3") : true;
   }
+  // a light copy only when its list has arrived and names it: moving to one that is not there stopped the sound for
+  // 13 seconds on a slow line (19.12)
+  function sure(kind, key, name) {
+    const l = list(kind, key);
+    return !!l && Object.prototype.hasOwnProperty.call(l, name + ".mp3");
+  }
   if (level !== "full") {
     (/\/en\//.test(location.pathname) ? ["en"] : ["he", "links"]).forEach((k) => {
       list("mid", k);
@@ -82,7 +88,7 @@ window.ZkbTier = (() => {
     if (!p || level === "full") return null;
     const light = BASE + LIGHT + p.key + "/" + p.name + ".ogg" + p.q;
     const mid = BASE + MID[p.key] + p.name + ".mp3" + p.q;
-    if (level === "light" && !bad.has(light) && ready("light", p.key, p.name)) return light;
+    if (level === "light" && !bad.has(light) && sure("light", p.key, p.name)) return light;
     return bad.has(mid) || !ready("mid", p.key, p.name) ? null : mid;
   }
   function failed(url) {
@@ -104,7 +110,7 @@ window.ZkbTier = (() => {
       if (level !== "mid" || !opus) return;
       // no light copy of what is playing: moving would only stop the sound and come back to the same file (19.12)
       const p = parse(audio.currentSrc);
-      if (p && !ready("light", p.key, p.name)) return;
+      if (!p || !sure("light", p.key, p.name)) return;
       level = "light";
       try {
         sessionStorage.setItem("zkbTier", "light");
