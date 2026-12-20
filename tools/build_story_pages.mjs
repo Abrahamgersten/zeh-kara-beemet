@@ -484,10 +484,11 @@ for (const [lang, L] of Object.entries(LANGS)) {
       const status = statusOf(lang, slug, url, L.langRoot ? "../" : "");
       sitemap.push(url);
       stories.push(Object.assign({ slug, title: ep.title, category: cat.id, url, shareText: shareMessage(L, lang, cat, ep, slug, url) }, status ? { status } : {}));
-      // the principal's page (menahel/) shows each story with its picture (Avraham 20.12): slug -> the main image,
-      // a separate small file so the page does not download every share message to show the pictures
+      // the principal's page (menahel/) shows each story as a card of the site (Avraham 20.12: "that it looks like the
+      // site"): i = the main picture, a = the recording as the site plays it, d = the description. Paths are relative to
+      // the language's root. A separate file, so that page does not download every share message.
       const [img] = ep.images || (ep.image ? [ep.image] : []);
-      if (img) media[slug] = img;
+      media[slug] = Object.assign({ a: fullAudio("", ep.audio) }, img ? { i: img } : {}, ep.description ? { d: ep.description } : {});
     }
   }
   emit(path.join(outDir, "index.json"), JSON.stringify({ lang, stories }, null, 2) + "\n");
