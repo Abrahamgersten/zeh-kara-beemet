@@ -263,7 +263,7 @@
       return;
     }
     const session = await getSession();
-    if (!session) { window.location.replace(LOGIN_URL); return; }
+    if (!session) { try { sessionStorage.setItem("zkb_after_login", "admin.html"); } catch (e) {} window.location.replace(LOGIN_URL); return; }
 
     const supabase = getSupabaseClient();
     const { data: isAdmin, error: adminErr } = await supabase.rpc("is_admin");
