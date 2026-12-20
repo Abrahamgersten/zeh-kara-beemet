@@ -2012,6 +2012,13 @@ const CATEGORIES = [
         image: "assets/images/parasha-vayechi.jpeg",
         audio: "assets/audio/parasha-vayechi-sfx5.mp3",
       },
+      {
+        title: "פרשת שמות",
+        parasha: "שמות",
+        description: "בני ישראל משועבדים במצרים, משה נולד ומוסתר בתיבה בין קני הסוף, בת פרעה מצילה אותו, משה בורח למדיין ופוגש את יתרו, הקדוש ברוך הוא נגלה אליו בסנה הבוער ושולח אותו לגאול את בני ישראל, ופרעה מסרב לשלח את העם.",
+        image: "assets/images/parasha-shemot.jpeg",
+        audio: "assets/audio/parasha-shemot-sfx4.mp3",
+      },
     ],
   },
   {
