@@ -614,6 +614,24 @@ h1, h2, h3 {
 .content-card__thumb img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .content-card__thumb:hover { transform: translateY(-2px); }
 .content-card__thumb:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; }
+/* the photographer's name on a photo that asks for it (ep.photoCredit), only while the photo is the big picture */
+.content-card__credit {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  inset-inline-start: 10px;
+  max-width: calc(100% - 100px);
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.content-card__media.is-swapped .content-card__credit { display: block; }
+.content-card__credit:hover, .content-card__credit:focus-visible { text-decoration: underline; }
 .cover-placeholder {
   width: 100%;
   height: 100%;

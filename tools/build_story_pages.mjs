@@ -319,7 +319,11 @@ function pageHTML(L, lang, cat, ep, slug) {
       : "";
     mediaHTML = `
         <div class="content-card__media">
-          <img class="content-card__main-img" src="${up}${esc(main)}" alt="${esc(ep.title)}" data-full="${up}${esc(main)}"${dims} fetchpriority="high" tabindex="0" role="button" aria-label="${esc(L.enlarge(ep.title))}">${thumbHTML}
+          <img class="content-card__main-img" src="${up}${esc(main)}" alt="${esc(ep.title)}" data-full="${up}${esc(main)}"${dims} fetchpriority="high" tabindex="0" role="button" aria-label="${esc(L.enlarge(ep.title))}">${thumbHTML}${
+            // the photographer's name on a photo that asks for it (ep.photoCredit = [text, link], 2026-12-21), shown
+            // while the photo is the big picture (js/story.js sets .is-swapped)
+            thumb && ep.photoCredit ? `
+          <a class="content-card__credit" href="${esc(ep.photoCredit[1])}" target="_blank" rel="noopener">${esc(ep.photoCredit[0])}</a>` : ""}
         </div>`;
   } else {
     mediaHTML = `

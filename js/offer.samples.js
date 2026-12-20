@@ -43,7 +43,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#22bcc7",
     "title": "ברכת המזון",
     "image": "assets/images/offer/birkat-hamazon.webp",
-    "audio": "assets/audio/birkat-hamazon-sfx8.mp3",
+    "audio": "assets/audio/birkat-hamazon-sfx9.mp3",
     "seconds": 75,
     "about": "שאלה הלכתית לילדים, עם התשובה"
   },
@@ -87,7 +87,7 @@ window.ZKB_OFFER_SAMPLES = [
     "color": "#7cb342",
     "title": "חשיבות ארוחת הבוקר",
     "image": "assets/images/offer/healthy-breakfast.webp",
-    "audio": "assets/audio/healthy-breakfast-sfx7.mp3",
+    "audio": "assets/audio/healthy-breakfast-sfx8.mp3",
     "seconds": 75,
     "about": "על הגוף, התזונה והבריאות"
   },

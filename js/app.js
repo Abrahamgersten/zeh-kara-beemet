@@ -196,7 +196,7 @@ const CATEGORIES = [
         title: "פרק 1: המתנה של סבא",
         description: "ביום הולדתו העשירי ידעני מקבל מסבא שישה סדרי משנה, ומכריז שיסיים את כולם עד הבר מצווה. כולם צוחקים, ובלילה גם הוא כבר לא מאמין בזה. ואז נופל מתוך הספרים פנקס ישן, ובו הזמנה מסתורית מסבא.",
         image: "assets/images/dream-ch01.jpeg",
-        audio: "assets/audio/dream-ch01-sfx8.mp3",
+        audio: "assets/audio/dream-ch01-sfx9.mp3",
         quiz: [
           {
             host: "sava",
@@ -334,7 +334,7 @@ const CATEGORIES = [
         title: "פרק 4: הספה בקומה השנייה",
         description: "ספה ענקית תקועה במדרגות, ושכן חדש שלא מצליח להזיז אותה. ידעני מגלה שלא צריך לעשות הכול לבד, ושמי שבא לעזור יוצא לפעמים עם תשובה שלא ציפה לה. וגם: מה קרה למלפפונים?",
         image: "assets/images/dream-ch04-b.jpeg",
-        audio: "assets/audio/dream-ch04-sfx8.mp3",
+        audio: "assets/audio/dream-ch04-sfx9.mp3",
         quiz: [
           {
             host: "sava",
@@ -518,7 +518,7 @@ const CATEGORIES = [
         title: "פרק 8: השמיים הם הגבול",
         description: "על הגג, מתחת לכוכב הראשון, סבא מוציא דף משבצות ומפתיע את ידעני: החלום שלך קטן מדי. למה ההתחלה תמיד איטית, מי צייר לנו את המשבצות, ומה ידעני באמת רוצה להיות כשיגדל?",
         image: "assets/images/dream-ch08.jpeg",
-        audio: "assets/audio/dream-ch08-sfx6.mp3",
+        audio: "assets/audio/dream-ch08-sfx7.mp3",
         quiz: [
           {
             host: "sava",
@@ -610,7 +610,7 @@ const CATEGORIES = [
         title: "פרק 10: זה לא הם, זה אני",
         description: "שלוימי תופף על סיר, גדי איחר, וירד גשם. ידעני בטוח שזה באמת לא תלוי בו. רבי שמחה מספר לו סיפור על עצמו, מהשנה הראשונה שלו בתור מלמד, וידעני חוזר הביתה עם משפט אחד חדש ועם מטרייה.",
         image: "assets/images/dream-ch10.jpeg",
-        audio: "assets/audio/dream-ch10-sfx6.mp3",
+        audio: "assets/audio/dream-ch10-sfx7.mp3",
         quiz: [
           {
             host: "sava",
@@ -748,7 +748,7 @@ const CATEGORIES = [
         title: "פרק 13: מי שכבר הלך בדרך",
         description: "אחרי שבועיים של מחלה יש לידעני חוב גדול של משניות, וחמש שיטות שהמציא ולא עבדו. סבא שואל למה להמציא את הגלגל מחדש, ורבי שמחה שולח אותו אל אלחנן, בחור שכבר סיים את כל ששת הסדרים. וגדי מספר שהוא עובר לעיר אחרת.",
         image: "assets/images/dream-ch13-b.jpeg",
-        audio: "assets/audio/dream-ch13-sfx6.mp3",
+        audio: "assets/audio/dream-ch13-sfx7.mp3",
         quiz: [
           {
             host: "sava",
@@ -840,7 +840,7 @@ const CATEGORIES = [
         title: "פרק 15: הסיום",
         description: "עברו שלוש שנים, ועל המפה נשארה משבצת אחת לבנה. בערב הבר מצווה בית הכנסת מלא, וכולם שם. ידעני קורא את המשנה האחרונה, וכותב בפנקס את הסוד השלושה עשר. ובסוף הפרק מחכה לכם הפנקס של ידעני, להדפסה.",
         image: "assets/images/dream-ch15-b.jpeg",
-        audio: "assets/audio/dream-ch15-sfx5.mp3",
+        audio: "assets/audio/dream-ch15-sfx6.mp3",
         quiz: [
           {
             host: "sava",
@@ -1055,7 +1055,7 @@ const CATEGORIES = [
         title: "פרק 2: העסקה הגדולה",
         description: "יעקב מציע לברוך עסקה: השדה והרווחים יהיו שלו. יש רק דבר אחד קטן, הוא יצטרך לעבוד. ברוך חורש, זורע, משקה ומתלונן, עד שהשדה כולו הופך לים זהוב.",
         image: "assets/images/lazy-sleeper-ch02.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch02-sfx7.mp3",
+        audio: "assets/audio/lazy-sleeper-ch02-sfx8.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1063,7 +1063,7 @@ const CATEGORIES = [
         title: "פרק 3: המאמץ האחרון",
         description: "הגיע היום הגדול, ונשאר רק לקצור. אבל ברוך שוכב במיטה ומודיע שהוא גמר עם השדה: אם החיטים רוצות להיקצר, שיקצרו את עצמן לבד.",
         image: "assets/images/lazy-sleeper-ch03.jpeg",
-        audio: "assets/audio/lazy-sleeper-ch03-sfx6.mp3",
+        audio: "assets/audio/lazy-sleeper-ch03-sfx7.mp3",
       },
       {
         niche: "lazy-sleeper",
@@ -1111,7 +1111,7 @@ const CATEGORIES = [
         title: "פרק 5: הרעיון המבריק",
         description: "היועץ הזקן, שכמעט אף פעם לא מדבר, קם ומציע רעיון אחד: מפה. שמונה שנים של מדידות בהרים ובנהרות, עד שהמפה הגדולה נתלית מאחורי כס המלכות.",
         image: "assets/images/wondrous-map-ch05.jpeg",
-        audio: "assets/audio/wondrous-map-ch05-sfx7.mp3",
+        audio: "assets/audio/wondrous-map-ch05-sfx8.mp3",
       },
       {
         niche: "wondrous-map",
@@ -1174,7 +1174,7 @@ const CATEGORIES = [
         title: "ברכת המזון",
         description: "ידעני והחברים גמרו לאכול כריכים בגינה ורצים לשחק כדורגל, אבל הרב קורא להם מהספסל: ומה עם ברכת המזון? למה מברכים אחרי האוכל, מי באמת נותן לנו את הלחם, ומה יש בארבע הברכות.",
         image: "assets/images/birkat-hamazon.jpeg",
-        audio: "assets/audio/birkat-hamazon-sfx8.mp3",
+        audio: "assets/audio/birkat-hamazon-sfx9.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1223,7 +1223,7 @@ const CATEGORIES = [
         title: "למה מברכים?",
         description: "ידעני \"רק טועם\" פירור מעוגייה בקונדיטוריה, והרב רואה אותו. למה מברכים לפני שאוכלים, האם מברכים גם על פירור קטן, ואולי אפשר פשוט לברך \"שהכל\" על הכול?",
         image: "assets/images/why-we-bless.jpeg",
-        audio: "assets/audio/why-we-bless-sfx8.mp3",
+        audio: "assets/audio/why-we-bless-sfx9.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1265,7 +1265,7 @@ const CATEGORIES = [
         title: "כמה זמן מותר לחכות בין הברכה לאכילה?",
         description: "ידעני בירך על תפוח בהפסקה, ראה את הרב והתחיל לספר לו על הטיול השנתי. רק אז נזכר שעוד לא אכל אפילו ביס! מתי צריך לברך שוב, ומתי מותר להתעכב בין הברכה לאכילה.",
         image: "assets/images/bracha-to-eating-gap.jpeg",
-        audio: "assets/audio/bracha-to-eating-gap-sfx8.mp3",
+        audio: "assets/audio/bracha-to-eating-gap-sfx9.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1306,7 +1306,7 @@ const CATEGORIES = [
         title: "מה מברכים על תרופות?",
         description: "ידעני חולה, והרב בא לבקר אותו. מברכים על תרופה? ועל המים ששותים כדי לבלוע אותה? ומה עושים כשנזכרים באמצע העוגייה ששכחנו לברך?",
         image: "assets/images/bracha-on-medicine.jpeg",
-        audio: "assets/audio/bracha-on-medicine-sfx8.mp3",
+        audio: "assets/audio/bracha-on-medicine-sfx9.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1390,7 +1390,7 @@ const CATEGORIES = [
         title: "סדר קדימה בברכות",
         description: "ידעני מגיע לחנוכת הבית של הרב ומוצא צלחת ענקית: עוגיות, ענבים, תמרים, תפוחים ומלפפונים. על מה מברכים קודם? הסימן מגע\"ש, הפרי שהכי אוהבים ושבעת המינים.",
         image: "assets/images/bracha-precedence.jpeg",
-        audio: "assets/audio/bracha-precedence-sfx10.mp3",
+        audio: "assets/audio/bracha-precedence-sfx11.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1516,7 +1516,7 @@ const CATEGORIES = [
         title: "מה מברכים כשרק טועמים?",
         description: "אמא מבקשת מידעני לטעום מהמרק של שבת ולבדוק אם חסר מלח, ובדיוק אז הרב דופק בדלת. צריך לברך על טעימה? מה עושים כשרוצים גם לטעום וגם לבלוע, ומה מברכים כשאוכלים או שותים רק כדי לבלוע משהו שנתקע בגרון?",
         image: "assets/images/bracha-when-tasting.jpeg",
-        audio: "assets/audio/bracha-when-tasting-sfx5.mp3",
+        audio: "assets/audio/bracha-when-tasting-sfx6.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1558,7 +1558,7 @@ const CATEGORIES = [
         title: "מה מברכים על לימון?",
         description: "ידעני פתח דוכן ליד הבית, ובינתיים הקונה היחיד הוא הוא עצמו. כשהרב עובר שם, ידעני שואל: מה מברכים על לימון, ומה משתנה כשמפזרים עליו סוכר? וגם: מה מברכים על פופקורן ועל בננה, ומה עושים כשלא זוכרים אם בירכנו.",
         image: "assets/images/bracha-on-lemon.jpeg",
-        audio: "assets/audio/bracha-on-lemon-sfx5.mp3",
+        audio: "assets/audio/bracha-on-lemon-sfx6.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1600,7 +1600,7 @@ const CATEGORIES = [
         title: "איך אפשר לצאת ידי חובה בברכה של חבר?",
         description: "במסיבה בכיתה ידעני שומע את שמוליק מברך על העוגייה שלו, וחושב שעכשיו הוא יכול לאכול בלי לברך. הרב עוצר אותו רגע לפני הביס ומסביר: מתי יוצאים ידי חובה בברכה של מישהו אחר, אילו ארבעה פרטים צריך להכיר, ומה מיוחד בברכה אחרונה.",
         image: "assets/images/bracha-from-another.jpeg",
-        audio: "assets/audio/bracha-from-another-sfx5.mp3",
+        audio: "assets/audio/bracha-from-another-sfx6.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1642,7 +1642,7 @@ const CATEGORIES = [
         title: "שומע כעונה",
         description: "בהפסקה שמוליק מברך על העוגיות ומוציא את ידעני ידי חובה, ואז ידעני מגלה בעוגייה נקודות כהות ומתחרט. מותר לו לא לאכול? הרב מסביר מה פירוש 'שומע כעונה', מתי זו ברכה לבטלה, ומה עושים כששוכחים בברכה את המילים 'מלך העולם'.",
         image: "assets/images/shomea-keoneh.jpeg",
-        audio: "assets/audio/shomea-keoneh-sfx4.mp3",
+        audio: "assets/audio/shomea-keoneh-sfx5.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1684,7 +1684,7 @@ const CATEGORIES = [
         title: "ברכת הגומל",
         description: "סבא של ידעני חזר השבוע מטיסה ארוכה לחוץ לארץ, ובשבת, אחרי שעלה לתורה, אמר ברכה שידעני אף פעם לא שמע, וכל בית הכנסת ענה לו ביחד. מה זו ברכת הגומל, באילו ארבעה מקרים מברכים אותה, ולמה דווקא מול עשרה אנשים?",
         image: "assets/images/birkat-hagomel.jpeg",
-        audio: "assets/audio/birkat-hagomel-sfx4.mp3",
+        audio: "assets/audio/birkat-hagomel-sfx5.mp3",
         niche: "brachot",
         quiz: [
           {
@@ -1726,7 +1726,7 @@ const CATEGORIES = [
         title: "מה זה מוקצה?",
         description: "שבת בבית: אתמול אבא תלה תמונה חדשה ושכח את הפטיש על אדן החלון, וידעני כבר רוצה להחזיר אותו לארגז הכלים. אבל הרב, שבא לקידוש, עוצר אותו רגע לפני. מה זה בעצם מוקצה, ולמה חכמים אסרו להזיז אותו בשבת? שלוש הסיבות של הרמב\"ם, והסיבה שהוסיף הראב\"ד.",
         image: "assets/images/what-is-muktze.jpeg",
-        audio: "assets/audio/what-is-muktze-sfx4.mp3",
+        audio: "assets/audio/what-is-muktze-sfx5.mp3",
         niche: "shabbat",
         quiz: [
           {
@@ -1832,96 +1832,114 @@ const CATEGORIES = [
         title: "הבונה החכם",
         description: "יצור שכורת עצים שלמים בשיניים שלו, ובונה לעצמו בית בתוך המים. למה דווקא שם? הכירו את הבונה, אחד הבנאים המוכשרים ביותר בטבע.",
         image: "assets/images/wise-builder.jpeg",
+        images: ["assets/images/wise-builder.jpeg", "assets/images/wise-builder-photo.jpeg"],
         audio: "assets/audio/wise-builder-sfx8.mp3",
       },
       {
         title: "צפרדעי החצים המורעלים",
         description: "צפרדעים קטנטנות, צבעוניות ומבריקות, שנחשבות לבעלי החיים הארסיים ביותר בעולם. למה קוראים להן צפרדעי החצים, ואיך הן הופכות לרעילות כשהן בכלל לא נולדות כך?",
         image: "assets/images/poison-dart-frogs.jpeg",
+        images: ["assets/images/poison-dart-frogs.jpeg", "assets/images/poison-dart-frogs-photo.jpeg"],
         audio: "assets/audio/poison-dart-frogs-sfx8.mp3",
       },
       {
         title: "ברלה ברלה צא החוצה",
         description: "חלזונות הים הם לא כמו החלזונות שבגינה: יש ביניהם בכל צבעי הקשת, כאלה שמשנים צורה וזוהרים בחושך, ואפילו כאלה שמצמיחים לעצמם גוף חדש מהראש בלבד!",
         image: "assets/images/berele-come-out.jpeg",
+        images: ["assets/images/berele-come-out.jpeg", "assets/images/berele-come-out-photo.jpeg"],
         audio: "assets/audio/berele-come-out-sfx8.mp3",
       },
       {
         title: "איך עף יונק הדבש?",
         description: "ציפור זעירה שמנפנפת בכנפיה עשרות פעמים בשנייה, עפה קדימה, אחורה, לצדדים ואפילו מרחפת במקום, ואוכלת כל יום יותר ממשקל גופה. ויונק הדבש בעצמו קופץ לפרק, אם רק יהיה לו רגע פנוי.",
         image: "assets/images/hummingbird.jpeg",
+        images: ["assets/images/hummingbird.jpeg", "assets/images/hummingbird-photo.jpeg"],
         audio: "assets/audio/hummingbird-sfx5.mp3",
       },
       {
         title: "התמנון החכם",
         description: "שלושה לבבות, תשעה מוחות, דם כחול, ויכולת להחליף צבע וצורה בשבריר שנייה. מאיפה בא השם תמנון, איך הוא מתחבא כמעט בכל מקום, ומה התמנון עצמו חושב על כל זה?",
         image: "assets/images/octopus.jpeg",
+        images: ["assets/images/octopus.jpeg", "assets/images/octopus-photo.jpeg"],
         audio: "assets/audio/octopus-sfx5.mp3",
       },
       {
         title: "שורדים בכל מצב: דובוני המים",
         description: "יצורים באורך מילימטר שנראים כמו דובונים קטנים, אבל שורדים בפסגות ההימלאיה, בקרקעית האוקיינוס, בקור קיצוני, בחום לוהט ואפילו בחלל. ודובון המים בעצמו בא להגיד לכם שזה ממש לא מרשים אותו.",
         image: "assets/images/tardigrades.jpeg",
+        images: ["assets/images/tardigrades.jpeg", "assets/images/tardigrades-photo.jpeg"],
+        photoCredit: ["צילום: Philippe Garcelon · CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Vesikaru.jpg"],
         audio: "assets/audio/tardigrades-sfx5.mp3",
       },
       {
         title: "המדוזה שלא מתה לעולם",
         description: "כל בעלי החיים נולדים, מתבגרים ובסוף מתים. כמעט כולם. מדוזה זעירה, בגודל חצי סנטימטר, שכשהיא נפצעת או מזדקנת חוזרת להיות צעירה ומתחילה את חייה מחדש. ומתושלח המדוזה מצטרף לפרק כדי לספר על זה בעצמו.",
         image: "assets/images/immortal-jellyfish.jpeg",
+        images: ["assets/images/immortal-jellyfish.jpeg", "assets/images/immortal-jellyfish-photo.jpeg"],
+        photoCredit: ["צילום: Tony Wills · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Turritopsis_rubra_10893106.jpg"],
         audio: "assets/audio/immortal-jellyfish-sfx5.mp3",
       },
       {
         title: "הדיבור של הדולפינים",
         description: "לכל דולפין יש שריקה משלו, שהיא כמו השם הפרטי שלו. איך הדולפינים מדברים, איך הם יודעים מה יש מסביב בלי להסתכל, ואיך הם תופסים דגים כצוות? ודודו הדולפין בא לומר לכם שלום בשפת הדולפינים.",
         image: "assets/images/dolphins.jpeg",
+        images: ["assets/images/dolphins.jpeg", "assets/images/dolphins-photo.jpeg"],
         audio: "assets/audio/dolphins-sfx5.mp3",
       },
       {
         title: "איך השממית מטיילת על התקרה?",
         description: "לטאה קטנה שאנחנו רואים בבית הולכת על התקרה הפוך ולא נופלת, ומטפסת על קיר כשהיא סוחבת פי שלושים מהמשקל שלה. מה הסוד שבכפות הרגליים שלה, ואיזה דבק המציאו בזכותה? ושמעון השממית מספר בעצמו, מלמעלה.",
         image: "assets/images/gecko.jpeg",
+        images: ["assets/images/gecko.jpeg", "assets/images/gecko-photo.jpeg"],
         audio: "assets/audio/gecko-sfx5.mp3",
       },
       {
         title: "מיהו האקסולוטל?",
         description: "יצור מהאגמים של מקסיקו, עם פה שתמיד מחייך, שנשאר ראשן כל החיים. ואם נחתכת לו רגל, צומחת לו רגל חדשה. ואקסל האקסולוטל מצטרף לפרק, אם רק תצליחו להגיד את השם שלו.",
         image: "assets/images/axolotl.jpeg",
+        images: ["assets/images/axolotl.jpeg", "assets/images/axolotl-photo.jpeg"],
         audio: "assets/audio/axolotl-sfx5.mp3",
       },
       {
         title: "סודות הדבורה: הסלים, הפרחים והריקוד",
         description: "איך מסבירים למישהו בדיוק לאן ללכת, בלי להגיד אף מילה? הדבורים יודעות: הן רוקדות. איך הדבורים עוזרות לפרחים, מה הן אוספות בסלים שעל הרגליים, ואיך ריקוד בצורת שמונה הוא כמו מפה. וזמזום הדבורה בא לפרק, לא כדי לעקוץ, אלא לקניות.",
         image: "assets/images/bee-secrets.jpeg",
+        images: ["assets/images/bee-secrets.jpeg", "assets/images/bee-secrets-photo.jpeg"],
         audio: "assets/audio/bee-secrets-sfx6.mp3",
       },
       {
         title: "הנמלה הגוזרת: החקלאית הכי קטנה בעולם",
         description: "מי מגדל את האוכל שלו לבד? לא רק החקלאי. הנמלים הגוזרות גוזרות עלים, סוחבות אותם בשיירה ארוכה, פי שלושים מהמשקל שלהן, ומגדלות בקן גינה של פטריות. וגוזי הנמלה מצטרף לפרק, באמצע העבודה.",
         image: "assets/images/leafcutter-ant.jpeg",
+        images: ["assets/images/leafcutter-ant.jpeg", "assets/images/leafcutter-ant-photo.jpeg"],
         audio: "assets/audio/leafcutter-ant-sfx7.mp3",
       },
       {
         title: "הפלא של נדידת הציפורים",
         description: "תחשבו שאתם צריכים לנסוע לבד לארץ רחוקה, בלי מפה ובלי מצפן, ובשנה הבאה לחזור בדיוק לאותו מקום. הציפורים עושות את זה בכל שנה. איך הן יודעות לאן לעוף? מצפן שבתוך הגוף, השמש והכוכבים, וזיכרון של הרים, נהרות וחופים. וגרשון העגור נוחת לפרק, באמצע המסע, ועדיין מחפש את המשקפיים שלו.",
         image: "assets/images/bird-migration.jpeg",
+        images: ["assets/images/bird-migration.jpeg", "assets/images/bird-migration-photo.jpeg"],
         audio: "assets/audio/bird-migration-sfx5.mp3",
       },
       {
         title: "מה מיוחד בפרפר כנף הזכוכית?",
         description: "ביערות החמים והלחים של מרכז אמריקה חי פרפר שכמעט אי אפשר לראות: הכנפיים שלו שקופות כמו זכוכית. איך הוא מסתתר בלי להתחפש, למה אין לו קשקשים צבעוניים, ומה גילו החוקרים כשהסתכלו על הכנף שלו במיקרוסקופ? וזכאי הפרפר מגיע לפרק, אם רק תצליחו לראות אותו.",
         image: "assets/images/glasswing-butterfly.jpeg",
+        images: ["assets/images/glasswing-butterfly.jpeg", "assets/images/glasswing-butterfly-photo.jpeg"],
         audio: "assets/audio/glasswing-butterfly-sfx4.mp3",
       },
       {
         title: "כבשים: לא רק מההה",
         description: "כבשים אומרות מההה, הולכות אחרי העדר ונותנות צמר. זה הכול? ממש לא. כבשה יכולה לזהות עד חמישים פרצופים ולזכור אותם שנים, לדבר בלי מילים, ולראות כמעט את כל מה שמסביבה בלי לסובב את הראש. מה מכינים מהחלב שלה, ולמה הצמר צומח מחדש בכל שנה? וצמרי הכבש בא לספר, והוא זוכר את כולם, אפילו את מי שפיהק.",
         image: "assets/images/sheep.jpeg",
+        images: ["assets/images/sheep.jpeg", "assets/images/sheep-photo.jpeg"],
         audio: "assets/audio/sheep-sfx4.mp3",
       },
       {
         title: "האם יש היום דרקונים?",
         description: "באי רחוק באינדונזיה חי יצור שכולם קוראים לו דרקון. הוא לא יורק אש, אבל הוא הלטאה הגדולה בעולם: שלושה מטרים עם הזנב. מה הוא אוכל, כמה מהר הוא רץ, ולמה יש לו עין שלישית באמצע הראש? וקומי, דרקון הקומודו, בא לספר איך הזנב שלו הופך לכיסא.",
         image: "assets/images/komodo-dragon.jpeg",
+        images: ["assets/images/komodo-dragon.jpeg", "assets/images/komodo-dragon-photo.jpeg"],
         audio: "assets/audio/komodo-dragon-sfx4.mp3",
       },
     ],
@@ -2076,7 +2094,7 @@ const CATEGORIES = [
         parasha: "חיי שרה",
         description: "למה ליצחק אסור לצאת מארץ ישראל, ויעקב בנו כן יורד לחרן? רעיון על התפקיד האישי של כל אחד מאיתנו - ולמה לא כדאי לחיות כמו שאחרים חיים.",
         image: "assets/images/parasha-idea-chayei-sarah.jpeg",
-        audio: "assets/audio/parasha-idea-chayei-sarah-sfx9.mp3",
+        audio: "assets/audio/parasha-idea-chayei-sarah-sfx11.mp3",
         pdf: "assets/pdf/parasha-idea-chayei-sarah.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2094,7 +2112,7 @@ const CATEGORIES = [
         parasha: "וישלח",
         description: "עשו אומר \"יש לי רב\", ויעקב אומר \"יש לי כל\". מה ההבדל? ליד שולחן השבת, עם קופסת העוגיות של סבתא, ידעני ואבא מגלים מה הערך האמיתי של הכסף, ואיך שמחים במה שיש.",
         image: "assets/images/parasha-idea-vayishlach-v2.jpeg",
-        audio: "assets/audio/parasha-idea-vayishlach-sfx8.mp3",
+        audio: "assets/audio/parasha-idea-vayishlach-sfx10.mp3",
         pdf: "assets/pdf/parasha-idea-vayishlach.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2112,7 +2130,7 @@ const CATEGORIES = [
         parasha: "מקץ",
         description: "ידעני ניצח בחידון על פרשת השבוע, ומספר על זה שוב ושוב. אבא מספר לו מה ענה יוסף לפרעה, כשיכול היה להגיד שהוא הכי חכם במצרים: \"בלעדי\", החכמה לא שלי. ומה חנוכה מלמד אותנו על מי שנותן לנו את הכוח להצליח?",
         image: "assets/images/parasha-idea-miketz.jpeg",
-        audio: "assets/audio/parasha-idea-miketz-sfx8.mp3",
+        audio: "assets/audio/parasha-idea-miketz-sfx10.mp3",
         pdf: "assets/pdf/parasha-idea-miketz.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2130,7 +2148,7 @@ const CATEGORIES = [
         parasha: "ויחי",
         description: "סבא, שלומד תורה כל היום, בא אליהם לשבת, ופתאום בבית הכול הולך טוב. אבא מספר לידעני למה המצרים בכו על יעקב אבינו שבעים יום, ואיך צדיק מביא ברכה למקום שהוא נמצא בו. ואיך גם ילד יכול להביא ברכה?",
         image: "assets/images/parasha-idea-vayechi-v2.jpeg",
-        audio: "assets/audio/parasha-idea-vayechi-sfx9.mp3",
+        audio: "assets/audio/parasha-idea-vayechi-sfx11.mp3",
         pdf: "assets/pdf/parasha-idea-vayechi.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2627,19 +2645,19 @@ const CATEGORIES = [
         title: "חשיבות ארוחת הבוקר",
         description: "למה כדאי לא לדלג על ארוחת הבוקר? איך היא נותנת לגוף ולמוח דלק לכל היום, מה כוללת ארוחת בוקר מאוזנת, ואתגר קטן לשבוע הקרוב.",
         image: "assets/images/healthy-breakfast.jpeg",
-        audio: "assets/audio/healthy-breakfast-sfx7.mp3",
+        audio: "assets/audio/healthy-breakfast-sfx8.mp3",
       },
       {
         title: "יתרונות הקריאה",
         description: "קריאה מחזקת את המוח, מפתחת דמיון, מרגיעה ואפילו עוזרת להירדם. למה כדאי לקחת ספר בכל יום, ומה אפשר לגלות בין הדפים.",
         image: "assets/images/benefits-of-reading.jpeg",
-        audio: "assets/audio/benefits-of-reading-sfx7.mp3",
+        audio: "assets/audio/benefits-of-reading-sfx8.mp3",
       },
       {
         title: "בריאות השיניים - למה זה כל כך חשוב?",
         description: "למה חשוב כל כך לצחצח שיניים? מה עושים החיידקים שבפה, איך השיניים משפיעות על הבריאות של כל הגוף, ואילו הרגלים קטנים שומרים על חיוך בריא לאורך שנים.",
         image: "assets/images/teeth-health.jpeg",
-        audio: "assets/audio/teeth-health-sfx7.mp3",
+        audio: "assets/audio/teeth-health-sfx8.mp3",
       },
       {
         title: "איך חברים עוזרים לנו להיות בריאים?",
@@ -2651,25 +2669,25 @@ const CATEGORIES = [
         title: "מדיטציה וטכניקות הרגעה",
         description: "ידעני רץ לחוץ: מחר מבחן, אחר כך משחק, והכול בבת אחת. נחום הדייג מושיב אותו על סלע ליד האגם ומלמד אותו מה זו מדיטציה, איך נושמים לאט, ולמה כמה דקות של שקט עושות הבדל גדול.",
         image: "assets/images/meditation-calming-v2.jpeg",
-        audio: "assets/audio/meditation-calming-sfx7.mp3",
+        audio: "assets/audio/meditation-calming-sfx8.mp3",
       },
       {
         title: "הרגלי ישיבה נכונים",
         description: "ידעני מביא למנדל הנגר כיסא \"מקולקל\", כי כואב לו הגב. אבל מתברר שהכיסא בסדר, והישיבה מקולקלת. ארבעה צעדים פשוטים לישיבה נכונה, שמונעת כאבים ושומרת על גב חזק ובריא.",
         image: "assets/images/sitting-habits-v2.jpeg",
-        audio: "assets/audio/sitting-habits-sfx7.mp3",
+        audio: "assets/audio/sitting-habits-sfx8.mp3",
       },
       {
         title: "למה חשוב לשטוף ידיים?",
         description: "ידעני רץ לאכול אחרי משחק בחצר, וטוביה הטבח עוצר אותו. למה ידיים שנראות נקיות מלאות בחיידקים, למה מים לבד לא מספיקים, כמה זמן משפשפים, ומתי חייבים לשטוף.",
         image: "assets/images/hand-washing-v2.jpeg",
-        audio: "assets/audio/hand-washing-sfx7.mp3",
+        audio: "assets/audio/hand-washing-sfx8.mp3",
       },
       {
         title: "איך לשמור על חום הגוף כשקר?",
         description: "בוקר חורפי, וידעני רועד בדרך לבית הספר. פישל הדוור, שנמצא בחוץ כל היום, מגלה לו איך הגוף מחמם את עצמו, למה עדיף כמה שכבות דקות ממעיל אחד עבה, ולמה כדאי לנשום דרך האף. ומה עושים עם אף אדום?",
         image: "assets/images/keeping-warm.jpeg",
-        audio: "assets/audio/keeping-warm-sfx7.mp3",
+        audio: "assets/audio/keeping-warm-sfx8.mp3",
       },
       {
         title: "יתרונות השינה הטובה",
@@ -2681,7 +2699,7 @@ const CATEGORIES = [
         title: "חשיבות השמש וויטמין D",
         description: "בהפסקה הגדולה כל הילדים בחצר, וידעני נשאר בכיתה ליד התנור. גדליה הגנן מגלה לו שהעור שלנו הוא כמו מפעל קטן, שמכין ויטמין D מאור השמש. למה הוויטמין הזה חשוב לעצמות, לשרירים ולבריאות, מה אוכלים כשיורד גשם, וכמה זמן כדאי להיות בשמש?",
         image: "assets/images/sun-vitamin-d.jpeg",
-        audio: "assets/audio/sun-vitamin-d-sfx7.mp3",
+        audio: "assets/audio/sun-vitamin-d-sfx8.mp3",
       },
       {
         title: "משחקים שמפתחים את המוח",
@@ -2693,13 +2711,13 @@ const CATEGORIES = [
         title: "חשיבות הצחוק",
         description: "ידעני חוזר מהיום הכי גרוע בעולם: הוא נפל לשלולית, שכח את הסנדוויץ' וטעה בתרגיל הכי קל. ר' שמחה הבדחן מסביר לו מה הצחוק עושה לגוף ולנפש, למה הוא מחבר בין אנשים, ואיך מוצאים רגע מצחיק גם ביום כזה. ומה קורה כשאי אפשר להפסיק לצחוק?",
         image: "assets/images/importance-of-laughter.jpeg",
-        audio: "assets/audio/importance-of-laughter-sfx7.mp3",
+        audio: "assets/audio/importance-of-laughter-sfx8.mp3",
       },
       {
         title: "בחירת נעליים נכונות",
         description: "ידעני מצא בחנות הנעליים של אלכסנדר נעליים עם אורות, שמהבהבות בכל צעד. נכון, הן קצת לוחצות, אבל אמא אומרת שנעליים מתרחבות עם הזמן, לא? מה הנעליים קשורות לגב, מה זו קשת כף הרגל, ואיך יודעים שהגיע הזמן להחליף? ארבעה דברים שכדאי לדעת לפני שקונים נעליים.",
         image: "assets/images/choosing-shoes.jpeg",
-        audio: "assets/audio/choosing-shoes-sfx4.mp3",
+        audio: "assets/audio/choosing-shoes-sfx5.mp3",
       },
     ],
   },
@@ -2971,11 +2989,16 @@ function mediaHTML(cat, ep, idx) {
            <img ${imgSrc(thumb)} data-full="${thumb}" alt="${ep.title}" loading="lazy">
          </button>`
       : "";
+    // ep.photoCredit: [text, link] - a photo whose license asks for the photographer's name (CC BY-SA; נפלאות הבריאה,
+    // 2026-12-21). Shown in the corner only while the photo is the big picture (.is-swapped, set by the swap button).
+    const credit = thumb && ep.photoCredit
+      ? `<a class="content-card__credit" href="${ep.photoCredit[1]}" target="_blank" rel="noopener">${ep.photoCredit[0]}</a>`
+      : "";
     return `
       <div class="content-card__media">
         ${badge}
         <img class="content-card__main-img" ${imgSrc(main)} alt="${ep.title}" loading="lazy" data-full="${main}">
-        ${thumbHTML}
+        ${thumbHTML}${credit}
       </div>`;
   }
   return `
@@ -3556,6 +3579,7 @@ function setupMediaInteractions() {
       const mainImg = media.querySelector(".content-card__main-img");
       const thumbImg = swapBtn.querySelector("img");
       const tmpSrc = mainImg.src, tmpFull = mainImg.dataset.full;
+      media.classList.toggle("is-swapped");
       mainImg.style.opacity = "0";
       setTimeout(() => {
         mainImg.src = thumbImg.src;

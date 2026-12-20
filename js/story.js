@@ -363,6 +363,8 @@
       swapBtn.addEventListener("click", () => {
         const thumbImg = swapBtn.querySelector("img");
         const tmpSrc = mainImg.src;
+        const media = swapBtn.closest(".content-card__media");
+        if (media) media.classList.toggle("is-swapped");   // shows the photo credit, if there is one (css/style.css)
         mainImg.style.opacity = "0";
         setTimeout(() => {
           mainImg.src = thumbImg.src;
