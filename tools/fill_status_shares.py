@@ -33,17 +33,17 @@ for (const c of cats) for (const e of c.episodes || []) {
   if (!e.audio || e.sample || !(e.images || e.image)) continue;
   const n = e.audio.split("/").pop();
   const slug = n.includes("-sfx") ? n.slice(0, n.lastIndexOf("-sfx")) : n.replace(/[.][^.]+$/, "");
-  out.push({ slug, cat: c.id, title: e.title, description: e.description || "", eyebrow: e.eyebrow || "" });
+  out.push({ slug, cat: c.id, niche: e.niche || "", title: e.title, description: e.description || "", eyebrow: e.eyebrow || "" });
 }
 process.stdout.write(JSON.stringify(out));
 """
 
 WORDS = {
     "he": dict(app="js/app.js", listen="🎧 להאזנה, גם עם הילדים:", family="להאזנה עם כל המשפחה",
-               lead={"tzadikim": "סיפור אמיתי ומפתיע ✨", "serials": "סיפור בהמשכים לילדים ✨", "what-to-do": "הקלטה לילדים על ברכות ✨",
+               lead={"tzadikim": "סיפור אמיתי ומפתיע ✨", "serials": "סיפור בהמשכים לילדים ✨", "what-to-do": "הקלטה לילדים על ברכות ✨", "what-to-do/shabbat": "הקלטה לילדים על הלכות שבת ✨",
                      "parasha-what": "מה בפרשת השבוע? ✨"}, other="הקלטה מרתקת לילדים ✨"),
     "en": dict(app="en/js/app.js", listen="🎧 Listen with the kids:", family="Listen together as a family",
-               lead={"tzadikim": "A true and surprising story ✨", "serials": "A story in chapters for kids ✨", "what-to-do": "A listen for kids about brachot ✨",
+               lead={"tzadikim": "A true and surprising story ✨", "serials": "A story in chapters for kids ✨", "what-to-do": "A listen for kids about brachot ✨", "what-to-do/shabbat": "A listen for kids about the halachos of Shabbos ✨",
                      "parasha-what": "What's in this week's parsha? ✨"}, other="A fascinating listen for kids ✨"),
 }
 
@@ -79,7 +79,7 @@ def entry(lang, ep):
     serial = ep["eyebrow"].split("·")[0].strip() if ep["cat"] == "serials" else ""
     name = f"{serial}, {ep['title']}" if serial else ep["title"]
     body = ep["description"].strip()
-    out = {"hook": hook_of(body) or ep["title"], "caption": f"{W['lead'].get(ep['cat'], W['other'])}\n{name}\n{body}\n{W['listen']}\n{{url}}",
+    out = {"hook": hook_of(body) or ep["title"], "caption": f"{W['lead'].get(ep['cat'] + '/' + ep.get('niche', ''), W['lead'].get(ep['cat'], W['other']))}\n{name}\n{body}\n{W['listen']}\n{{url}}",
            "popup": True, "auto": True}
     if serial:
         out["pill"] = serial
