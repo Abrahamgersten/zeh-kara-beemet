@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הסיפורים שלכם להורים - זה קרה באמת</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f8793">
+<meta property="og:title" content="הסיפורים שלכם להורים - זה קרה באמת">
+<meta property="og:description" content="סיפורים לשליחה להורים, וכמה הורים הקשיבו להם">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the fonts do not hold the page back: on a slow line the text shows at once in the phone's font (Avraham 19.12: loading speed first) -->
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  /* דף למנהל (menahel/?k=<stats_key>, אברהם 20.12): מנהל ששולח סיפורים להורים. למעלה כמה הורים הקשיבו (בסך הכול ובכל
+     סיפור), ולמטה כל הסיפורים עם כפתור שליחה. כל קישור כאן נושא את קוד הקמפיין שלו, ולכן כל הורה שנכנס דרכו נספר.
+     הקמפיין נוצר ב-campaigns.html, והכפתור "דף למנהל" שם נותן את הקישור. המספרים: campaign_public_story_listens (מיגרציה 0040).
+     הסיפורים: s/index.json. בלי טבלה חדשה ובלי קבצים חדשים: כל כניסה היא שורה אחת ב-story_link_events. */
+  .mn-page { max-width: 620px; margin: 0 auto; padding: 1.8rem 1rem 3.5rem; }
+  .mn-eyebrow { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 0.3em; }
+  .mn-page h1 { font-size: 1.7rem; color: var(--teal-heading); margin: 0 0 0.9em; overflow-wrap: anywhere; line-height: 1.25; }
+  .mn-hero { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 1.5rem 1.25rem; text-align: center; margin-bottom: 0.8rem; }
+  .mn-hero__num { display: block; font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--teal-heading); }
+  .mn-hero__label { display: block; margin-top: 0.45em; font-weight: 600; }
+  .mn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6em; margin-bottom: 1rem; }
+  .mn-box { background: #fff; border-radius: var(--radius-sm); padding: 0.8em 0.6em; text-align: center; box-shadow: 0 4px 14px -8px rgba(7, 34, 41, 0.25); }
+  .mn-box b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--teal-heading); line-height: 1.1; }
+  .mn-box span { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.3em; }
+  .mn-card { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 1.2rem 1.1rem; margin-bottom: 1rem; }
+  .mn-card h2 { font-size: 1.15rem; color: var(--teal-heading); margin: 0 0 0.6em; }
+  .mn-card p { margin: 0 0 0.8em; line-height: 1.6; }
+  .mn-meta { color: var(--ink-soft); font-size: 0.86rem; line-height: 1.6; }
+  .mn-rank { list-style: none; margin: 0; padding: 0; }
+  .mn-rank li { padding: 0.55em 0; border-bottom: 1px solid var(--teal-200); }
+  .mn-rank li:last-child { border-bottom: 0; }
+  .mn-rank b { display: block; font-weight: 600; }
+  .mn-rank span { font-size: 0.88rem; color: var(--ink-soft); }
+  .mn-search { display: block; font-weight: 600; margin: 0.2em 0 0.35em; }
+  .mn-search-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 0.7em 0.9em; border: 2px solid var(--teal-300); border-radius: var(--radius-sm); background: #fff; color: var(--ink); }
+  .mn-search-input:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; border-color: var(--teal-600); }
+  .mn-cat { border-top: 1px solid var(--teal-200); }
+  .mn-cat:first-of-type { border-top: 0; }
+  .mn-cat summary { cursor: pointer; padding: 0.85em 0.1em; font-weight: 700; color: var(--teal-heading); list-style-position: inside; }
+  .mn-cat summary:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; border-radius: 4px; }
+  .mn-cat summary span { font-weight: 400; color: var(--ink-soft); font-size: 0.88rem; }
+  .mn-list { list-style: none; margin: 0 0 0.6em; padding: 0; }
+  .mn-story { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.8em; padding: 0.7em 0; border-bottom: 1px solid var(--teal-200); }
+  .mn-story:last-child { border-bottom: 0; }
+  .mn-story__title { flex: 1 1 12em; min-width: 0; font-weight: 600; line-height: 1.4; }
+  .mn-story__title a { color: inherit; text-decoration: underline; text-decoration-color: var(--teal-300); text-underline-offset: 3px; }
+  .mn-story__title small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.84rem; }
+  .mn-story__actions { display: flex; gap: 0.45em; flex: 0 0 auto; }
+  .btn--sm { padding: 0.45em 1em; font-size: 0.9rem; }
+  .mn-story__actions .btn { min-height: 44px; padding-inline: 0.95em; }
+  .mn-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mn-empty { text-align: center; padding: 2.5rem 1rem; color: var(--ink-soft); }
+  .mn-actions { text-align: center; margin-top: 1.2rem; }
+  .mn-toast { position: fixed; inset-inline: 0; bottom: 1.2rem; margin: 0 auto; width: max-content; max-width: 90vw; background: var(--teal-900); color: #fff; padding: 0.7em 1.2em; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-card); opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; }
+  .mn-toast.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .mn-toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <span class="brand">
+      <img class="brand__mark" src="../icons/brand-mark.png" alt="" width="40" height="40">
+      <span class="brand__name">זה קרה באמת</span>
+    </span>
+  </div>
+</header>
+<main class="mn-page" id="root">
+  <p class="mn-empty">טוען...</p>
+</main>
+<div class="mn-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var RPC = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/campaign_public_story_listens";
+  var KEY = "sb_publishable_AcpmlZnxKM4yJxr1OsoSjw_CG6Kt2pz"; // the publishable key, as in campaign/index.html
+  // the site's sections, in the order of the site (js/app.js CATEGORIES)
+  var CATS = [
+    ["tzadikim", "זה קרה באמת"], ["serials", "סיפורים בהמשכים"], ["what-to-do", "יש לי מושג"], ["wonders", "נפלאות הבריאה"],
+    ["parasha-what", "מה בפרשה"], ["parasha-idea", "רעיון בפרשה"], ["enlightenment", "אור בהשכלה"],
+    ["healthy-to-know", "בריא לדעת"], ["jokes", "מלתא דבדיחותא"]
+  ];
+  var root = document.getElementById("root");
+  var toast = document.getElementById("toast");
+  var k = null;
+  try { k = new URLSearchParams(location.search).get("k"); } catch (e) {}
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(text, retry) {
+    root.innerHTML = '<p class="mn-empty">' + esc(text) + "</p>" +
+      (retry ? '<div class="mn-actions"><button type="button" class="btn btn--outline" id="again">לנסות שוב</button></div>' : "");
+    if (retry) document.getElementById("again").addEventListener("click", function () { location.reload(); });
+  }
+  function ago(d) {
+    if (!d) return "";
+    var mins = Math.max(0, Math.round((Date.now() - new Date(d).getTime()) / 60000));
+    var hours = Math.round(mins / 60), days = Math.round(mins / 1440);
+    if (mins < 1) return "עכשיו";
+    if (mins < 60) return mins === 1 ? "לפני דקה" : "לפני " + mins + " דקות";
+    if (mins < 1440) return hours === 1 ? "לפני שעה" : hours === 2 ? "לפני שעתיים" : "לפני " + hours + " שעות";
+    return days === 1 ? "אתמול" : days === 2 ? "לפני יומיים" : "לפני " + days + " ימים";
+  }
+  function flash(text) {
+    toast.textContent = text;
+    toast.classList.add("is-on");
+    clearTimeout(flash.t);
+    flash.t = setTimeout(function () { toast.classList.remove("is-on"); }, 2200);
+  }
+  function copy(text) {
+    function old() {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(old);
+    else old();
+    flash("ההודעה הועתקה. אפשר להדביק אותה בקבוצה של ההורים.");
+  }
+
+  if (!k || !/^[a-f0-9]{16}$/.test(k)) { fail("הקישור לא שלם. בקשו את הקישור המלא ממי ששלח אותו."); return; }
+
+  function post(url) {
+    return fetch(url, {
+      method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_key: k }),
+      cache: "no-store"
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+  Promise.all([
+    post(RPC),
+    fetch("../s/index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+  ]).then(function (res) {
+    var s = res[0], index = res[1];
+    if (!s) { fail("לא מצאנו את הדף לקישור הזה. בקשו את הקישור המלא ממי ששלח אותו."); return; }
+    render(s, (index && index.stories) || []);
+  }).catch(function () { fail("לא הצלחנו לטעון את הדף כרגע. בדקו את החיבור לאינטרנט ונסו שוב.", true); });
+
+  function render(s, stories) {
+    var code = s.code;
+    var t = s.total || {};
+    var plays = t.plays || 0;
+    var bySlug = {};
+    stories.forEach(function (st) { bySlug[st.slug] = st; });
+    // every link in the message carries the code, so each parent who comes through it is counted here
+    function withCode(text) {
+      return String(text).replace(/https:\/\/abrahamgersten\.github\.io\/zeh-kara-beemet\/[^\s]*/g, function (u) {
+        return /[?&]c=/.test(u) ? u : u + (u.indexOf("?") < 0 ? "?" : "&") + "c=" + code;
+      });
+    }
+    document.title = s.name + " - הסיפורים שלכם להורים";
+
+    // the five most listened to; the rest behind a button, so the list to send stays close to the top
+    var rows = (s.stories || []).filter(function (x) { return bySlug[x.slug] && (x.opens || x.plays); });
+    var ranked = rows.map(function (x, i) {
+      return "<li" + (i >= 5 ? " hidden" : "") + "><b>" + esc(bySlug[x.slug].title) + "</b><span>נכנסו " + x.opens +
+        " · לחצו נגן " + x.plays + " · הקשיבו עד הסוף " + x.finishes + "</span></li>";
+    }).join("") ;
+    var more = rows.length > 5
+      ? '<div class="mn-actions" style="margin-top:0.6em"><button type="button" class="btn btn--outline btn--sm" id="more">הצגת כל ' + rows.length + " הסיפורים</button></div>"
+      : "";
+
+    var groups = CATS.map(function (c, i) {
+      var items = stories.filter(function (st) { return st.category === c[0] && st.shareText && st.url; });
+      if (!items.length) return "";
+      return '<details class="mn-cat"' + (i === 0 ? " open" : "") + "><summary>" + esc(c[1]) + " <span>(" + items.length + ")</span></summary>" +
+        '<ul class="mn-list">' + items.map(storyHtml).join("") + "</ul></details>";
+    }).join("");
+
+    function storyHtml(st) {
+      var msg = withCode(st.shareText);
+      var preview = st.url + (st.url.indexOf("?") < 0 ? "?" : "&") + "c=" + code + "&t=1"; // t=1: his own visit is not counted
+      return '<li class="mn-story" data-title="' + esc(st.title) + '">' +
+        '<span class="mn-story__title"><a href="' + esc(preview) + '" target="_blank" rel="noopener">' + esc(st.title) + "</a></span>" +
+        '<span class="mn-story__actions">' +
+          '<a class="btn btn--primary btn--sm" href="https://wa.me/?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" aria-label="שליחת ' + esc(st.title) + ' בוואטסאפ">שליחה בוואטסאפ</a>' +
+          '<button type="button" class="btn btn--outline btn--sm" data-copy="' + esc(st.slug) + '" aria-label="העתקת ההודעה של ' + esc(st.title) + '">העתקה</button>' +
+        "</span></li>";
+    }
+
+    root.innerHTML =
+      '<p class="mn-eyebrow">סיפורים להורים · זה קרה באמת' + (s.archived ? " (הדף הזה הועבר לארכיון)" : "") + "</p>" +
+      "<h1>" + esc(s.name) + "</h1>" +
+      '<section aria-labelledby="nums-h"><h2 id="nums-h" class="mn-hidden">כמה הורים הקשיבו</h2>' +
+        '<div class="mn-hero"><span class="mn-hero__num">' + plays + '</span><span class="mn-hero__label">' +
+          (plays === 1 ? "הורה אחד לחץ נגן על סיפור ששלחתם" : "הורים לחצו נגן על סיפורים ששלחתם") + "</span></div>" +
+        '<div class="mn-grid">' +
+          '<div class="mn-box"><b>' + (t.opens || 0) + "</b><span>נכנסו לסיפור</span></div>" +
+          '<div class="mn-box"><b>' + (t.finishes || 0) + "</b><span>הקשיבו עד הסוף</span></div>" +
+          '<div class="mn-box"><b>' + (s.plays_today || 0) + "</b><span>הקשיבו היום</span></div>" +
+          '<div class="mn-box"><b>' + (s.plays_7d || 0) + "</b><span>הקשיבו ב-7 הימים האחרונים</span></div>" +
+        "</div></section>" +
+      (ranked
+        ? '<section class="mn-card" aria-labelledby="rank-h"><h2 id="rank-h">לפי סיפור</h2><ul class="mn-rank">' + ranked + "</ul>" + more +
+          (s.last ? '<p class="mn-meta" style="margin:0.6em 0 0">כניסה אחרונה: ' + esc(ago(s.last)) + ".</p>" : "") + "</section>"
+        : '<section class="mn-card"><p style="margin:0">עוד לא נכנס אף הורה. שלחו סיפור מהרשימה שלמטה, והמספרים יופיעו כאן מיד כשההורים ייכנסו.</p></section>') +
+      '<section class="mn-card" aria-labelledby="list-h"><h2 id="list-h">סיפורים לשליחה להורים</h2>' +
+        "<p>בוחרים סיפור ולוחצים על \"שליחה בוואטסאפ\", ואז בוחרים את הקבוצה של ההורים. אפשר גם להעתיק את ההודעה ולהדביק אותה בכל מקום. לחיצה על שם הסיפור פותחת אותו, כדי להקשיב לפני ששולחים.</p>" +
+        '<label class="mn-search" for="q">חיפוש סיפור לפי השם</label>' +
+        '<input class="mn-search-input" id="q" type="search" autocomplete="off" placeholder="למשל: הבן איש חי">' +
+        '<div id="groups">' + groups + "</div>" +
+        '<p class="mn-empty" id="none" hidden>לא מצאנו סיפור בשם הזה. נסו מילה אחרת.</p>' +
+      "</section>" +
+      '<p class="mn-meta">כל טלפון נספר פעם אחת, גם אם נכנס כמה פעמים. לא נשמר שום פרט על ההורים, לא שם ולא מספר טלפון. גם הורה שמעביר את הסיפור הלאה נספר כאן, כי הקישור שלכם עובר איתו. הכניסות שלכם מהדף הזה לא נספרות.</p>' +
+      '<div class="mn-actions"><button type="button" class="btn btn--outline" id="refresh">רענון המספרים</button></div>';
+
+    document.getElementById("refresh").addEventListener("click", function () { location.reload(); });
+    var moreBtn = document.getElementById("more");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      root.querySelectorAll(".mn-rank li[hidden]").forEach(function (li) { li.hidden = false; });
+      moreBtn.parentNode.remove();
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-copy]");
+      if (!b) return;
+      var st = bySlug[b.getAttribute("data-copy")];
+      if (st) copy(withCode(st.shareText));
+    });
+    var q = document.getElementById("q");
+    var none = document.getElementById("none");
+    q.addEventListener("input", function () {
+      var v = q.value.trim();
+      var shown = 0;
+      root.querySelectorAll(".mn-cat").forEach(function (cat) {
+        var any = 0;
+        cat.querySelectorAll(".mn-story").forEach(function (li) {
+          var hit = !v || li.getAttribute("data-title").indexOf(v) >= 0;
+          li.hidden = !hit;
+          if (hit) any++;
+        });
+        cat.hidden = !any;
+        cat.open = v ? any > 0 : cat === root.querySelector(".mn-cat"); // an empty search goes back to the first section open
+        shown += any;
+      });
+      none.hidden = shown > 0;
+    });
+  }
+})();
+</script>
+</body>
+</html>

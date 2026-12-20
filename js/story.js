@@ -31,6 +31,11 @@
     const c = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
     return /^[a-z0-9-]{2,40}$/.test(c) ? c : null;
   })();
+  // a story shared from a page that came with ?c= keeps the code in its links, so the people it reaches are counted under
+  // the same campaign, and so are the people they pass it on to (Avraham 20.12: a principal sends stories to parents and
+  // wants to know how many of them listen; his page is menahel/?k=)
+  const withCampaign = (t) => (!CAMPAIGN ? t : String(t).replace(/https:\/\/abrahamgersten\.github\.io\/zeh-kara-beemet\/[^\s]*/g,
+    (u) => (/[?&]c=/.test(u) ? u : u + (u.indexOf("?") < 0 ? "?" : "&") + "c=" + CAMPAIGN)));
 
   function visitorId() {
     try {
@@ -409,7 +414,7 @@
   function setupShare() {
     const btn = document.querySelector("[data-share]");
     if (!btn) return;
-    const text = STORY.shareText || document.title;
+    const text = withCampaign(STORY.shareText || document.title);
     const img = document.querySelector(".content-card__main-img");
     const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     let imageFile = null;

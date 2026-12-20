@@ -128,6 +128,8 @@
   // הקישור הרגיל (whatsapp/index.html). קישור קמפיין = אותו קישור עם ?c=<קוד>.
   const JOIN_URL = "https://abrahamgersten.github.io/zeh-kara-beemet/whatsapp/";
   const STATS_URL = "https://abrahamgersten.github.io/zeh-kara-beemet/campaign/";
+  // a principal who sends stories to parents (Avraham 20.12): the stories with this campaign's code, and how many listened
+  const MANAGER_URL = "https://abrahamgersten.github.io/zeh-kara-beemet/menahel/";
   const QR_LIB = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
 
   // שתי ההודעות לשיתוף מכל כרטיס (אברהם, 2026-10-19), עם התמונה whatsapp/invite.jpg.
@@ -327,6 +329,11 @@
       <span>📊 קישור למספרים של הקמפיין:</span>
       <button type="button" class="btn btn--outline btn--sm" data-copy="${esc(url)}">העתקה</button>
       <a class="btn btn--outline btn--sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="פתיחת המספרים של ${esc(name)}">פתיחה</a>
+    </div>
+    <div class="cp-statslink">
+      <span>🏫 דף למנהל: הסיפורים לשליחה להורים, וכמה הקשיבו:</span>
+      <button type="button" class="btn btn--outline btn--sm" data-copy="${esc(MANAGER_URL + "?k=" + key)}">העתקה</button>
+      <a class="btn btn--outline btn--sm" href="${esc(MANAGER_URL + "?k=" + key)}" target="_blank" rel="noopener" aria-label="פתיחת דף המנהל של ${esc(name)}">פתיחה</a>
     </div>`;
   }
 
