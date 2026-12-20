@@ -163,6 +163,12 @@ const CATEGORIES = [
         image: "assets/images/joy-in-every-situation.jpeg",
         audio: "assets/audio/joy-in-every-situation-sfx5.mp3",
       },
+      {
+        title: "ליל השימורים של ישראליק",
+        description: "סיפור אמיתי על המגיד מקוזניץ, רבי ישראל הופשטיין, כשהיה ילד: הוא אהב ללמוד תורה כל כך, שהיה שוכח לחזור הביתה. אבא שלו ביקש מהשמש לתת לו נר קטן, שידלוק בערך שעה. אבל השעה עברה מזמן, והנר עדיין דלק. מה ראו כשנכנסו לבית המדרש, ולמה הנר כבה דווקא ברגע הזה?",
+        image: "assets/images/leil-shimurim.jpeg",
+        audio: "assets/audio/leil-shimurim-sfx4.mp3",
+      },
     ],
   },
   {
