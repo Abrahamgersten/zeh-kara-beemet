@@ -465,6 +465,7 @@ const sitemap = ["", "about.html", "sipur/", "en/", "fr/"].map((p) => new URL(p,
 for (const [lang, L] of Object.entries(LANGS)) {
   const outDir = path.join(REPO, L.langRoot, "s");
   const stories = [];
+  const media = {};
   const seen = new Set();
   for (const cat of loadCategories(path.join(REPO, L.appJs))) {
     if (cat.type !== "audio") continue;
@@ -483,9 +484,14 @@ for (const [lang, L] of Object.entries(LANGS)) {
       const status = statusOf(lang, slug, url, L.langRoot ? "../" : "");
       sitemap.push(url);
       stories.push(Object.assign({ slug, title: ep.title, category: cat.id, url, shareText: shareMessage(L, lang, cat, ep, slug, url) }, status ? { status } : {}));
+      // the principal's page (menahel/) shows each story with its picture (Avraham 20.12): slug -> the main image,
+      // a separate small file so the page does not download every share message to show the pictures
+      const [img] = ep.images || (ep.image ? [ep.image] : []);
+      if (img) media[slug] = img;
     }
   }
   emit(path.join(outDir, "index.json"), JSON.stringify({ lang, stories }, null, 2) + "\n");
+  emit(path.join(outDir, "media.json"), JSON.stringify(media) + "\n");
 
   // a page whose episode left the catalog must not stay public - only folders this script generated are removed
   for (const entry of fs.existsSync(outDir) ? fs.readdirSync(outDir, { withFileTypes: true }) : []) {

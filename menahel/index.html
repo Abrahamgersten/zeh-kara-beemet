@@ -47,12 +47,28 @@
   .mn-cat summary:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; border-radius: 4px; }
   .mn-cat summary span { font-weight: 400; color: var(--ink-soft); font-size: 0.88rem; }
   .mn-list { list-style: none; margin: 0 0 0.6em; padding: 0; }
-  .mn-story { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.8em; padding: 0.7em 0; border-bottom: 1px solid var(--teal-200); }
+  .mn-story { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 0.8em; padding: 0.8em 0; border-bottom: 1px solid var(--teal-200); }
   .mn-story:last-child { border-bottom: 0; }
-  .mn-story__title { flex: 1 1 12em; min-width: 0; font-weight: 600; line-height: 1.4; }
-  .mn-story__title a { color: inherit; text-decoration: underline; text-decoration-color: var(--teal-300); text-underline-offset: 3px; }
-  .mn-story__title small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.84rem; }
-  .mn-story__actions { display: flex; gap: 0.45em; flex: 0 0 auto; }
+  /* the picture and the name open the story inside this page (Avraham 20.12: "to see and hear the stories like on the site") */
+  .mn-story__open { flex: 1 1 14em; min-width: 0; display: flex; align-items: center; gap: 0.75em; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; border-radius: var(--radius-sm); }
+  .mn-story__open:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+  .mn-story__img { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--teal-200); box-shadow: 0 4px 12px -6px rgba(7, 34, 41, 0.35); }
+  .mn-story__title { min-width: 0; font-weight: 600; line-height: 1.4; }
+  .mn-story__open:hover .mn-story__title { text-decoration: underline; text-decoration-color: var(--teal-300); text-underline-offset: 3px; }
+  .mn-story__actions { display: flex; flex-wrap: wrap; gap: 0.45em; flex: 0 0 auto; }
+  /* the story, as parents see it, in a window over the page; the iframe is the story page itself (s/<slug>/, t=1: not counted) */
+  .mn-viewer { width: 100%; max-width: 720px; height: 100%; max-height: 100%; margin: 0 auto; padding: 0; border: 0; background: var(--sand-50, #fff); color: var(--ink); overflow: hidden; }
+  .mn-viewer[open] { display: flex; flex-direction: column; }
+  .mn-viewer::backdrop { background: rgba(7, 34, 41, 0.6); }
+  .mn-viewer__bar { display: flex; align-items: center; gap: 0.5em; padding: 0.6em 0.8em; padding-top: max(0.6em, env(safe-area-inset-top)); background: #fff; box-shadow: 0 2px 10px -6px rgba(7, 34, 41, 0.4); flex: 0 0 auto; }
+  .mn-viewer__title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; font-weight: 700; color: var(--teal-heading); line-height: 1.3; overflow-wrap: anywhere; }
+  .mn-viewer__bar .btn { min-height: 44px; flex: 0 0 auto; }
+  .mn-viewer__body { position: relative; flex: 1 1 auto; min-height: 0; }
+  .mn-viewer__body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+  .mn-viewer__wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); }
+  @media (min-width: 760px) {
+    .mn-viewer { height: calc(100% - 3rem); max-height: calc(100% - 3rem); margin-top: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+  }
   .btn--sm { padding: 0.45em 1em; font-size: 0.9rem; }
   .mn-story__actions .btn { min-height: 44px; padding-inline: 0.95em; }
   .mn-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -76,6 +92,14 @@
   <p class="mn-empty">טוען...</p>
 </main>
 <div class="mn-toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="mn-viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="mn-viewer__bar">
+    <h2 class="mn-viewer__title" id="viewer-title"></h2>
+    <a class="btn btn--primary btn--sm" id="viewer-send" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    <button type="button" class="btn btn--outline btn--sm" id="viewer-close">סגירה</button>
+  </div>
+  <div class="mn-viewer__body" id="viewer-body"><p class="mn-viewer__wait">טוען את הסיפור...</p></div>
+</dialog>
 <script>
 (function () {
   var RPC = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/campaign_public_story_listens";
@@ -145,14 +169,35 @@
   }
   Promise.all([
     post(RPC),
-    fetch("../s/index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    fetch("../s/index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }),
+    // the pictures (s/media.json, tools/build_story_pages.mjs); without them the list still works, only without pictures
+    fetch("../s/media.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (res) {
     var s = res[0], index = res[1];
     if (!s) { fail("לא מצאנו את הדף לקישור הזה. בקשו את הקישור המלא ממי ששלח אותו."); return; }
-    render(s, (index && index.stories) || []);
+    render(s, (index && index.stories) || [], res[2] || {});
   }).catch(function () { fail("לא הצלחנו לטעון את הדף כרגע. בדקו את החיבור לאינטרנט ונסו שוב.", true); });
 
-  function render(s, stories) {
+  // a light copy of each picture (WebP, 800 wide), as on the site (js/app.js imgSrc); if it is missing, the original
+  var IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+  function imgHtml(src) {
+    if (!src) return "";
+    var orig = "../" + src;
+    var m = /(?:^|\/)assets\/images\/((?:serials\/|en\/|jokes\/)?[^\/?#"']+\.(?:jpe?g|png))$/i.exec(src);
+    return '<img class="mn-story__img" src="' + esc(m ? IMG_COPY + m[1] + ".webp" : orig) + '"' +
+      (m ? ' data-orig="' + esc(orig) + '"' : "") + ' alt="" width="64" height="64" loading="lazy" decoding="async">';
+  }
+  // a missing light copy falls back to the original picture (the error event does not bubble, so it is caught here)
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (img && img.tagName === "IMG" && img.getAttribute("data-orig")) {
+      var o = img.getAttribute("data-orig");
+      img.removeAttribute("data-orig");
+      img.src = o;
+    }
+  }, true);
+
+  function render(s, stories, media) {
     var code = s.code;
     var t = s.total || {};
     var plays = t.plays || 0;
@@ -183,13 +228,14 @@
         '<ul class="mn-list">' + items.map(storyHtml).join("") + "</ul></details>";
     }).join("");
 
+    function waHref(st) { return "https://wa.me/?text=" + encodeURIComponent(withCode(st.shareText)); }
     function storyHtml(st) {
-      var msg = withCode(st.shareText);
-      var preview = st.url + (st.url.indexOf("?") < 0 ? "?" : "&") + "c=" + code + "&t=1"; // t=1: his own visit is not counted
       return '<li class="mn-story" data-title="' + esc(st.title) + '">' +
-        '<span class="mn-story__title"><a href="' + esc(preview) + '" target="_blank" rel="noopener">' + esc(st.title) + "</a></span>" +
+        '<button type="button" class="mn-story__open" data-open="' + esc(st.slug) + '" aria-label="האזנה: ' + esc(st.title) + '">' +
+          imgHtml(media[st.slug]) + '<span class="mn-story__title">' + esc(st.title) + "</span></button>" +
         '<span class="mn-story__actions">' +
-          '<a class="btn btn--primary btn--sm" href="https://wa.me/?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" aria-label="שליחת ' + esc(st.title) + ' בוואטסאפ">שליחה בוואטסאפ</a>' +
+          '<button type="button" class="btn btn--outline btn--sm" data-open="' + esc(st.slug) + '" aria-label="האזנה: ' + esc(st.title) + '">האזנה</button>' +
+          '<a class="btn btn--primary btn--sm" href="' + esc(waHref(st)) + '" target="_blank" rel="noopener" aria-label="שליחת ' + esc(st.title) + ' בוואטסאפ">שליחה בוואטסאפ</a>' +
           '<button type="button" class="btn btn--outline btn--sm" data-copy="' + esc(st.slug) + '" aria-label="העתקת ההודעה של ' + esc(st.title) + '">העתקה</button>' +
         "</span></li>";
     }
@@ -211,7 +257,7 @@
           (s.last ? '<p class="mn-meta" style="margin:0.6em 0 0">כניסה אחרונה: ' + esc(ago(s.last)) + ".</p>" : "") + "</section>"
         : '<section class="mn-card"><p style="margin:0">עוד לא נכנס אף הורה. שלחו סיפור מהרשימה שלמטה, והמספרים יופיעו כאן מיד כשההורים ייכנסו.</p></section>') +
       '<section class="mn-card" aria-labelledby="list-h"><h2 id="list-h">סיפורים לשליחה להורים</h2>' +
-        "<p>בוחרים סיפור ולוחצים על \"שליחה בוואטסאפ\", ואז בוחרים את הקבוצה של ההורים. אפשר גם להעתיק את ההודעה ולהדביק אותה בכל מקום. לחיצה על שם הסיפור פותחת אותו, כדי להקשיב לפני ששולחים.</p>" +
+        "<p>לוחצים על \"האזנה\" או על התמונה, והסיפור נפתח כאן, בדיוק כמו שההורים יראו וישמעו אותו. כדי לשלוח, לוחצים על \"שליחה בוואטסאפ\" ובוחרים את הקבוצה של ההורים. אפשר גם להעתיק את ההודעה ולהדביק אותה בכל מקום.</p>" +
         '<label class="mn-search" for="q">חיפוש סיפור לפי השם</label>' +
         '<input class="mn-search-input" id="q" type="search" autocomplete="off" placeholder="למשל: הבן איש חי">' +
         '<div id="groups">' + groups + "</div>" +
@@ -227,11 +273,58 @@
       moreBtn.parentNode.remove();
     });
     root.addEventListener("click", function (e) {
+      var o = e.target.closest("[data-open]");
+      if (o) { var so = bySlug[o.getAttribute("data-open")]; if (so) openViewer(so, o); return; }
       var b = e.target.closest("[data-copy]");
       if (!b) return;
       var st = bySlug[b.getAttribute("data-copy")];
       if (st) copy(withCode(st.shareText));
     });
+
+    // the story opens over the page: the story page itself in an iframe, with t=1 so his own listening is not counted.
+    // A new iframe each time and removed on closing, so the sound stops and the phone's "back" closes the window.
+    var dlg = document.getElementById("viewer");
+    var body = document.getElementById("viewer-body");
+    var wait = body.querySelector(".mn-viewer__wait");
+    var opener = null;
+    function openViewer(st, from) {
+      if (!dlg.showModal) { window.open(st.url + "?c=" + code + "&t=1", "_blank", "noopener"); return; } // a very old browser
+      opener = from;
+      document.getElementById("viewer-title").textContent = st.title;
+      document.getElementById("viewer-send").href = waHref(st);
+      document.getElementById("viewer-send").setAttribute("aria-label", "שליחת " + st.title + " בוואטסאפ");
+      var old = body.querySelector("iframe");
+      if (old) old.remove();
+      wait.hidden = false;
+      var f = document.createElement("iframe");
+      f.title = st.title;
+      f.allow = "autoplay; fullscreen";
+      f.addEventListener("load", function () { wait.hidden = true; });
+      f.src = st.url + (st.url.indexOf("?") < 0 ? "?" : "&") + "c=" + code + "&t=1";
+      body.appendChild(f);
+      if (!dlg.open) {
+        dlg.showModal();
+        document.documentElement.style.overflow = "hidden";
+        try { history.pushState({ mnViewer: 1 }, ""); } catch (e) {}
+      }
+      document.getElementById("viewer-close").focus();
+    }
+    function closeViewer() {
+      var f = body.querySelector("iframe");
+      if (f) f.remove();
+      if (dlg.open) dlg.close();
+      document.documentElement.style.overflow = "";
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+    function askClose() {
+      closeViewer();
+      if (history.state && history.state.mnViewer) history.back(); // takes back the step that "back" on the phone closes
+    }
+    document.getElementById("viewer-close").addEventListener("click", askClose);
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); askClose(); }); // Esc
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) askClose(); }); // a tap on the dark edge (computer)
+    window.addEventListener("popstate", function () { if (dlg.open) closeViewer(); });
     var q = document.getElementById("q");
     var none = document.getElementById("none");
     q.addEventListener("input", function () {
