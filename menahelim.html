@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דפים למנהלים - זה קרה באמת</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f8793">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* דפים למנהלים (אברהם 20.12: "אם אני רוצה ליצור דפים חדשים כאלה עבור עוד בתי ספר, יש אפשרות לתת לי גישה לזה?").
+     כותבים שם של בית ספר ומקבלים את הקישור לדף המנהל שלו (menahel/?k=...), ולמטה כל הדפים עם המספרים.
+     רק אברהם (is_admin). הפונקציות: admin_create_manager_page, admin_manager_pages (מיגרציה 0041); שינוי שם:
+     admin_update_join_campaign (0013). אותו דבר מהוואטסאפ: Tools/manager_link/new_manager_link.py ברוני. */
+  .mg-page { max-width: 760px; margin: 0 auto; padding: 2.2rem 1rem 4rem; }
+  .mg-page h1 { font-size: 1.75rem; color: var(--teal-heading); margin-bottom: 0.25em; }
+  .mg-sub { color: var(--ink-soft); margin: 0 0 1.6em; line-height: 1.6; }
+  .mg-sub a { color: var(--teal-ink); }
+  .mg-card { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 1.4rem 1.25rem; margin-bottom: 1.6rem; }
+  .mg-card h2 { font-size: 1.15rem; color: var(--teal-heading); margin: 0 0 0.9em; }
+  .mg-field { display: block; margin-bottom: 0.9em; }
+  .mg-field span { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35em; }
+  .mg-field small { display: block; color: var(--ink-soft); font-size: 0.82rem; margin-top: 0.35em; line-height: 1.5; }
+  .mg-input { width: 100%; box-sizing: border-box; padding: 0.7em 0.9em; border-radius: var(--radius-sm); border: 1.5px solid var(--teal-200); font-family: var(--font-body); font-size: 1rem; background: #fff; color: var(--ink); }
+  .mg-input:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 1px; border-color: var(--teal-800); }
+  .mg-status { min-height: 1.4em; font-size: 0.92rem; margin: 0.7em 0 0; color: var(--teal-ink); }
+  .mg-status.is-error { color: #a33a3a; }
+  .mg-new { margin-top: 1em; padding: 1em; background: #fff; border-radius: var(--radius-sm); box-shadow: 0 0 0 3px var(--gold-300); }
+  .mg-new p { margin: 0 0 0.6em; font-weight: 600; }
+  .mg-list { display: grid; gap: 0.9em; }
+  .mg-item { background: #fff; border-radius: var(--radius-sm); padding: 1em 1em 0.9em; box-shadow: 0 4px 14px -8px rgba(7, 34, 41, 0.25); }
+  .mg-item.is-new { box-shadow: 0 0 0 3px var(--gold-300), 0 4px 14px -8px rgba(7, 34, 41, 0.25); }
+  .mg-item__name { font-weight: 700; font-size: 1.08rem; margin: 0; overflow-wrap: anywhere; }
+  .mg-item__meta { color: var(--ink-soft); font-size: 0.82rem; margin: 0.25em 0 0; }
+  .mg-nums { display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; margin: 0.8em 0 0.7em; font-size: 0.88rem; color: var(--ink-soft); }
+  .mg-nums b { color: var(--ink); font-size: 1.05rem; }
+  .mg-nums .mg-main b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--teal-heading); }
+  .mg-link { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+  .mg-link input { flex: 1 1 100%; min-width: 0; font-size: 0.85rem; padding: 0.5em 0.7em; background: var(--sand-50); direction: ltr; text-align: left; }
+  .mg-link .btn { flex: 1 1 auto; min-height: 44px; }
+  .btn--sm { padding: 0.45em 1em; font-size: 0.88rem; }
+  .mg-edit { margin-top: 0.8em; padding-top: 0.8em; border-top: 1px dashed var(--teal-200); }
+  .mg-edit-row { display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .mg-edit-row .mg-input { flex: 1 1 220px; }
+  .mg-rename { margin-top: 0.6em; background: none; border: 0; padding: 0.3em 0; color: var(--teal-ink); font: inherit; font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .mg-rename:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; border-radius: 4px; }
+  .mg-empty { color: var(--ink-soft); margin: 0; }
+  .mg-more { display: block; margin: 1em auto 0; }
+  .mg-denied { text-align: center; padding: 4rem 1.25rem; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body class="auth-pending">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="admin.html" class="brand">
+      <img class="brand__mark" src="icons/brand-mark.png" alt="" width="40" height="40">
+      <span class="brand__name">זה קרה באמת · דפים למנהלים</span>
+    </a>
+  </div>
+</header>
+
+<main class="mg-page" id="mg-root" hidden>
+  <h1>דפים למנהלים</h1>
+  <p class="mg-sub">לכל בית ספר דף משלו. המנהל שולח משם סיפורים להורים, ורואה כמה הורים הקשיבו. <a href="admin.html">חזרה לניהול האתר</a></p>
+
+  <section class="mg-card" aria-labelledby="new-h">
+    <h2 id="new-h">🏫 דף חדש לבית ספר</h2>
+    <form id="new-form" novalidate>
+      <label class="mg-field">
+        <span>שם בית הספר</span>
+        <input class="mg-input" id="new-name" maxlength="120" required autocomplete="off" placeholder="למשל: תלמוד תורה אור החיים">
+        <small>השם הזה יופיע למנהל בראש הדף. אפשר לשנות אותו גם אחר כך.</small>
+      </label>
+      <button type="submit" class="btn btn--primary" id="new-submit">יצירת דף למנהל</button>
+      <p id="new-status" class="mg-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="new-result"></div>
+  </section>
+
+  <section class="mg-card" aria-labelledby="list-h">
+    <h2 id="list-h">📋 כל הדפים</h2>
+    <div class="mg-list" id="list"><p class="mg-empty">טוען...</p></div>
+  </section>
+</main>
+
+<div id="mg-denied" class="mg-denied" hidden>
+  <p>אין לך גישה לעמוד הזה.</p>
+</div>
+
+<script type="module">
+  import { getSupabaseClient, getSession, isSupabaseConfigured, revealPage } from "./js/auth.js";
+
+  const PAGE = "https://abrahamgersten.github.io/zeh-kara-beemet/menahel/?k=";
+  const SHOWN = 10; // the newest pages; the rest behind a button
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const dateHe = (d) => d ? new Date(d).toLocaleDateString("he-IL", { day: "numeric", month: "numeric", year: "numeric" }) : "";
+  function ago(d) {
+    if (!d) return "עוד לא נכנס אף הורה";
+    const mins = Math.max(0, Math.round((Date.now() - new Date(d).getTime()) / 60000));
+    const hours = Math.round(mins / 60), days = Math.round(mins / 1440);
+    if (mins < 1) return "כניסה אחרונה: עכשיו";
+    if (mins < 60) return "כניסה אחרונה: " + (mins === 1 ? "לפני דקה" : `לפני ${mins} דקות`);
+    if (mins < 1440) return "כניסה אחרונה: " + (hours === 1 ? "לפני שעה" : hours === 2 ? "לפני שעתיים" : `לפני ${hours} שעות`);
+    return "כניסה אחרונה: " + (days === 1 ? "אתמול" : days === 2 ? "לפני יומיים" : `לפני ${days} ימים`);
+  }
+  // what goes to the principal on WhatsApp; Avraham sees it in WhatsApp and can change it before he sends
+  const waText = (url) => `הנה הדף שלכם בזה קרה באמת. יש בו סיפורים לשליחה להורים, ואפשר לראות בו כמה הורים הקשיבו:\n${url}`;
+
+  let supabase = null;
+  let pages = [];
+  let newCode = null;
+  let showAll = false;
+
+  async function init() {
+    if (!isSupabaseConfigured()) { showDenied("המערכת עדיין לא הוקמה."); return; }
+    const session = await getSession();
+    if (!session) {
+      try { sessionStorage.setItem("zkb_after_login", "menahelim.html"); } catch (e) {}
+      window.location.replace("login.html");
+      return;
+    }
+    supabase = getSupabaseClient();
+    const { data: isAdmin, error } = await supabase.rpc("is_admin");
+    if (error || !isAdmin) { showDenied(); return; }
+    document.getElementById("mg-root").hidden = false;
+    revealPage();
+    document.getElementById("new-form").addEventListener("submit", onCreate);
+    document.getElementById("mg-root").addEventListener("click", onClick);
+    document.getElementById("mg-root").addEventListener("submit", onRename);
+    await load();
+  }
+
+  function showDenied(text) {
+    const el = document.getElementById("mg-denied");
+    if (text) el.querySelector("p").textContent = text;
+    el.hidden = false;
+    revealPage();
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function linkRow(url, name) {
+    return `<div class="mg-link">
+        <input class="mg-input" value="${esc(url)}" readonly aria-label="הקישור לדף של ${esc(name)}">
+        <button type="button" class="btn btn--primary btn--sm" data-copy="${esc(url)}">העתקת הקישור</button>
+        <a class="btn btn--outline btn--sm" href="https://wa.me/?text=${encodeURIComponent(waText(url))}" target="_blank" rel="noopener" aria-label="שליחת הקישור של ${esc(name)} בוואטסאפ">שליחה בוואטסאפ</a>
+        <a class="btn btn--outline btn--sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="פתיחת הדף של ${esc(name)}">פתיחת הדף</a>
+      </div>`;
+  }
+
+  async function onCreate(e) {
+    e.preventDefault();
+    const nameEl = document.getElementById("new-name");
+    const status = document.getElementById("new-status");
+    const btn = document.getElementById("new-submit");
+    status.classList.remove("is-error");
+    const name = nameEl.value.trim();
+    if (!name) {
+      status.textContent = "צריך לכתוב את שם בית הספר.";
+      status.classList.add("is-error");
+      nameEl.focus();
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = "יוצר את הדף...";
+    const { data, error } = await supabase.rpc("admin_create_manager_page", { p_name: name });
+    btn.disabled = false;
+    if (error) {
+      status.textContent = "לא הצלחנו ליצור את הדף: " + error.message;
+      status.classList.add("is-error");
+      return;
+    }
+    newCode = data.code;
+    const url = PAGE + data.stats_key;
+    const copied = await copy(url);
+    status.textContent = copied ? "הדף נוצר, והקישור הועתק. אפשר להדביק אותו למנהל." : "הדף נוצר. הקישור מופיע כאן, עם כפתור העתקה.";
+    document.getElementById("new-result").innerHTML =
+      `<div class="mg-new"><p>הקישור לדף של ${esc(data.name)}:</p>${linkRow(url, data.name)}</div>`;
+    nameEl.value = "";
+    await load();
+  }
+
+  async function load() {
+    const host = document.getElementById("list");
+    const { data, error } = await supabase.rpc("admin_manager_pages");
+    if (error) {
+      host.innerHTML = `<p class="mg-empty">לא הצלחנו לטעון את הדפים: ${esc(error.message)}</p>`;
+      return;
+    }
+    pages = Array.isArray(data) ? data : [];
+    render();
+  }
+
+  function render() {
+    const host = document.getElementById("list");
+    if (!pages.length) { host.innerHTML = '<p class="mg-empty">עוד אין דפים. כתבו למעלה שם של בית ספר כדי ליצור את הראשון.</p>'; return; }
+    const list = showAll ? pages : pages.slice(0, SHOWN);
+    host.innerHTML = list.map((p) => {
+      const t = p.total || {};
+      const url = PAGE + p.stats_key;
+      return `<article class="mg-item${p.code === newCode ? " is-new" : ""}" data-code="${esc(p.code)}">
+        <h3 class="mg-item__name">${esc(p.name)}</h3>
+        <p class="mg-item__meta">נוצר ב-${esc(dateHe(p.created_at))} · ${esc(ago(p.last))}</p>
+        <div class="mg-nums">
+          <span class="mg-main"><b>${t.plays || 0}</b> לחצו נגן</span>
+          <span><b>${t.opens || 0}</b> נכנסו לסיפור</span>
+          <span><b>${t.finishes || 0}</b> הקשיבו עד הסוף</span>
+          <span><b>${p.plays_7d || 0}</b> לחצו נגן ב-7 הימים האחרונים</span>
+        </div>
+        ${linkRow(url, p.name)}
+        <button type="button" class="mg-rename" data-rename="${esc(p.code)}" aria-expanded="false">שינוי השם</button>
+        <form class="mg-edit" data-code="${esc(p.code)}" hidden>
+          <label class="mg-field" for="rn-${esc(p.code)}" style="margin-bottom:0.5em"><span>השם החדש</span></label>
+          <div class="mg-edit-row">
+            <input class="mg-input" id="rn-${esc(p.code)}" name="name" maxlength="120" value="${esc(p.name)}" required>
+            <button type="submit" class="btn btn--primary btn--sm">שמירה</button>
+          </div>
+          <p class="mg-status" role="status" aria-live="polite"></p>
+        </form>
+      </article>`;
+    }).join("") + (pages.length > SHOWN && !showAll
+      ? `<button type="button" class="btn btn--outline mg-more" data-all>הצגת כל ${pages.length} הדפים</button>`
+      : "");
+  }
+
+  async function onClick(e) {
+    const c = e.target.closest("[data-copy]");
+    if (c) {
+      const ok = await copy(c.dataset.copy);
+      const was = c.textContent;
+      c.textContent = ok ? "הועתק" : "לא הועתק";
+      setTimeout(() => { c.textContent = was; }, 1800);
+      return;
+    }
+    const r = e.target.closest("[data-rename]");
+    if (r) {
+      const form = r.nextElementSibling;
+      form.hidden = !form.hidden;
+      r.setAttribute("aria-expanded", String(!form.hidden));
+      if (!form.hidden) form.querySelector("input").focus();
+      return;
+    }
+    if (e.target.closest("[data-all]")) { showAll = true; render(); }
+  }
+
+  async function onRename(e) {
+    const form = e.target.closest(".mg-edit");
+    if (!form) return;
+    e.preventDefault();
+    const status = form.querySelector(".mg-status");
+    const name = form.querySelector("input").value.trim();
+    const page = pages.find((p) => p.code === form.dataset.code);
+    status.classList.remove("is-error");
+    if (!name) { status.textContent = "צריך לכתוב שם."; status.classList.add("is-error"); return; }
+    status.textContent = "שומר...";
+    const { error } = await supabase.rpc("admin_update_join_campaign", {
+      p_code: form.dataset.code, p_name: name, p_description: page ? page.description : null, p_archived: page ? !!page.archived : false
+    });
+    if (error) { status.textContent = "לא נשמר: " + error.message; status.classList.add("is-error"); return; }
+    newCode = form.dataset.code;
+    await load();
+  }
+
+  init();
+</script>
+</body>
+</html>

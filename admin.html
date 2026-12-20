@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ניהול מנויים - זה קרה באמת</title>
+<title>ניהול האתר - זה קרה באמת</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f8793">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -15,11 +15,23 @@
   .admin-page { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   .admin-page h1 { font-size: 1.8rem; color: var(--teal-heading); margin-bottom: 0.2em; }
   .admin-page__sub { color: var(--ink-soft); margin-bottom: 2em; }
-  .admin-card {
-    background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft);
-    padding: 1.6rem 1.5rem; margin-bottom: 1.8rem;
-  }
-  .admin-card h2 { font-size: 1.15rem; color: var(--teal-heading); margin-bottom: 1em; }
+  /* every section is a drop-down (Avraham 20.12: "long lists become drop-down lists, there is some mess there"):
+     one title row each, the ones he works with on top, and the screen remembers what he left open (localStorage) */
+  .admin-card { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); margin-bottom: 0.8rem; }
+  .admin-card__head { list-style: none; display: flex; align-items: center; gap: 0.8em; min-height: 58px; padding: 0.9rem 1.3rem; cursor: pointer; border-radius: var(--radius-md); }
+  .admin-card__head::-webkit-details-marker { display: none; }
+  .admin-card__head h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.08rem; color: var(--teal-heading); line-height: 1.35; }
+  .admin-card__head::after { content: ""; flex: 0 0 auto; width: 0.6em; height: 0.6em; margin-inline-end: 0.2em; border-right: 2.5px solid var(--teal-700); border-bottom: 2.5px solid var(--teal-700); transform: translateY(-25%) rotate(45deg); transition: transform 0.2s ease; }
+  .admin-card[open] > .admin-card__head::after { transform: translateY(20%) rotate(225deg); }
+  .admin-card__head:hover { background: rgba(255, 255, 255, 0.55); }
+  .admin-card__head:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; }
+  .admin-card__body { padding: 0.2rem 1.5rem 1.6rem; }
+  .admin-group { font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); margin: 2rem 0.3rem 0.7rem; }
+  .admin-shortcuts { display: flex; flex-wrap: wrap; gap: 0.5em; margin: -0.6em 0 0.4em; }
+  .admin-shortcuts .btn { padding: 0.6em 1.1em; font-size: 0.92rem; }
+  .pop-row[hidden] { display: none; }
+  .admin-more { display: block; margin: 0.8em auto 0; padding: 0.5em 1.2em; font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { .admin-card__head::after { transition: none; } }
   .admin-form-row { display: flex; gap: 0.7em; flex-wrap: wrap; }
   .admin-form-row input[type="email"] {
     flex: 1; min-width: 220px; padding: 0.7em 1em; border-radius: var(--radius-sm);
@@ -79,138 +91,158 @@
 </header>
 
 <main class="admin-page" id="admin-root" hidden>
-  <h1>ניהול מנויים</h1>
-  <p class="admin-page__sub">הענקת/ביטול גישה ידנית, ורשימת כל המנויים הקיימים.</p>
+  <h1>ניהול האתר</h1>
+  <p class="admin-page__sub">כל חלק נפתח ונסגר בלחיצה על הכותרת שלו. המסך זוכר מה השארתם פתוח.</p>
 
-  <div class="admin-card">
-    <h2>📊 תובנות ושימוש - מערכת הנקודות</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">תמונת מצב על בסיס הרשמות, סימוני-רובריקה ופרסים.</p>
-    <div class="stats-grid" id="engagement-stats"><div class="stat-box">טוען...</div></div>
-    <p class="insights-subhead">פופולריות רובריקות (בחירה מול סימון בפועל)</p>
-    <div id="item-popularity"></div>
-    <p class="insights-subhead">סימונים לפי יום בשבוע</p>
-    <div class="weekday-chart" id="weekday-chart"></div>
-  </div>
+  <nav class="admin-shortcuts" aria-label="מסכי ניהול נוספים">
+    <a class="btn btn--outline" href="campaigns.html">📣 קמפיינים לקבוצה</a>
+    <a class="btn btn--outline" href="menahelim.html">🏫 דפים למנהלים</a>
+    <a class="btn btn--outline" href="bots.html">🤖 דוח הבוטים</a>
+    <a class="btn btn--outline" href="inbox.html">💬 שיחות עם אנשים</a>
+  </nav>
 
-  <div class="admin-card">
-    <h2>🎧 תובנות ושימוש - תוכן האתר</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">אילו סיפורים/קטגוריות נצפים בפועל - מעקב-רקע קליל שלא משנה שום דבר בחוויית המשתמש. תבניות מצטברות בלבד, לא יומן-קליקים לכל משפחה.</p>
-    <div class="stats-grid" id="content-stats"><div class="stat-box">טוען...</div></div>
-    <p class="insights-subhead">הפרקים הכי מושמעים</p>
-    <div id="top-episodes"></div>
-    <p class="insights-subhead">קליקים על קטגוריות בניווט המהיר</p>
-    <div id="category-clicks"></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>📣 קמפיינים לקבוצת הוואטסאפ</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">קישור נפרד לכל אפיק פרסום, וכמה אנשים הגיעו מכל אחד.</p>
-    <a class="btn btn--outline" href="campaigns.html">לקמפיינים</a>
-  </div>
-
-  <div class="admin-card">
-    <h2>🤖 בוטי הוואטסאפ (055-918-6168)</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">כמה אנשים עברו כל שלב בכל בוט, איפה הם נעצרים, וכמה אנשים חדשים הביאו הסטטוסים.</p>
-    <a class="btn btn--outline" href="bots.html">לדוח הבוטים</a>
-    <a class="btn btn--outline" href="inbox.html">💬 לשיחות עם אנשים</a>
-  </div>
-
-  <div class="admin-card">
-    <h2>🎁 מתנה על סטטוס, ומתעניינים בתוכנית המנויים</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">מי שהעלה סטטוס מקבל קישור מיוחד לאתר ובוחר פרק אחד (פרק ביום, עד שניים בשבוע). מי שמנסה פרק נוסף יכול להשאיר טלפון, והטלפונים נשמרים כאן.</p>
-    <div class="stats-grid" id="gift-stats"><div class="stat-box">טוען...</div></div>
-    <p class="insights-subhead">ביקשו שנעדכן אותם כשתוכנית המנויים נפתחת</p>
-    <div id="gift-leads" style="overflow-x:auto"></div>
-    <p class="insights-subhead">הפרקים שנבחרו במתנה</p>
-    <div id="gift-top" style="overflow-x:auto"></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>🧪 ההזמנה המוקלטת: לפני הסיפור או אחריו?</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">חצי מהאנשים שומעים את ההזמנה לפני הסיפור (A) וחצי אחריו (B). בכל שורה: כמה אנשים הגיעו לצעד הזה. השורה המודגשת היא מה שבודקים.</p>
-    <div id="ab-report" style="overflow-x:auto"><p class="admin-page__sub">טוען...</p></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>🔗 קישורי הסיפורים (דפי השיתוף)</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">כמה פעמים נפתח כל קישור שיצא לקבוצות, וכמה האזינו בפועל. הדפים ציבוריים, והספירה בלי שום פרט מזהה.</p>
-    <div class="stats-grid" id="story-link-stats"><div class="stat-box">טוען...</div></div>
-    <p class="insights-subhead">לפי סיפור, מהנפתח ביותר</p>
-    <div id="story-link-table" style="overflow-x:auto"></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>📉 איפה מפסיקים להקשיב</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">לכל הקלטה: כמה מהמאזינים עדיין מקשיבים בכל דקה (עמודה לכל דקה), ובאיזו דקה עצרו הכי הרבה (העמודה הכתומה). כולל את האתר המלא, דפי הסיפור והסטטוס, ב-90 הימים האחרונים, בלי שום פרט מזהה. מי שהגיע ל-25 השניות האחרונות נחשב כמי שסיים (שם הסיומת). הספירה התחילה ב-23.10.2026.</p>
-    <div class="stats-grid" id="dropoff-stats"><div class="stat-box">טוען...</div></div>
-    <p class="insights-subhead">לפי הקלטה, מהמושמעת ביותר</p>
-    <div id="dropoff-table" style="overflow-x:auto"></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>🔔 התראות "סיפור חדש עלה"</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">כמה טלפונים ומחשבים נרשמו לקבל התראה כשעולה פרק חדש. ההתראה נשלחת אחרי כל פריסה של פרק חדש.</p>
-    <div class="stats-grid" id="push-stats"><div class="stat-box">טוען...</div></div>
-  </div>
-
-  <div class="admin-card">
-    <h2>📝 בקשות הצטרפות מדף המכירה</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">מי שמילא את הטופס בדף המכירה. אחרי שגביתם, מעניקים גישה למייל שלו בכרטיס שמתחת, עם התוכנית שבחר.</p>
-    <div id="plan-requests">טוען...</div>
-  </div>
-
-  <div class="admin-card">
-    <h2>➕ הענקת גישה</h2>
-    <form id="grant-form" class="admin-form-row">
-      <input type="email" id="grant-email" placeholder="email@example.com" required autocomplete="off">
-      <select id="grant-plan" aria-label="תוכנית">
-        <option value="full">המנוי המלא (29 ₪)</option>
-        <option value="daily">פרק חדש כל יום (26 ₪)</option>
-      </select>
-      <button type="submit" class="btn btn--primary" data-grant-type="permanent">הענק גישה לצמיתות</button>
-      <button type="submit" class="btn btn--outline" data-grant-type="trial">הענק גישת נסיון לחודש</button>
-    </form>
-    <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (חודש ראשון 1 ₪, ואז 22 ₪ או 26 ₪ לחודש לפי התוכנית). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע. כדי להעביר מנוי מתוכנית לתוכנית, מעניקים לו שוב גישה עם התוכנית החדשה.</p>
-    <p class="admin-page__sub" style="margin:0.4em 0 0"><a href="offer.html?preview=1" target="_blank" rel="noopener">לצפייה בדף המכירה</a> · <a href="index.html?plan=daily" target="_blank" rel="noopener">לצפייה באתר כמו מנוי "פרק חדש כל יום"</a></p>
-    <p class="admin-page__sub" id="daily-subscribers" style="margin:0.4em 0 0"></p>
-    <p id="grant-status" class="admin-status" role="status" aria-live="polite"></p>
-  </div>
-
-  <div class="admin-card">
-    <h2>🧩 רובריקות לבחירה (מערכת הנקודות)</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">התבניות שמשפחות בוחרות מתוכן 3 בכל שלב. עריכה/השבתה לא פוגעות בהיסטוריית נקודות שכבר נצברה.</p>
-    <form id="checklist-item-form" class="admin-form-row" style="margin-bottom:0.6em">
-      <input type="hidden" id="ci-item-key" value="">
-      <input type="text" id="ci-icon" placeholder="אייקון" maxlength="4" style="max-width:70px; text-align:center;" required>
-      <input type="text" id="ci-label-he" placeholder="תווית בעברית" required style="flex:2; min-width:180px;">
-      <input type="text" id="ci-label-en" placeholder="תווית באנגלית (אופציונלי)" style="flex:2; min-width:180px;">
-      <input type="number" id="ci-points" placeholder="נקודות" value="5" min="1" max="999" style="max-width:90px;" required>
-      <button type="submit" class="btn btn--primary" id="ci-submit-btn">➕ הוספה</button>
-      <button type="button" class="btn btn--outline" id="ci-cancel-edit" hidden>ביטול עריכה</button>
-    </form>
-    <p id="checklist-item-status" class="admin-status" role="status" aria-live="polite"></p>
-    <div style="overflow-x:auto">
-      <table class="admin-table">
-        <thead>
-          <tr><th>אייקון</th><th>תווית</th><th>נקודות</th><th>סטטוס</th><th></th></tr>
-        </thead>
-        <tbody id="checklist-items-tbody"><tr><td colspan="5">טוען...</td></tr></tbody>
-      </table>
+  <h2 class="admin-group">עבודה שוטפת</h2>
+  <details class="admin-card" data-sec="requests" open>
+    <summary class="admin-card__head"><h3>📝 בקשות הצטרפות מדף המכירה</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">מי שמילא את הטופס בדף המכירה. אחרי שגביתם, מעניקים גישה למייל שלו בכרטיס שמתחת, עם התוכנית שבחר.</p>
+      <div id="plan-requests">טוען...</div>
     </div>
-  </div>
+  </details>
 
-  <div class="admin-card">
-    <h2>📋 כל המנויים</h2>
-    <p class="admin-page__sub" style="margin-bottom:1em">עמודת "מעורבות" נגזרת מסימון אחרון בפועל: פעיל/ה = ב-3 ימים האחרונים, בסיכון = 4-14 יום, רדום/ה = מעל 14 יום.</p>
-    <div style="overflow-x:auto">
-      <table class="admin-table">
-        <thead>
-          <tr><th>אימייל</th><th>סוג גישה</th><th>נרשם/ה</th><th>ילדים</th><th>נק' מצטברות</th><th>סימון אחרון</th><th>מעורבות</th><th></th></tr>
-        </thead>
-        <tbody id="subscribers-tbody"><tr><td colspan="8">טוען...</td></tr></tbody>
-      </table>
+  <details class="admin-card" data-sec="grant" open>
+    <summary class="admin-card__head"><h3>➕ הענקת גישה</h3></summary>
+    <div class="admin-card__body">
+      <form id="grant-form" class="admin-form-row">
+        <input type="email" id="grant-email" placeholder="email@example.com" required autocomplete="off">
+        <select id="grant-plan" aria-label="תוכנית">
+          <option value="full">המנוי המלא (29 ₪)</option>
+          <option value="daily">פרק חדש כל יום (26 ₪)</option>
+        </select>
+        <button type="submit" class="btn btn--primary" data-grant-type="permanent">הענק גישה לצמיתות</button>
+        <button type="submit" class="btn btn--outline" data-grant-type="trial">הענק גישת נסיון לחודש</button>
+      </form>
+      <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (חודש ראשון 1 ₪, ואז 22 ₪ או 26 ₪ לחודש לפי התוכנית). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע. כדי להעביר מנוי מתוכנית לתוכנית, מעניקים לו שוב גישה עם התוכנית החדשה.</p>
+      <p class="admin-page__sub" style="margin:0.4em 0 0"><a href="offer.html?preview=1" target="_blank" rel="noopener">לצפייה בדף המכירה</a> · <a href="index.html?plan=daily" target="_blank" rel="noopener">לצפייה באתר כמו מנוי "פרק חדש כל יום"</a></p>
+      <p class="admin-page__sub" id="daily-subscribers" style="margin:0.4em 0 0"></p>
+      <p id="grant-status" class="admin-status" role="status" aria-live="polite"></p>
     </div>
-  </div>
+  </details>
+
+  <details class="admin-card" data-sec="subscribers">
+    <summary class="admin-card__head"><h3>📋 כל המנויים</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">עמודת "מעורבות" נגזרת מסימון אחרון בפועל: פעיל/ה = ב-3 ימים האחרונים, בסיכון = 4-14 יום, רדום/ה = מעל 14 יום.</p>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr><th>אימייל</th><th>סוג גישה</th><th>נרשם/ה</th><th>ילדים</th><th>נק' מצטברות</th><th>סימון אחרון</th><th>מעורבות</th><th></th></tr>
+          </thead>
+          <tbody id="subscribers-tbody"><tr><td colspan="8">טוען...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <h2 class="admin-group">דוחות</h2>
+  <details class="admin-card" data-sec="content">
+    <summary class="admin-card__head"><h3>🎧 תובנות ושימוש - תוכן האתר</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">אילו סיפורים/קטגוריות נצפים בפועל - מעקב-רקע קליל שלא משנה שום דבר בחוויית המשתמש. תבניות מצטברות בלבד, לא יומן-קליקים לכל משפחה.</p>
+      <div class="stats-grid" id="content-stats"><div class="stat-box">טוען...</div></div>
+      <p class="insights-subhead">הפרקים הכי מושמעים</p>
+      <div id="top-episodes"></div>
+      <p class="insights-subhead">קליקים על קטגוריות בניווט המהיר</p>
+      <div id="category-clicks"></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="story-links">
+    <summary class="admin-card__head"><h3>🔗 קישורי הסיפורים (דפי השיתוף)</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">כמה פעמים נפתח כל קישור שיצא לקבוצות, וכמה האזינו בפועל. הדפים ציבוריים, והספירה בלי שום פרט מזהה.</p>
+      <div class="stats-grid" id="story-link-stats"><div class="stat-box">טוען...</div></div>
+      <p class="insights-subhead">לפי סיפור, מהנפתח ביותר</p>
+      <div id="story-link-table" style="overflow-x:auto"></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="dropoff">
+    <summary class="admin-card__head"><h3>📉 איפה מפסיקים להקשיב</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">לכל הקלטה: כמה מהמאזינים עדיין מקשיבים בכל דקה (עמודה לכל דקה), ובאיזו דקה עצרו הכי הרבה (העמודה הכתומה). כולל את האתר המלא, דפי הסיפור והסטטוס, ב-90 הימים האחרונים, בלי שום פרט מזהה. מי שהגיע ל-25 השניות האחרונות נחשב כמי שסיים (שם הסיומת). הספירה התחילה ב-23.10.2026.</p>
+      <div class="stats-grid" id="dropoff-stats"><div class="stat-box">טוען...</div></div>
+      <p class="insights-subhead">לפי הקלטה, מהמושמעת ביותר</p>
+      <div id="dropoff-table" style="overflow-x:auto"></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="gift">
+    <summary class="admin-card__head"><h3>🎁 מתנה על סטטוס, ומתעניינים בתוכנית המנויים</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">מי שהעלה סטטוס מקבל קישור מיוחד לאתר ובוחר פרק אחד (פרק ביום, עד שניים בשבוע). מי שמנסה פרק נוסף יכול להשאיר טלפון, והטלפונים נשמרים כאן.</p>
+      <div class="stats-grid" id="gift-stats"><div class="stat-box">טוען...</div></div>
+      <p class="insights-subhead">ביקשו שנעדכן אותם כשתוכנית המנויים נפתחת</p>
+      <div id="gift-leads" style="overflow-x:auto"></div>
+      <p class="insights-subhead">הפרקים שנבחרו במתנה</p>
+      <div id="gift-top" style="overflow-x:auto"></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="ab">
+    <summary class="admin-card__head"><h3>🧪 ההזמנה המוקלטת: לפני הסיפור או אחריו?</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">חצי מהאנשים שומעים את ההזמנה לפני הסיפור (A) וחצי אחריו (B). בכל שורה: כמה אנשים הגיעו לצעד הזה. השורה המודגשת היא מה שבודקים.</p>
+      <div id="ab-report" style="overflow-x:auto"><p class="admin-page__sub">טוען...</p></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="push">
+    <summary class="admin-card__head"><h3>🔔 התראות "סיפור חדש עלה"</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">כמה טלפונים ומחשבים נרשמו לקבל התראה כשעולה פרק חדש. ההתראה נשלחת אחרי כל פריסה של פרק חדש.</p>
+      <div class="stats-grid" id="push-stats"><div class="stat-box">טוען...</div></div>
+    </div>
+  </details>
+
+  <h2 class="admin-group">מערכת הנקודות</h2>
+  <details class="admin-card" data-sec="points">
+    <summary class="admin-card__head"><h3>📊 תובנות ושימוש - מערכת הנקודות</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">תמונת מצב על בסיס הרשמות, סימוני-רובריקה ופרסים.</p>
+      <div class="stats-grid" id="engagement-stats"><div class="stat-box">טוען...</div></div>
+      <p class="insights-subhead">פופולריות רובריקות (בחירה מול סימון בפועל)</p>
+      <div id="item-popularity"></div>
+      <p class="insights-subhead">סימונים לפי יום בשבוע</p>
+      <div class="weekday-chart" id="weekday-chart"></div>
+    </div>
+  </details>
+
+  <details class="admin-card" data-sec="rubrics">
+    <summary class="admin-card__head"><h3>🧩 רובריקות לבחירה (מערכת הנקודות)</h3></summary>
+    <div class="admin-card__body">
+      <p class="admin-page__sub" style="margin-bottom:1em">התבניות שמשפחות בוחרות מתוכן 3 בכל שלב. עריכה/השבתה לא פוגעות בהיסטוריית נקודות שכבר נצברה.</p>
+      <form id="checklist-item-form" class="admin-form-row" style="margin-bottom:0.6em">
+        <input type="hidden" id="ci-item-key" value="">
+        <input type="text" id="ci-icon" placeholder="אייקון" maxlength="4" style="max-width:70px; text-align:center;" required>
+        <input type="text" id="ci-label-he" placeholder="תווית בעברית" required style="flex:2; min-width:180px;">
+        <input type="text" id="ci-label-en" placeholder="תווית באנגלית (אופציונלי)" style="flex:2; min-width:180px;">
+        <input type="number" id="ci-points" placeholder="נקודות" value="5" min="1" max="999" style="max-width:90px;" required>
+        <button type="submit" class="btn btn--primary" id="ci-submit-btn">➕ הוספה</button>
+        <button type="button" class="btn btn--outline" id="ci-cancel-edit" hidden>ביטול עריכה</button>
+      </form>
+      <p id="checklist-item-status" class="admin-status" role="status" aria-live="polite"></p>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr><th>אייקון</th><th>תווית</th><th>נקודות</th><th>סטטוס</th><th></th></tr>
+          </thead>
+          <tbody id="checklist-items-tbody"><tr><td colspan="5">טוען...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
 </main>
 
 <div id="admin-denied" class="admin-denied" hidden>
@@ -283,6 +315,7 @@
       if (!b) return;
       document.getElementById("grant-email").value = b.dataset.fillEmail;
       document.getElementById("grant-plan").value = b.dataset.fillPlan;
+      document.getElementById("grant-form").closest("details").open = true; // the section may be closed
       document.getElementById("grant-form").scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
@@ -742,6 +775,60 @@
   }
 
   init();
+</script>
+<script>
+  // The tidy screen (Avraham 20.12). (1) Each section remembers whether it was left open. (2) A long table or list shows
+  // its first 10 rows and a button for the rest; the reports draw their tables later, so this watches the page and
+  // does it to every table that appears (a table drawn again, like the subscribers after a grant, is done again).
+  (function () {
+    var KEY = "zkb_admin_open";
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    var cards = document.querySelectorAll("#admin-root details[data-sec]");
+    cards.forEach(function (d) {
+      if (saved && Object.prototype.hasOwnProperty.call(saved, d.dataset.sec)) d.open = !!saved[d.dataset.sec];
+      d.addEventListener("toggle", function () {
+        var now = {};
+        cards.forEach(function (c) { now[c.dataset.sec] = c.open; });
+        try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+      });
+    });
+
+    var LIMIT = 10;
+    function rowsOf(box) {
+      if (box.tagName === "TBODY") return Array.prototype.slice.call(box.rows);
+      return Array.prototype.slice.call(box.children).filter(function (c) { return c.classList.contains("pop-row"); });
+    }
+    function clamp(box) {
+      var rows = rowsOf(box);
+      var after = box.tagName === "TBODY" ? box.closest("table") : box;
+      var btn = after.nextElementSibling && after.nextElementSibling.classList.contains("admin-more") ? after.nextElementSibling : null;
+      if (box.dataset.clamped === String(rows.length) && (btn || box.dataset.all === "1" || rows.length <= LIMIT + 2)) return;
+      box.dataset.clamped = String(rows.length);
+      if (btn) btn.remove();
+      if (rows.length <= LIMIT + 2 || box.dataset.all === "1") { rows.forEach(function (r) { r.hidden = false; }); return; }
+      rows.forEach(function (r, i) { r.hidden = i >= LIMIT; });
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn--outline admin-more";
+      btn.textContent = "הצגת כל " + rows.length + " השורות";
+      btn.addEventListener("click", function () {
+        box.dataset.all = "1";
+        rowsOf(box).forEach(function (r) { r.hidden = false; });
+        btn.remove();
+      });
+      after.insertAdjacentElement("afterend", btn);
+    }
+    var queued = false;
+    function scan() {
+      queued = false;
+      document.querySelectorAll("#admin-root .admin-table tbody").forEach(clamp);
+      document.querySelectorAll("#item-popularity, #top-episodes, #category-clicks").forEach(clamp);
+    }
+    new MutationObserver(function () {
+      if (!queued) { queued = true; requestAnimationFrame(scan); }
+    }).observe(document.getElementById("admin-root"), { childList: true, subtree: true });
+  })();
 </script>
 </body>
 </html>
