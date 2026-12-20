@@ -161,7 +161,7 @@ const CATEGORIES = [
         title: "לשמוח בכל מצב",
         description: "סיפור אמיתי על רבי אלימלך מליז'נסק ואחיו רבי זושה מאניפולי: שוטר חושד בהם וכולא אותם בתא קטן, ובפינה עומד דלי עם ריח רע. רבי זושה עצוב, כי במקום כזה אסור להתפלל. מה אמר לו רבי אלימלך, למה שני האחים התחילו לרקוד, ואיך דווקא השמחה החזירה להם את התפילה?",
         image: "assets/images/joy-in-every-situation.jpeg",
-        audio: "assets/audio/joy-in-every-situation-sfx4.mp3",
+        audio: "assets/audio/joy-in-every-situation-sfx5.mp3",
       },
     ],
   },
