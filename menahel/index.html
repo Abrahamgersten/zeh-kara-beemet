@@ -164,7 +164,7 @@
         return /[?&]c=/.test(u) ? u : u + (u.indexOf("?") < 0 ? "?" : "&") + "c=" + code;
       });
     }
-    document.title = s.name + " - הסיפורים שלכם להורים";
+    document.title = s.name + " - זה קרה באמת";
 
     // the five most listened to; the rest behind a button, so the list to send stays close to the top
     var rows = (s.stories || []).filter(function (x) { return bySlug[x.slug] && (x.opens || x.plays); });
