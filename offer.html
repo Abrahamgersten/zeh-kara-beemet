@@ -267,11 +267,24 @@
 <script src="js/offer.game.js" defer></script>
 <script type="module">
   import { isSupabaseConfigured, getSupabaseClient, getSession, fetchEntitlement, isEntitled, revealPage } from "./js/auth.js";
+  import { payOn, startPayment, PLAN_CARD_TEXT } from "./js/pay.js";
 
   const INDEX_URL = "index.html";
   // אין עדיין סליקה מחוברת: הטופס שומר בקשת הצטרפות (plan_request, supabase/migrations/0037), והיא מגיעה לאברהם
   // (רוני המתכנת/Tools/daily_plan/leads.py). כשתהיה סליקה: קישור תשלום לכל תוכנית כאן, והטופס יעביר אליו.
   const CHECKOUT_URL = { daily: "", full: "" };
+  // תשלום בכרטיס (js/pay.js, 22.12): הטקסטים שמבטיחים הודעה בוואטסאפ מתחלפים בטקסטים של תשלום בכרטיס.
+  const PAY_CARD = payOn("plan");
+  if (PAY_CARD) {
+    const join = document.getElementById("join");
+    join.querySelector(".offer-join__sub").textContent = PLAN_CARD_TEXT.sub;
+    join.querySelector(".offer-form__cta").textContent = PLAN_CARD_TEXT.cta;
+    join.querySelector(".offer-join__calm").textContent = PLAN_CARD_TEXT.calm;
+    join.querySelectorAll(".offer-join__steps li").forEach((li, i) => { if (PLAN_CARD_TEXT.steps[i]) li.textContent = PLAN_CARD_TEXT.steps[i]; });
+    if (new URLSearchParams(location.search).has("cancelled")) {
+      document.getElementById("offer-status").textContent = "התשלום לא הושלם, ולא חויבתם. אפשר לנסות שוב.";
+    }
+  }
   const PLANS = window.ZKB_PLANS;
   const q = new URLSearchParams(location.search);
   // ?preview=1: מנוי מחובר (אברהם) רואה את הדף בלי לעבור לאתר. ?upgrade=1: מנוי "פרק כל יום" שלחץ על פרק נעול.
@@ -478,6 +491,40 @@
       return;
     }
     const btn = form.querySelector(".offer-form__cta");
+    if (PAY_CARD) {
+      btn.disabled = true;
+      statusEl.textContent = "פותחים את דף התשלום...";
+      let res = null;
+      try {
+        res = await startPayment("plan", { plan, phone, email, c: channel || "", visitor: visitor || "" });
+      } catch (err) {
+        res = null;
+      }
+      if (res && res.ok && res.url) {
+        track("sent", plan);
+        window.location.href = res.url;
+        return;
+      }
+      btn.disabled = false;
+      const r = (res && res.reason) || "";
+      if (r === "already") {
+        statusEl.innerHTML = "";
+        statusEl.append("כבר יש מנוי פעיל עם המייל הזה. ");
+        const a = document.createElement("a");
+        a.href = "login.html";
+        a.textContent = "נכנסים לאתר עם אותו מייל";
+        statusEl.append(a);
+        return;
+      }
+      if (r !== "closed") {
+        statusEl.textContent =
+          r === "phone" ? "מספר הטלפון לא התקבל. בדקו אותו ושלחו שוב."
+          : r === "email" ? "כתובת המייל לא התקבלה. בדקו אותה ושלחו שוב."
+          : "דף התשלום לא נפתח, כנראה בגלל החיבור לאינטרנט. נסו שוב בעוד רגע.";
+        return;
+      }
+      // the server is not taking card payments: fall back to the old request below
+    }
     btn.disabled = true;
     statusEl.textContent = "שולחים את הפרטים...";
     let ok = false;

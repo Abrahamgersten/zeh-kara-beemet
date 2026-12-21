@@ -108,6 +108,7 @@
     chosen = p;
     lastFocus = opener;
     document.getElementById("order-plan").textContent = `מסלול ${p.name}: ${p.price} ₪, ${p.unit}`;
+    if (PAY && PAY.payOn("dream")) cardText();
     document.getElementById("order-inst-wrap").hidden = p.audience !== "school";
     note.textContent = "";
     sheet.hidden = false;
@@ -115,6 +116,48 @@
     const first = document.getElementById("order-name");
     if (first) first.focus();
     C.track("order-open", p.id);
+  }
+  // תשלום בכרטיס (../../js/pay.js, 22.12): כשהוא פתוח, ההזמנה עוברת לדף התשלום ולא לוואטסאפ.
+  let PAY = null;
+  import("../../js/pay.js").then((m) => { PAY = m; }, () => {});
+  function cardText() {
+    form.querySelector("[type='submit']").textContent = PAY.DREAM_CARD_TEXT.cta;
+    let n = document.getElementById("order-card-note");
+    if (!n) {
+      n = document.createElement("p");
+      n.id = "order-card-note";
+      n.className = "invite__text";
+      document.getElementById("order-plan").after(n);
+    }
+    n.textContent = PAY.DREAM_CARD_TEXT.note;
+  }
+  function payByCard(name, digits, inst, submit) {
+    note.textContent = "פותחים את דף התשלום…";
+    PAY.startPayment("dream", {
+      plan: chosen.id,
+      name: name.value.trim(),
+      phone: digits,
+      institution: chosen.audience === "school" ? inst.value.trim() : null,
+      c: C.SOURCE || "",
+      from: fromChapter || null,
+      visitor: C.visitor() || "",
+    })
+      .then((r) => {
+        if (r && r.ok && r.url) {
+          C.track("order-sent", chosen.id);
+          location.href = r.url;
+          return;
+        }
+        if (r && r.reason === "closed") throw new Error("closed");
+        submit.disabled = false;
+        note.textContent = r && r.reason === "phone" ? "מספר הטלפון לא התקבל. בדקו אותו ונסו שוב."
+          : "דף התשלום לא נפתח. בדקו את החיבור לאינטרנט ונסו שוב, או התקשרו אלינו: 055-918-6168.";
+      })
+      .catch(() => {
+        submit.disabled = false;
+        note.textContent = "דף התשלום לא נפתח. בדקו את החיבור לאינטרנט ונסו שוב, או התקשרו אלינו: 055-918-6168.";
+        C.track("order-fail", chosen.id);
+      });
   }
   function fail(input, text) {
     note.textContent = text;
@@ -165,6 +208,7 @@
       const submit = form.querySelector("[type='submit']");
       submit.disabled = true;
       note.textContent = "שולחים…";
+      if (PAY && PAY.payOn("dream")) { payByCard(name, digits, inst, submit); return; }
       if (C.TEST || !C.LIVE) { done(); return; } // a check of the page: nothing is saved
       C.rpc("dream_order", {
         p_plan: chosen.id,

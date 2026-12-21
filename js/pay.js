@@ -1,0 +1,56 @@
+/* Card payment through Sumit (Roni, 2026-12-22). Server: supabase/functions/sumit-pay; map: רוני המתכנת/Tools/sumit/README.md.
+   Used by offer.html (subscription), chalom/buy/ (ידעני והחלום הגדול) and paid.html (the page Sumit returns to).
+
+   PAY_LIVE: which sales pages send the buyer to the card payment page. false = the old flow (order -> WhatsApp -> "שילם N").
+   The server charges the real account only for products listed in its SUMIT_LIVE secret (Tools/sumit/deploy.py --live).
+   ?paytest=<key> on a page = a test payment on Sumit's test terminal (test cards, no money), for Roni and Avraham only. */
+
+export const PAY_FN = "https://nuadpewhrhpdgznbbqbs.supabase.co/functions/v1/sumit-pay";
+export const PAY_LIVE = { plan: false, dream: false };
+
+// Texts that change on the subscription page once paying is by card (the old texts promise a WhatsApp message).
+export const PLAN_CARD_TEXT = {
+  sub: "משאירים טלפון ומייל, ומשלמים בכרטיס אשראי בדף תשלום מאובטח.",
+  cta: "להמשך לתשלום",
+  calm: "החודש הראשון עולה 1 ₪. אחריו המנוי מתחדש בכל חודש במחיר של התוכנית שבחרתם, ואפשר לבטל בכל עת.",
+  steps: [
+    "אתם ממלאים טלפון ומייל.",
+    "משלמים 1 ₪ בכרטיס אשראי, בדף תשלום מאובטח. הקבלה נשלחת למייל.",
+    "האתר נפתח לכם מיד, עם המייל שמסרתם.",
+  ],
+};
+
+// Texts on the dream sales page when paying is by card.
+export const DREAM_CARD_TEXT = {
+  cta: "להמשך לתשלום",
+  note: "התשלום בכרטיס אשראי, בדף תשלום מאובטח. מיד אחריו נפתחים לכם כל 15 הפרקים.",
+};
+
+export function testKey() {
+  try {
+    const k = new URLSearchParams(location.search).get("paytest");
+    if (k) sessionStorage.setItem("zkb_paytest", k);
+    return k || sessionStorage.getItem("zkb_paytest") || "";
+  } catch {
+    return "";
+  }
+}
+
+export function payOn(product) {
+  return !!PAY_LIVE[product] || !!testKey();
+}
+
+async function call(body) {
+  const r = await fetch(PAY_FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+// Creates the order and returns {ok, url} (url = Sumit's payment page) or {ok:false, reason}.
+export function startPayment(product, fields) {
+  const key = testKey();
+  return call({ action: "start", product, ...fields, ...(key ? { test_key: key } : {}) });
+}
+
+export function confirmPayment(product, order, payment) {
+  return call({ action: "confirm", product, order, payment });
+}

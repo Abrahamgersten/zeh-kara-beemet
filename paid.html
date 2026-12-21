@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>התשלום התקבל - זה קרה באמת</title>
+<meta name="theme-color" content="#0f8793">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .auth-page { min-height: calc(100dvh - 68px); }
+  .paid-card { text-align: center; }
+  .paid-card__lines { margin: 1rem 0 1.4rem; line-height: 1.75; font-size: 1.05rem; }
+  .paid-card__lines p { margin: 0 0 .6rem; }
+  .paid-card__actions { display: grid; gap: .75rem; }
+  .paid-card__actions .btn { width: 100%; justify-content: center; }
+  .paid-card__small { margin-top: 1.2rem; font-size: .95rem; opacity: .85; line-height: 1.6; }
+  .paid-card__phone { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+</style>
+</head>
+<body>
+<!-- The page Sumit returns to after a card payment (Roni, 22.12). It asks sumit-pay to check the payment with Sumit and
+     open access, then shows how to enter. Texts: below; logic: js/pay.js; map: רוני המתכנת/Tools/sumit/README.md. -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand">
+      <img class="brand__mark" src="icons/brand-mark.png" alt="" width="40" height="40">
+      <span class="brand__name">זה קרה באמת</span>
+    </a>
+  </div>
+</header>
+
+<main class="auth-page">
+  <div class="auth-card paid-card" aria-live="polite">
+    <h1 class="auth-card__title" id="paid-title">בודקים את התשלום...</h1>
+    <div class="paid-card__lines" id="paid-lines"><p>זה לוקח כמה שניות.</p></div>
+    <div class="paid-card__actions" id="paid-actions"></div>
+    <p class="paid-card__small" id="paid-small" hidden></p>
+  </div>
+</main>
+
+<script type="module">
+  import { confirmPayment } from "./js/pay.js";
+
+  const q = new URLSearchParams(location.search);
+  const product = q.get("p");
+  const order = q.get("o");
+  const payment = q.get("OG-PaymentID");
+  const $ = (id) => document.getElementById(id);
+
+  function lines(...texts) {
+    const box = $("paid-lines");
+    box.textContent = "";
+    for (const t of texts.filter(Boolean)) {
+      const p = document.createElement("p");
+      if (Array.isArray(t)) p.append(...t); else p.textContent = t;
+      box.append(p);
+    }
+  }
+  function action(text, href, primary = true) {
+    const a = document.createElement("a");
+    a.className = "btn " + (primary ? "btn--primary" : "btn--outline");
+    a.href = href;
+    a.textContent = text;
+    $("paid-actions").append(a);
+  }
+  function span(cls, text) {
+    const s = document.createElement("span");
+    s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+  function dateHe(iso) {
+    try { return new Date(iso).toLocaleDateString("he-IL", { day: "numeric", month: "long" }); } catch { return ""; }
+  }
+
+  async function run(tries) {
+    let r = null;
+    try {
+      r = await confirmPayment(product, order, payment);
+    } catch {
+      r = null;
+    }
+    if (!r && tries > 0) return setTimeout(() => run(tries - 1), 2500);
+    if (!r || !r.ok) {
+      $("paid-title").textContent = r && r.reason === "declined" ? "התשלום לא עבר" : "לא הצלחנו לבדוק את התשלום";
+      lines(
+        r && r.reason === "declined"
+          ? "חברת האשראי לא אישרה את החיוב, ולא חויבתם. אפשר לנסות שוב עם כרטיס אחר."
+          : "אם התשלום עבר, אנחנו נראה אותו ונפתח לכם את הגישה. אפשר גם לרענן את הדף בעוד דקה.",
+      );
+      action(product === "dream" ? "חזרה לדף ההזמנה" : "חזרה לדף ההצטרפות", product === "dream" ? "chalom/buy/" : "offer.html#join", false);
+      return;
+    }
+    $("paid-title").textContent = "התשלום התקבל, תודה!";
+    if (r.product === "dream") {
+      lines(
+        "כל 15 הפרקים של \"ידעני והחלום הגדול\" פתוחים לכם עכשיו.",
+        ["נכנסים עם מספר הטלפון שמסרתם: ", span("paid-card__phone", "0" + String(r.phone || "").replace(/^972/, ""))],
+      );
+      action("לסיפור המלא", r.site || "yedani/");
+      $("paid-small").textContent = "הקבלה נשלחת אליכם מחברת הסליקה. שמרו את הקישור לסיפור, והוא יחכה לכם בכל זמן.";
+      $("paid-small").hidden = false;
+      return;
+    }
+    const planName = r.plan === "daily" ? "פרק חדש כל יום" : "המנוי המלא";
+    lines(
+      `המנוי "${planName}" פתוח לכם עכשיו.`,
+      ["נכנסים לאתר עם המייל ששילמתם בו: ", span("paid-card__phone", r.email || "")],
+      r.permanent ? "יש לכם כבר מנוי קבוע, ולכן לא נקבע חיוב חודשי." : r.monthly
+        ? `החודש הזה עלה 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, ואפשר לבטל בכל עת.`
+        : "",
+    );
+    action("כניסה לאתר", "login.html?paid=1");
+    if (r.group) action("הצטרפות לקבוצת המנויים בוואטסאפ", r.group, false);
+    $("paid-small").textContent = "הקבלה נשלחת למייל שלכם.";
+    $("paid-small").hidden = false;
+  }
+
+  if (!product || !order || !payment) {
+    $("paid-title").textContent = "לא מצאנו כאן תשלום";
+    lines("אם שילמתם עכשיו, חזרו לדף שממנו הגעתם ונסו שוב.");
+  } else {
+    run(2);
+  }
+</script>
+</body>
+</html>
