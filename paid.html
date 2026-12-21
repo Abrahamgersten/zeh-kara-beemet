@@ -103,7 +103,7 @@
         ["נכנסים עם מספר הטלפון שמסרתם: ", span("paid-card__phone", "0" + String(r.phone || "").replace(/^972/, ""))],
       );
       action("לסיפור המלא", r.site || "yedani/");
-      $("paid-small").textContent = "הקבלה נשלחת אליכם מחברת הסליקה. שמרו את הקישור לסיפור, והוא יחכה לכם בכל זמן.";
+      $("paid-small").textContent = "שמרו את הקישור לסיפור, והוא יחכה לכם בכל זמן."; // no email on this form, so no receipt line
       $("paid-small").hidden = false;
       return;
     }
