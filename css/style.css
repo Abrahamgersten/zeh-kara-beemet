@@ -2688,14 +2688,13 @@ a.gift-bar__btn { text-decoration: none; }
 .offer-falafel { margin: 0 0 1.25em; padding: 0.9rem 0.9rem 1rem; background: var(--gold-100); border-radius: 18px; text-align: center; }
 .offer-falafel__eq { display: flex; align-items: center; justify-content: center; gap: 0.35rem 0.6rem; flex-wrap: nowrap; }
 .offer-falafel__item { display: inline-flex; line-height: 0; }
-.offer-falafel__item svg { height: 64px; width: auto; display: block; }
+.offer-falafel__item img { height: 88px; width: auto; display: block; }
 .offer-falafel__op { font-size: 1.7rem; font-weight: 800; color: var(--gold-ink); line-height: 1; }
 .offer-falafel__sum { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-ink); line-height: 1.2; white-space: nowrap; }
 .offer-plans--one .offer-plan__first { font-size: 1.2rem; }
 .offer-falafel__text { margin: 0.7em 0 0; line-height: 1.55; color: var(--ink); text-wrap: balance; }
 .offer-falafel__text strong { color: var(--gold-ink); }
-.offer-falafel .ff-shadow { fill: rgba(80, 40, 10, 0.13); }
-@media (min-width: 520px) { .offer-falafel__item svg { height: 78px; } .offer-falafel__sum { font-size: 1.7rem; } }
+@media (min-width: 520px) { .offer-falafel__item img { height: 104px; } .offer-falafel__sum { font-size: 1.7rem; } }
 .offer-plan__aside { margin: 0 0 1.1em; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
 .offer-join__consent { display: flex; gap: 0.65rem; align-items: flex-start; margin: 1rem 0 0.4rem; padding: 0.7em 0.85em; border: 2px solid var(--gold-100);
   border-radius: 14px; font-size: 0.95rem; line-height: 1.55; color: var(--ink); cursor: pointer; }
@@ -2704,7 +2703,7 @@ a.gift-bar__btn { text-decoration: none; }
 .offer-join__consent:has(input:focus-visible) { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
 @media (max-width: 359px) {
   .offer-falafel__eq { gap: 0.25rem 0.4rem; }
-  .offer-falafel__item svg { height: 50px; }
+  .offer-falafel__item img { height: 66px; }
   .offer-falafel__op { font-size: 1.35rem; }
   .offer-falafel__sum { font-size: 1.3rem; }
 }
