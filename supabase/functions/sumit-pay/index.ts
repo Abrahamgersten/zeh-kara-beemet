@@ -110,7 +110,10 @@ async function start(b: any) {
     });
     if (!r?.ok) return json({ ok: false, reason: r?.error || "order" });
     order = r.id;
-    customer = { Name: clean(b.institution || b.name, 120), Phone: clean(b.phone, 30), SearchMode: 0 };
+    // the email (on the form since 23.12) is where Sumit sends the receipt; an order without one still works
+    const email = clean(b.email, 190).toLowerCase();
+    customer = { Name: clean(b.institution || b.name, 120), Phone: clean(b.phone, 30), SearchMode: 0,
+      ...(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? { EmailAddress: email } : {}) };
     back = SITE + "chalom/buy/";
   }
   const item = await catalog(product, plan);

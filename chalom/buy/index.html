@@ -135,7 +135,7 @@
   <section class="steps" aria-labelledby="steps-title">
     <div class="buy-inner">
       <h2 class="section-title" id="steps-title">איך זה עובד</h2>
-      <ol class="steps__list">
+      <ol class="steps__list" id="steps-list">
         <li><strong>בוחרים מסלול ומשאירים טלפון</strong><span>חצי דקה, ועדיין לא משלמים כלום.</span></li>
         <li><strong>מקבלים הודעה בוואטסאפ</strong><span>עם פרטי התשלום למסלול שבחרתם.</span></li>
         <li><strong>מקבלים את הקישור לכל הפרקים</strong><span>מיד אחרי התשלום, ומתחילים להאזין.</span></li>
@@ -177,19 +177,23 @@
     <div id="order-body">
       <span class="invite__eyebrow" id="order-plan"></span>
       <h2 class="invite__title" id="order-title">כמעט שם</h2>
-      <p class="invite__text">השאירו שם וטלפון, ונחזור אליכם בוואטסאפ עם פרטי התשלום. עדיין לא משלמים כלום.</p>
+      <p class="invite__text" id="order-lead">השאירו שם וטלפון, ונחזור אליכם בוואטסאפ עם פרטי התשלום. עדיין לא משלמים כלום.</p>
       <form id="order-form" class="order__form" novalidate>
         <label class="order__label" for="order-name">השם שלכם</label>
         <input class="order__input" id="order-name" name="name" type="text" autocomplete="name" maxlength="80" required>
         <label class="order__label" for="order-phone">טלפון עם וואטסאפ</label>
         <input class="order__input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-1234567" required>
+        <div id="order-email-wrap" hidden>
+          <label class="order__label" for="order-email">מייל, לשם נשלחת הקבלה</label>
+          <input class="order__input" id="order-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="190" placeholder="name@example.com">
+        </div>
         <div id="order-inst-wrap" hidden>
           <label class="order__label" for="order-inst">שם בית הספר או המוסד</label>
           <input class="order__input" id="order-inst" name="institution" type="text" autocomplete="organization" maxlength="120">
         </div>
         <p class="order__note" id="order-note" role="status" aria-live="polite"></p>
         <button class="btn btn--primary order__submit" type="submit">שליחת ההזמנה</button>
-        <p class="order__fine">הטלפון משמש רק כדי לחזור אליכם על ההזמנה הזו.</p>
+        <p class="order__fine" id="order-fine">הטלפון משמש רק כדי לחזור אליכם על ההזמנה הזו.</p>
       </form>
     </div>
   </div>

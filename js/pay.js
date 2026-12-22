@@ -6,7 +6,7 @@
    ?paytest=<key> on a page = a test payment on Sumit's test terminal (test cards, no money), for Roni and Avraham only. */
 
 export const PAY_FN = "https://nuadpewhrhpdgznbbqbs.supabase.co/functions/v1/sumit-pay";
-export const PAY_LIVE = { plan: true, dream: false }; // plan on 22.12 (Avraham: "כן" to card signup); dream still manual
+export const PAY_LIVE = { plan: true, dream: true }; // plan on 22.12 (Avraham: "כן" to card signup); dream on 23.12 ("תחבר גם את ידעני והחלום הגדול לסליקה")
 
 // Texts that change on the subscription page once paying is by card (the old texts promise a WhatsApp message).
 export const PLAN_CARD_TEXT = {
@@ -22,9 +22,24 @@ export const PLAN_CARD_TEXT = {
 };
 
 // Texts on the dream sales page when paying is by card.
+// Sumit's payment page asks only for the card, so the form asks for the email the receipt goes to (23.12).
 export const DREAM_CARD_TEXT = {
   cta: "להמשך לתשלום",
   note: "התשלום בכרטיס אשראי, בדף תשלום מאובטח. מיד אחריו נפתחים לכם כל 15 הפרקים.",
+  lead: "השאירו שם, טלפון ומייל, ומשם עוברים לתשלום.",
+  fine: "בטלפון הזה נכנסים לסדרה, ולמייל נשלחת הקבלה.",
+  emailError: "נראה שחסר משהו בכתובת המייל. בדקו ונסו שוב, כי לשם נשלחת הקבלה.",
+  // "איך זה עובד" on the page: [title, line]
+  steps: [
+    ["בוחרים מסלול ומשאירים פרטים", "שם, טלפון ומייל. זה לוקח חצי דקה."],
+    ["משלמים בכרטיס אשראי", "בדף תשלום מאובטח, והקבלה נשלחת למייל."],
+    ["כל הפרקים נפתחים מיד", "נכנסים עם הטלפון שמסרתם, ומתחילים להאזין."],
+  ],
+  // the answer to this question in ../chalom/js/offer.config.js (faq), when paying is by card
+  faq: {
+    q: "איך מקבלים את הפרקים אחרי ההזמנה?",
+    a: "בוחרים מסלול, משאירים שם, טלפון ומייל, ומשלמים בכרטיס אשראי בדף תשלום מאובטח. מיד אחרי התשלום כל 15 הפרקים נפתחים, ונכנסים אליהם עם מספר הטלפון. הקבלה נשלחת למייל.",
+  },
 };
 
 export function testKey() {

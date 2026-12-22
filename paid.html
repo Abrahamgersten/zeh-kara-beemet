@@ -104,7 +104,7 @@
         ["נכנסים עם מספר הטלפון שמסרתם: ", span("paid-card__phone", "0" + String(r.phone || "").replace(/^972/, ""))],
       );
       action("לסיפור המלא", r.site || "yedani/");
-      $("paid-small").textContent = "שמרו את הקישור לסיפור, והוא יחכה לכם בכל זמן."; // no email on this form, so no receipt line
+      $("paid-small").textContent = "שמרו את הקישור לסיפור, והוא יחכה לכם בכל זמן. הקבלה נשלחה למייל שמסרתם."; // email on the form since 23.12
       $("paid-small").hidden = false;
       return;
     }

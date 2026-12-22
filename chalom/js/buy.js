@@ -119,15 +119,36 @@
   }
   // תשלום בכרטיס (../../js/pay.js, 22.12): כשהוא פתוח, ההזמנה עוברת לדף התשלום ולא לוואטסאפ.
   let PAY = null;
-  import("../../js/pay.js").then((m) => { PAY = m; }, () => {});
+  import("../../js/pay.js").then((m) => {
+    PAY = m;
+    if (PAY.payOn("dream")) cardPage();
+  }, () => {});
+  // the page tells the card story too: "how it works" and the answer about getting the chapters (23.12)
+  function cardPage() {
+    const T = PAY.DREAM_CARD_TEXT;
+    const list = document.getElementById("steps-list");
+    if (list && T.steps) list.innerHTML = T.steps.map(([t, l]) => `<li><strong>${esc(t)}</strong><span>${esc(l)}</span></li>`).join("");
+    if (T.faq) {
+      const f = (OFFER.faq || []).find((x) => x.q === T.faq.q);
+      if (f) f.a = T.faq.a; // before the questions are drawn
+      document.querySelectorAll("#faq-list details").forEach((d) => { // after
+        if (d.querySelector("summary").textContent === T.faq.q) d.querySelector("p").textContent = T.faq.a;
+      });
+    }
+  }
   function cardText() {
-    form.querySelector("[type='submit']").textContent = PAY.DREAM_CARD_TEXT.cta;
+    const T = PAY.DREAM_CARD_TEXT;
+    form.querySelector("[type='submit']").textContent = T.cta;
+    document.getElementById("order-lead").textContent = T.lead;
+    document.getElementById("order-fine").textContent = T.fine;
+    document.getElementById("order-email-wrap").hidden = false;
+    form.elements.email.required = true;
     let n = document.getElementById("order-card-note");
     if (!n) {
       n = document.createElement("p");
       n.id = "order-card-note";
       n.className = "invite__text";
-      document.getElementById("order-plan").after(n);
+      document.getElementById("order-lead").after(n); // under the title and its line (23.12)
     }
     n.textContent = PAY.DREAM_CARD_TEXT.note;
   }
@@ -137,6 +158,7 @@
       plan: chosen.id,
       name: name.value.trim(),
       phone: digits,
+      email: form.elements.email.value.trim(),
       institution: chosen.audience === "school" ? inst.value.trim() : null,
       c: C.SOURCE || "",
       from: fromChapter || null,
@@ -200,15 +222,18 @@
       const name = form.elements.name;
       const phone = form.elements.phone;
       const inst = form.elements.institution;
-      [name, phone, inst].forEach((el) => el.removeAttribute("aria-invalid"));
+      const email = form.elements.email;
+      [name, phone, inst, email].forEach((el) => el.removeAttribute("aria-invalid"));
       if (name.value.trim().length < 2) return fail(name, "כתבו את השם שלכם, כדי שנדע למי לפנות.");
       const digits = phone.value.replace(/[^0-9+]/g, "");
       if (!/^\+?[0-9]{9,15}$/.test(digits)) return fail(phone, "נראה שחסרות ספרות במספר הטלפון. בדקו ונסו שוב.");
+      const card = !!(PAY && PAY.payOn("dream"));
+      if (card && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) return fail(email, PAY.DREAM_CARD_TEXT.emailError);
       if (chosen.audience === "school" && inst.value.trim().length < 2) return fail(inst, "כתבו את שם בית הספר או המוסד.");
       const submit = form.querySelector("[type='submit']");
       submit.disabled = true;
       note.textContent = "שולחים…";
-      if (PAY && PAY.payOn("dream")) { payByCard(name, digits, inst, submit); return; }
+      if (card) { payByCard(name, digits, inst, submit); return; }
       if (C.TEST || !C.LIVE) { done(); return; } // a check of the page: nothing is saved
       C.rpc("dream_order", {
         p_plan: chosen.id,
