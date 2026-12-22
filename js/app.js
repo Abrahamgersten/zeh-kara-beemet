@@ -4174,10 +4174,18 @@ function setupPlayers() {
         G.ended({ slug: ep.slug, quiz: hasQuiz });
       };
       if (out) {
-        if (hasQuiz) ep.afterClip = windows;
+        // 22.12: the recording says "press the button that appears now on the screen", so the window opens with it.
+        // An episode with "check yourself": the question first, and the recording with the window when it is closed
+        // (unless another episode is playing by then: then only the window).
         active = null;
-        playClip("outro", ep, out);
-        if (!hasQuiz) windows();
+        const clipAndWindow = () => {
+          if (!(active && !audio.paused) && !clip) playClip("outro", ep, out);
+          G.ended({ slug: ep.slug, quiz: false });
+        };
+        if (hasQuiz && window.zkbInviteShare) {
+          document.addEventListener("zkb-quiz-close", clipAndWindow, { once: true });
+          window.zkbInviteShare(ep.el);
+        } else clipAndWindow();
       } else windows();
       return;
     }

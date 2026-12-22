@@ -173,8 +173,9 @@
   // 22.12: the old recordings (sub-before-1, sub-after-1) asked to leave details "for when it opens", and the window now
   // sells the subscription, so they are off. His new recording (text: רוני המתכנת/Output/הקלטה - הזמנה למנוי בסוף פרק
   // באתר המתנה - 2026-12-22.md) goes in as outro, after the episode for everyone: in the test "after" brought 24 phones
-  // out of ~90 listeners and "before" 18. Hebrew only (EN never gets a clip).
-  const CLIPS = { intro: null, outro: null };
+  // out of ~90 listeners and "before" 18. Hebrew only (EN never gets a clip). Recorded 22.12 at night ("לחצו על הכפתור
+  // שמופיע עכשיו על המסך"), so the join window opens while it plays: Tools/invites-2026-11-17, build_invites.py sub-join.
+  const CLIPS = { intro: null, outro: "assets/audio/invites/sub-join-1.mp3" };
   const storedArm = (key) => {
     try {
       const v = localStorage.getItem(key);
