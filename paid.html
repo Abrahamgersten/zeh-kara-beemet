@@ -16,6 +16,7 @@
   .paid-card { text-align: center; }
   .paid-card__lines { margin: 1rem 0 1.4rem; line-height: 1.75; font-size: 1.05rem; }
   .paid-card__lines p { margin: 0 0 .6rem; }
+  .paid-card__lines .paid-card__group { background: var(--gold-100); border-radius: 14px; padding: .7rem .9rem; font-size: .98rem; }
   .paid-card__actions { display: grid; gap: .75rem; }
   .paid-card__actions .btn { width: 100%; justify-content: center; }
   .paid-card__small { margin-top: 1.2rem; font-size: .95rem; opacity: .85; line-height: 1.6; }
@@ -116,6 +117,13 @@
         ? `השבועיים הראשונים עלו 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, עד שמבטלים. אפשר לבטל בכל עת באתר, בקישור "ביטול מנוי" שבתחתית העמוד הראשי.`
         : "",
     );
+    if (r.group) {
+      // the group approves join requests by itself, only from the WhatsApp number given in the form (22.12, group_access.py)
+      const note = document.createElement("p");
+      note.className = "paid-card__group";
+      note.textContent = "בקבוצת המנויים בוואטסאפ מחכים לכם פרק חדש ובדיחה בכל יום. לחצו על הכפתור ואחר כך על \"בקשה להצטרפות\". אם הבקשה נשלחה מהוואטסאפ של המספר שמסרתם בטופס, היא מאושרת לבד תוך כמה דקות (חוץ משבת וחג).";
+      $("paid-lines").append(note);
+    }
     action("כניסה לאתר", "login.html?paid=1");
     if (r.group) action("הצטרפות לקבוצת המנויים בוואטסאפ", r.group, false);
     $("paid-small").textContent = "הקבלה נשלחת למייל שלכם.";
