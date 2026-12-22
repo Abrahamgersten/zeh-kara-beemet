@@ -1,4 +1,4 @@
-const SHELL_CACHE = "zkb-shell-v115";
+const SHELL_CACHE = "zkb-shell-v116";
 const MEDIA_CACHE = "zkb-media-v45";
 
 const SHELL_ASSETS = [
@@ -14,6 +14,7 @@ const SHELL_ASSETS = [
   "./js/tier.js",
   "./js/plans.config.js",
   "./js/plan.js",
+  "./js/dream-lock.js",
   "./js/hero-motion.js",
   "./js/progress.js",
   "./js/push.js",
@@ -56,6 +57,9 @@ self.addEventListener("fetch", (event) => {
   if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
   // the next episode of "play in a row", downloaded whole by js/app.js while the current one plays: not ours to cache
   if (url.searchParams.has("row")) return;
+  // a video asks for pieces of its file (Range), and an iPhone does not play a video that gets the whole file back from
+  // a cache: the folder trailer (niche.trailer, 22.12) is left to the browser
+  if (url.pathname.endsWith(".mp4") && event.request.headers.has("range")) return;
 
   const isMedia = url.pathname.includes("/assets/images/") || url.pathname.includes("/assets/audio/") || url.pathname.includes("/assets/video/");
 

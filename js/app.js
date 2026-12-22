@@ -182,12 +182,15 @@ const CATEGORIES = [
     // כרטיסייה שנפתחת בלחיצה, כמו הנישות של "יש לי מושג". סיפור חדש = שורה ב-niches (theme = העיצוב שלו ב-css) ופרקים עם niche שלו.
     serial: true,
     niches: [
-      // ללמוד לחלום, ללמוד להגשים (אברהם, 2026-12-05): היה מדור משלו, ועכשיו כרטיסייה כאן. לסיפור הזה יש גם אתר משלו (dream/, tools/build_dream_site.mjs).
-      { id: "dream", name: "ללמוד לחלום, ללמוד להגשים", icon: "🌟", theme: "dream", image: "assets/images/serials/dream.jpg", blurb: "ידעני והחלום הגדול: ילד בן עשר מחליט לסיים שישה סדרי משנה עד הבר מצווה, וסבא מלמד אותו בדרך את הסודות של מי שמגשים חלום. חמישה עשר פרקים. בסוף כל פרק מחכות שלוש שאלות של סבא, ואחרי הפרק האחרון הפנקס של ידעני, להדפסה." },
       { id: "diamond-island", name: "אי היהלומים", icon: "💎", theme: "island", image: "assets/images/serials/diamond-island.jpg", blurb: "משה, אבא עני, מפליג לאי רחוק שכולו יהלומים, ושם מגלה מה באמת שווה בחיים. סיפור הרפתקאות בשנים-עשר פרקים." },
       { id: "hidden-power", name: "הכוח הנסתר", icon: "💪", theme: "power", image: "assets/images/serials/hidden-power-v2.jpg", blurb: "משה וצילה חיכו שנים לילד. כשאמיץ נולד, הוא נראה כמו כל תינוק, עד שרעשן ממתכת התעקם לו בידיים. סיפור מצחיק ומפתיע על ילד עם כוח עצום. כל שמונת הפרקים כבר כאן." },
       { id: "lazy-sleeper", name: "העצלן שרצה רק לישון", icon: "😴", theme: "field", image: "assets/images/serials/lazy-sleeper.jpg", blurb: "ברוך אוהב לנוח יותר מכל דבר אחר, עד שאבא שלו מציע לו עסקה: שדה חיטה שלם, שכולו שלו. סיפור מצחיק בארבעה פרקים, על מי שזרע ולא קצר." },
       { id: "wondrous-map", name: "המפה המופלאה", icon: "🗺️", theme: "map", image: "assets/images/serials/wondrous-map.jpg", blurb: "מלך טוב לב, ילד סקרן בשם פרדינן, ומפה אחת ענקית שנעלמת ברגע אחד. משל של רבי נחמן מברסלב, בעשרה פרקים." },
+      // ללמוד לחלום, ללמוד להגשים (אברהם, 2026-12-05): היה מדור משלו, ועכשיו כרטיסייה כאן. לסיפור הזה יש גם אתר משלו (dream/, tools/build_dream_site.mjs).
+      // 22.12 (אברהם): אחרונה ברשימה, ונמכרת בנפרד. פתוחים לכולם רק הטריילר להורים ופרק 1; השאר נעולים גם במנוי המלא (js/dream-lock.js).
+      { id: "dream", name: "ללמוד לחלום, ללמוד להגשים", icon: "🌟", theme: "dream", image: "assets/images/serials/dream.jpg", blurb: "ידעני והחלום הגדול: ילד בן עשר מחליט לסיים שישה סדרי משנה עד הבר מצווה, וסבא מלמד אותו בדרך את הסודות של מי שמגשים חלום. חמישה עשר פרקים. בסוף כל פרק מחכות שלוש שאלות של סבא, ואחרי הפרק האחרון הפנקס של ידעני, להדפסה.",
+        // the parents' trailer Bezalel made (v2_parents, 3.12), a lighter copy for the site; the picture is from second 3
+        trailer: { video: "assets/video/dream/trailer-parents.mp4", poster: "assets/video/dream/trailer-parents.webp", caption: "הטריילר: ידעני והחלום הגדול" } },
     ],
     episodes: [
       {
@@ -3484,6 +3487,7 @@ function nicheSectionHTML(cat, groups) {
             </button>
           </h3>
           <div class="niche__body" id="niche-body-${cat.id}-${g.id}" hidden>
+            ${g.trailer ? nicheTrailerHTML(g.trailer) : ""}
             <div class="cards-list">${cards}</div>
             ${more}
           </div>
@@ -3502,6 +3506,18 @@ function nicheSectionHTML(cat, groups) {
     </section>`;
 }
 
+// a trailer at the top of a folder (niche.trailer, Avraham 22.12): nothing is downloaded before the folder is opened
+// (the picture comes in with openNiche) and the video itself only when it is played
+function nicheTrailerHTML(t) {
+  return `
+            <figure class="niche__trailer">
+              <video class="niche__trailer-video" controls playsinline preload="none" data-poster="${t.poster}" width="720" height="1280" aria-label="${t.caption}">
+                <source src="${t.video}" type="video/mp4">
+              </video>
+              <figcaption class="niche__trailer-caption">${t.caption}</figcaption>
+            </figure>`;
+}
+
 // opens (or with toggle, flips) the folder of a niche; used by its button, by "play in a row" and by #ep- links
 function openNiche(body, toggle) {
   const btn = body && document.querySelector(`[aria-controls="${body.id}"]`);
@@ -3509,6 +3525,11 @@ function openNiche(body, toggle) {
   const open = toggle ? body.hidden : true;
   body.hidden = !open;
   btn.setAttribute("aria-expanded", String(open));
+  if (open) body.querySelectorAll("video[data-poster]").forEach((v) => {
+    v.poster = v.dataset.poster;
+    v.removeAttribute("data-poster");
+  });
+  else body.querySelectorAll("video").forEach((v) => v.pause());
 }
 
 // "הצג עוד פרקים" (Avraham, 2026-11-17: "much more prominent, and maybe a small animation"): the gold of the site's main
@@ -3768,6 +3789,12 @@ function setupPlayers() {
   //    that is already playing is allowed.
   const audio = new Audio();
   audio.preload = "none";
+  // a folder's trailer (niche.trailer) that starts playing stops the episode, and the row with it
+  document.addEventListener("play", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("niche__trailer-video") || audio.paused) return;
+    continuousPlan = null;
+    audio.pause();
+  }, true);
   // the lighter copy of a recording when there is one (js/tier.js), otherwise the recording itself
   const tierUrl = (src) => (window.ZkbTier && window.ZkbTier.pick(src)) || src;
   // the "check yourself" question (js/quiz.js) stops the episode while it is read, and a chain with it
@@ -3875,10 +3902,13 @@ function setupPlayers() {
     if (ep.ready) URL.revokeObjectURL(ep.ready);
     ep.ready = null;
   }
-  // the next episode of a row; a plan that opens only some of the episodes (js/plan.js) skips the closed ones
+  // closed to this visitor: an episode outside the daily plan (js/plan.js), or a chapter of the dream story that is
+  // sold on its own (js/dream-lock.js, Avraham 22.12)
+  const isLocked = (el) => !!((window.ZkbPlan && window.ZkbPlan.locked(el)) || (window.ZkbDream && window.ZkbDream.locked(el)));
+  // the next episode of a row skips the closed ones
   function nextInRow(ep) {
     let i = ep.posInList + 1;
-    while (ep.list[i] && window.ZkbPlan && window.ZkbPlan.locked(ep.list[i].el)) i += 1;
+    while (ep.list[i] && isLocked(ep.list[i].el)) i += 1;
     return ep.list[i];
   }
   function prepareNext() {
@@ -3940,6 +3970,13 @@ function setupPlayers() {
       window.ZkbPlan.invite();
       return;
     }
+    // a chapter of "ידעני והחלום הגדול" for someone who did not buy it (js/dream-lock.js)
+    if (window.ZkbDream && window.ZkbDream.locked(ep.el)) {
+      continuousPlan = null;
+      window.ZkbDream.invite();
+      return;
+    }
+    document.querySelectorAll(".niche__trailer-video").forEach((v) => v.pause()); // a trailer does not play under an episode
     if (clip) { // another episode starts while an invitation plays: the invitation is dropped
       clip.ep.seek.disabled = false;
       showPlaying(clip.ep, false);
@@ -4162,6 +4199,11 @@ function setupPlayers() {
         held = { ep, plan: continuousPlan, choice: ep.dd ? ep.dd.dataset.value : "1" };
         continuousPlan = null;
         audio.pause();
+        return;
+      }
+      // a locked dream chapter is not taken as the gift link's episode of the day either
+      if (window.ZkbDream && window.ZkbDream.locked(ep.el)) {
+        window.ZkbDream.invite();
         return;
       }
       // the gift link (js/gift.js, Avraham 2026-11-10): one episode, chosen once a day - no chain, and the gift decides

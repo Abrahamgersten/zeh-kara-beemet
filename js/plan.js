@@ -31,6 +31,9 @@
   let rows = null; // null: the full plan, nothing here runs
   let open = null;
   const FREE = "#cat-jokes"; // the whole jokes section is open in the daily plan (Avraham, 10.12)
+  // "ידעני והחלום הגדול" is sold on its own, in every plan (Avraham, 22.12): js/dream-lock.js decides there, so chapter 1
+  // stays open here too and the other chapters do not say "open in the full plan"
+  const OWN = "#niche-body-serials-dream";
 
   function slugOf(src) {
     const name = String(src || "").split("/").pop();
@@ -39,7 +42,7 @@
 
   function locked(el) {
     if (!open || !el) return false;
-    if (el.closest && el.closest(FREE)) return false;
+    if (el.closest && (el.closest(FREE) || el.closest(OWN))) return false;
     const player = el.matches && el.matches(".player") ? el : el.querySelector && el.querySelector(".player[data-src]");
     return !player || !open.has(slugOf(player.dataset.src));
   }
@@ -95,7 +98,7 @@
         if (!cardOf.has(slug)) cardOf.set(slug, card);
         return;
       }
-      if (card.closest(FREE)) return;
+      if (card.closest(FREE) || card.closest(OWN)) return;
       card.classList.add("content-card--locked");
       const title = card.querySelector(".content-card__title");
       const cover = document.createElement("button");

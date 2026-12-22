@@ -2144,8 +2144,8 @@ a.gift-bar__btn { text-decoration: none; }
    תוכנית "פרק חדש כל יום" (js/plan.js, אברהם 2026-12-09): פרק שלא פתוח בתוכנית מוצג עם מנעול,
    בראש העמוד רשימת הפרקים הפתוחים, וחלון שמזמין למנוי המלא.
 --------------------------------------------------------------- */
-.content-card--locked > :not(.plan-lock) { opacity: 0.55; filter: saturate(0.55); }
-.plan-lock {
+.content-card--locked > :not(.plan-lock):not(.dream-lock) { opacity: 0.55; filter: saturate(0.55); }
+.plan-lock, .dream-lock {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -2159,7 +2159,7 @@ a.gift-bar__btn { text-decoration: none; }
   font: inherit;
   border-radius: inherit;
 }
-.plan-lock:focus-visible { outline: 3px solid var(--gold-600); outline-offset: -4px; }
+.plan-lock:focus-visible, .dream-lock:focus-visible { outline: 3px solid var(--gold-600); outline-offset: -4px; }
 .plan-lock__chip {
   background: var(--teal-ink);
   color: var(--white);
@@ -2203,6 +2203,84 @@ a.gift-bar__btn { text-decoration: none; }
   .plan-invite, .plan-invite__box { transition: none; }
   .plan-invite__box { transform: none; }
 }
+
+/* ---------------------------------------------------------------
+   "ידעני והחלום הגדול" נמכר בנפרד (js/dream-lock.js, אברהם 22.12): הטריילר בראש הכרטיסייה, מנעול על פרקים 2-15,
+   וכרטיס הזמנה אחרי פרק 1 (וגם בחלון), בצבעי הלילה של הסיפור.
+--------------------------------------------------------------- */
+.niche__trailer { margin: 0 auto 1.5rem; width: min(100%, 300px); }
+.niche__trailer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  background: #0b1030;
+  box-shadow: 0 22px 44px -24px rgba(10, 14, 44, 0.8);
+}
+.niche__trailer-caption { margin-top: 0.6rem; text-align: center; font-weight: 700; color: var(--teal-ink); }
+.dream-lock__chip { background: #131b45; }
+.dream-sale {
+  background: radial-gradient(130% 100% at 100% 0%, #3d4aa8 0%, #131b45 60%, #0b1030 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.25rem 1.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 22px 44px -24px rgba(10, 14, 44, 0.8);
+}
+.dream-sale__img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold-300); }
+.dream-sale__eyebrow { color: var(--gold-300); font-weight: 700; font-size: 0.98rem; }
+.dream-sale__title { margin: 0; font-size: 1.45rem; line-height: 1.3; color: var(--white); }
+.dream-sale__text { margin: 0; max-width: 34rem; line-height: 1.7; color: #e6e9ff; }
+.dream-sale__list { list-style: none; margin: 0.15rem 0 0.3rem; padding: 0; display: grid; gap: 0.3rem; color: #e6e9ff; }
+.dream-sale__list li::before { content: "✓"; color: var(--gold-300); font-weight: 700; margin-inline-end: 0.45em; }
+.dream-sale__price { margin: 0; min-height: 1.4em; font-size: 0.98rem; color: #e6e9ff; }
+.dream-sale__have, .dream-sale__later {
+  background: none;
+  border: 0;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--gold-300);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.dream-sale__later { color: #e6e9ff; font-weight: 400; }
+.dream-sale__have:focus-visible, .dream-sale__later:focus-visible, .dream-sale__go:focus-visible, .dream-sale__enter:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 3px;
+}
+.dream-sale__form { display: grid; gap: 0.5rem; width: min(100%, 20rem); }
+.dream-sale__form[hidden] { display: none; }
+.dream-sale__label { font-weight: 700; }
+.dream-sale__input {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border: 2px solid #8f9be0;
+  text-align: center;
+  color: var(--ink);
+  background: var(--white);
+}
+.dream-sale__input[aria-invalid="true"] { border-color: var(--gold-300); }
+.dream-sale__enter { background: var(--white); color: #131b45; border: 0; }
+.dream-sale__msg { margin: 0; min-height: 1.4em; color: #ffe7a6; line-height: 1.5; }
+.dream-sale--open {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  background: #131b45;
+  color: var(--white);
+  font-weight: 700;
+  text-align: center;
+}
+.dream-invite .dream-invite__box { max-height: calc(100vh - 2.5rem); max-height: calc(100dvh - 2.5rem); overflow-y: auto; gap: 0.55rem; }
 
 /* דף המכירה: שתי התוכניות זו לצד זו (offer.html) */
 .offer-plans { max-width: 880px; margin: -2.5rem auto 0; padding: 0 1.25rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); position: relative; z-index: 2; }
