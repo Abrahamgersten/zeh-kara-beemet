@@ -6,7 +6,7 @@
    ?paytest=<key> on a page = a test payment on Sumit's test terminal (test cards, no money), for Roni and Avraham only. */
 
 export const PAY_FN = "https://nuadpewhrhpdgznbbqbs.supabase.co/functions/v1/sumit-pay";
-export const PAY_LIVE = { plan: false, dream: false };
+export const PAY_LIVE = { plan: true, dream: false }; // plan on 22.12 (Avraham: "כן" to card signup); dream still manual
 
 // Texts that change on the subscription page once paying is by card (the old texts promise a WhatsApp message).
 export const PLAN_CARD_TEXT = {
