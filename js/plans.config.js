@@ -18,8 +18,7 @@ window.ZKB_PLANS = {
     moreText: "כדי להאזין לפרק הזה ולכל הפרקים באתר, אפשר להצטרף למנוי. כל ההקלטות פתוחות לכם, מתי שרוצים וכמה שרוצים.",
     price: "השבועיים הראשונים עולים {first} ₪. אחריהם {price} ₪ לחודש לכל המשפחה, ואפשר לבטל בכל עת באתר.",
     button: "להצטרפות, שבועיים בשקל",
-    anchor: "#plans",
-    en: { endText: "You can now join the subscription: every recording on the site is open to you.", moreText: "To hear this episode and every episode on the site, you can join the subscription.", button: "Join the subscription" },
+    anchor: "#plans", // Hebrew only: the English site keeps its phone window until en/offer.html can take payment
   },
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.

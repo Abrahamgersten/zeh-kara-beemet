@@ -203,6 +203,14 @@
     abSent[k] = true;
     rpc("ab_event", { p_test: test, p_variant: variant, p_event: event, p_slug: slug || null, p_visitor: visitor() }).catch(() => {});
   }
+  const LEAD_LEFT = "zkb_lead_left"; // English site only (leadOffer)
+  function leadLeft() {
+    try {
+      return !!localStorage.getItem(LEAD_LEFT);
+    } catch (e) {
+      return false;
+    }
+  }
   // the episode starts (js/app.js plays the invitation first when this browser is "a")
   function go(o) {
     ab("gift", giftArm, "start", o.slug);
@@ -697,6 +705,7 @@
   function ended(o) {
     if (!on) return;
     ab("gift", giftArm, "finish", o.slug);
+    if (EN && leadLeft()) return;
     const open = () => {
       if (on && (!root || root.hidden)) offer(o, state(), true);
     };
@@ -714,6 +723,88 @@
   /* ---------- the subscription: join it now (Avraham 22.12: "את כל החלונות הקופצים שמזמינים להשאיר פרטים צריך
      להפוך לממש יכולת להזמין"). Until 22.12 this window asked for a phone "for when it opens" (guest_lead). Now the button
      opens the sales page at the plan card; c = which window, for the Sunday report. Texts: js/plans.config.js (join). ---------- */
+  // The English site keeps the old window that takes a phone number: en/offer.html has no working checkout yet
+  // (CHECKOUT_URL is empty), so a join button there would lead to a dead form (22.12).
+  function leadOffer(o, s, atEnd) {
+    track("offer", o.slug);
+    if (atEnd) ab("gift", giftArm, "popup", o.slug);
+    const t = s.today ? titleOf(s.today) : "";
+    const hint = atEnd ? "" : s.reason === "day"
+      ? `${L(`היום כבר בחרתם פרק${t ? `: "${esc(t)}"` : ""}. אפשר לשמוע אותו שוב כמה שרוצים, ומחר לבחור פרק חדש.`, `You already picked an episode today${t ? `: "${esc(t)}"` : ""}. You can listen to it again as many times as you like, and pick a new one tomorrow.`)}`
+      : L("השבוע כבר האזנתם לשני פרקים. בשבוע הבא אפשר לבחור שוב.", "You've already heard two episodes this week. You can pick again next week.");
+    // at the end of the gift episode: Avraham's own wording (2026-11-17), and the phone field is there at once
+    const head = atEnd
+      ? `<h2 class="share-sheet__title" id="gift-title">${L(`נהניתם מהסיפור? דמיינו שבכל יום מחכה לכם סיפור חדש!`, `Enjoyed the story? Imagine a new story waiting for you every day!`)}</h2>
+      <p class="gift-sheet__text">${L(`אנחנו עובדים על אפשרות להצטרף למנוי מיוחד, שבמסגרתו תקבלו בכל יום סיפור חדש ממדור אחר: סיפורי צדיקים, סיפורי פרשת השבוע, סיפורי הרפתקאות ועוד מגוון סיפורים מרתקים עם מסרים לחיים.`, `We're working on a special subscription that brings you a new story every day, from a different section each time: stories of tzaddikim, stories of the weekly parsha, adventure stories and many more fascinating stories with lessons for life.`)}</p>
+      <p class="gift-sheet__text">${L(`<strong>רוצים להיות הראשונים לקבל את המנוי כשהוא ייפתח?</strong><br>השאירו פרטים. אנחנו נעדכן אתכם ברגע שהאפשרות תהיה זמינה!`, `<strong>Want to be the first to get the subscription when it opens?</strong><br>Leave your details. We'll let you know the moment it's available!`)}</p>`
+      : `<h2 class="share-sheet__title" id="gift-title">${L(`רוצים להאזין גם לפרק הזה?`, `Want to hear this episode too?`)}</h2>
+      <p class="gift-sheet__text">${L(`כדי להאזין לפרק הזה ולכל הפרקים באתר, עומדת להיפתח <strong>תוכנית מנויים</strong>.`, `To hear this episode and every episode on the site, a <strong>subscription plan</strong> is about to open.`)}</p>
+      <p class="gift-sheet__text">${L(`<strong>רוצים שנפנה אליכם כשהיא תהיה זמינה לציבור?</strong>`, `<strong>Would you like us to let you know when it opens to the public?</strong>`)}</p>`;
+    show(`
+      ${head}
+      <div class="share-sheet__actions gift-sheet__ask"${atEnd ? " hidden" : ""}>
+        <button class="btn btn--primary share-sheet__primary" type="button" data-gift-want${atEnd ? "" : " data-gift-first"}>${L(`כן, עדכנו אותי`, `Yes, let me know`)}</button>
+        <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Not now`)}</button>
+      </div>
+      <form class="gift-sheet__form"${atEnd ? "" : " hidden"} novalidate>
+        <label class="gift-sheet__label" for="gift-phone">${L(`מספר הטלפון שלכם`, `Your phone number`)}</label>
+        <input class="gift-sheet__input" id="gift-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="${L(`050-1234567`, `(555) 123-4567`)}" aria-describedby="gift-phone-note">
+        <p class="share-sheet__note gift-sheet__note" id="gift-phone-note" role="status" aria-live="polite"></p>
+        <div class="share-sheet__actions">
+          <button class="btn btn--primary share-sheet__primary" type="submit"${atEnd ? " data-gift-first" : ""}>${atEnd ? L(`עדכנו אותי`, `Let me know`) : L(`שמירה`, `Save`)}</button>
+          <button class="share-sheet__link" type="button" data-gift-close>${atEnd ? L(`לא עכשיו`, `Not now`) : L(`ביטול`, `Cancel`)}</button>
+        </div>
+      </form>
+      ${hint ? `<p class="gift-sheet__hint">${hint}</p>` : ""}`);
+    pendingGroup = true; // closed without a phone number: the group is offered next (groupInvite)
+    const form = card.querySelector(".gift-sheet__form");
+    const input = card.querySelector("#gift-phone");
+    const note = card.querySelector(".gift-sheet__note");
+    card.querySelector("[data-gift-want]").addEventListener("click", () => {
+      card.querySelector(".gift-sheet__ask").hidden = true;
+      form.hidden = false;
+      input.focus();
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = input.value.replace(/[^0-9+]/g, "");
+      if (!/^\+?[0-9]{9,15}$/.test(phone)) {
+        note.textContent = L("נראה שחסרות ספרות במספר. בדקו ונסו שוב.", "It looks like some digits are missing. Please check and try again.");
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      const submit = form.querySelector("[type='submit']");
+      submit.disabled = true;
+      note.textContent = L("שומרים…", "Saving…");
+      rpc("guest_lead", { p_phone: phone, p_slug: o.slug, p_visitor: visitor() })
+        .then((r) => {
+          if (!r || !r.ok) throw new Error("lead");
+          ab("gift", giftArm, "lead", null); // the step the A/B is judged by, from either window
+          try {
+            localStorage.setItem(LEAD_LEFT, "1");
+          } catch (err) {
+            // private browsing
+          }
+          if (PIXEL_ID && typeof window.fbq === "function") window.fbq("track", "Lead");
+          show(`
+            <h2 class="share-sheet__title" id="gift-title">${L(`תודה! רשמנו 🎧`, `Thank you! Got it 🎧`)}</h2>
+            <p class="gift-sheet__text">${L(`נעדכן אתכם ברגע שתוכנית המנויים תיפתח.`, `We'll let you know as soon as the subscription plan opens.`)}</p>
+            <p class="gift-sheet__text">${L(`ובינתיים, רוצים לקבל סיפור פעמיים בשבוע, בחינם? הצטרפו לקבוצת הוואטסאפ שלנו.`, `In the meantime, want a story every week, for free? Join our WhatsApp group.`)}</p>
+            <div class="share-sheet__actions">${groupLink(true)}<button class="share-sheet__link" type="button" data-gift-close>${L(`סגירה`, `Close`)}</button></div>`);
+          {
+            groupSeen();
+            wireGroup();
+          }
+        })
+        .catch(() => {
+          submit.disabled = false;
+          note.textContent = L("לא הצלחנו לשמור. בדקו את החיבור לאינטרנט ונסו שוב.", "We couldn't save it. Please check your internet connection and try again.");
+        });
+    });
+  }
+
   function joinBlock(c, kind) {
     const P = window.ZKB_PLANS || {};
     const J = P.join || {};
@@ -729,6 +820,7 @@
       </div>`;
   }
   function offer(o, s, atEnd) {
+    if (EN) return leadOffer(o, s, atEnd);
     track("offer", o.slug);
     if (atEnd) ab("gift", giftArm, "popup", o.slug);
     const t = s.today ? titleOf(s.today) : "";
