@@ -1,9 +1,9 @@
 // הדוגמה של משחק המשימות בדף המכירה (offer.html, #game). לא שומרת כלום ולא פונה לשרת.
-// מתחילה ב-95 נקודות, כדי ששלושה סימונים של 5 יגיעו ל-110 ויפתחו את החוברת, כמו במשחק האמיתי.
+// מתחילה ב-150 נקודות, כדי ששלושה סימונים של 5 יגיעו ל-165 ויפתחו את החוברת, כמו במשחק האמיתי (165 מ-22.12, מיגרציה 0044).
 (function () {
   const board = document.getElementById("offer-game-board");
   if (!board) return;
-  const START = 95, GOAL = 110, STEP = 5;
+  const START = 150, GOAL = 165, STEP = 5;
   const tasks = Array.from(board.querySelectorAll(".offer-game__task"));
   const points = document.getElementById("offer-game-points");
   const fill = document.getElementById("offer-game-fill");

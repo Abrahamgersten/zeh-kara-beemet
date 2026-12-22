@@ -97,11 +97,23 @@
       const session = await getSession();
       if (!session) { if (!linkError) revealPage(); return; }
       statusEl.textContent = "בודקים את המנוי שלכם...";
+      // דפי הניהול (admin.html, campaigns.html, menahelim.html, bots.html, inbox.html) ודף הביטול שולחים לכאן כשאין התחברות, ומבקשים לחזור אליהם אחריה.
+      // קישור ההתחברות במייל נפתח לרוב בלשונית חדשה, ושם sessionStorage ריק. לכן cancel.html שומר את היעד גם ב-localStorage, לשעה.
+      let back = null;
+      try {
+        back = sessionStorage.getItem("zkb_after_login");
+        const saved = JSON.parse(localStorage.getItem("zkb_after_login_ts") || "null");
+        if (!back && saved && Date.now() - saved.t < 3600 * 1000) back = saved.page;
+      } catch (e) {}
+      if (back === "cancel.html") {
+        // גם מי שהמנוי שלו כבר לא פעיל מגיע לדף הביטול: שם כתוב לו מה המצב ואיך פונים אלינו.
+        try { sessionStorage.removeItem("zkb_after_login"); localStorage.removeItem("zkb_after_login_ts"); } catch (e) {}
+        window.location.replace("cancel.html");
+        return;
+      }
       const row = await fetchEntitlement();
       if (isEntitled(row)) {
-        // דפי הניהול (admin.html, campaigns.html, menahelim.html, bots.html, inbox.html) שולחים לכאן כשאין התחברות, ומבקשים לחזור אליהם אחריה.
-        let back = null;
-        try { back = sessionStorage.getItem("zkb_after_login"); sessionStorage.removeItem("zkb_after_login"); } catch (e) {}
+        try { sessionStorage.removeItem("zkb_after_login"); localStorage.removeItem("zkb_after_login_ts"); } catch (e) {}
         window.location.replace(["campaigns.html", "admin.html", "menahelim.html", "bots.html", "inbox.html"].includes(back) ? back : INDEX_URL);
       } else {
         statusEl.textContent = "לא מצאנו מנוי פעיל עבור " + (row ? row.email : session.user.email) + ". אם שילמת עם כתובת אחרת, כתבו לנו ונתקן.";

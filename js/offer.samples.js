@@ -1,7 +1,7 @@
 "use strict";
 /* הדוגמאות בדף המכירה (offer.html): הקלטה אחת מכל מדור. אברהם, 10.12.2026: "אפשרות לשמוע דוגמא אחת מכל מדור".
    seconds: כמה שניות מתנגנות כטעימה (0 = ההקלטה כולה). image: תמונה מוקטנת ב-assets/images/offer/.
-   להחלפת דוגמה: מחליפים כאן את הכותרת, התמונה וההקלטה. fan: אילו תמונות מופיעות במניפה שבראש הדף. */
+   להחלפת דוגמה: מחליפים כאן את הכותרת, התמונה וההקלטה. 22.12, אברהם: נפלאות הבריאה = "משהו יותר מלאחרונה ומרתק" (הבונה החכם הוחלף בדרקון הקומודו). fan: אילו תמונות מופיעות במניפה שבראש הדף. */
 window.ZKB_OFFER_SAMPLES = [
   {
     "slug": "kol-nidrei-drunkard",
@@ -26,13 +26,13 @@ window.ZKB_OFFER_SAMPLES = [
     "about": "טעימה מהסיפור אי היהלומים"
   },
   {
-    "slug": "wise-builder",
+    "slug": "komodo-dragon",
     "section": "נפלאות הבריאה",
     "icon": "🦋",
     "color": "#4caf6d",
-    "title": "הבונה החכם",
-    "image": "assets/images/offer/wise-builder.webp",
-    "audio": "assets/audio/wise-builder-sfx8.mp3",
+    "title": "האם יש היום דרקונים?",
+    "image": "assets/images/offer/komodo-dragon.webp",
+    "audio": "assets/audio/komodo-dragon-sfx4.mp3",
     "seconds": 75,
     "about": "סיור קולי בעולם הטבע"
   },
@@ -103,4 +103,4 @@ window.ZKB_OFFER_SAMPLES = [
     "about": "בדיחות לכל המשפחה"
   }
 ];
-window.ZKB_OFFER_FAN = ["how-magic-tricks-work", "wise-builder", "kol-nidrei-drunkard", "diamond-island-ch01", "parasha-bereishit"];
+window.ZKB_OFFER_FAN = ["how-magic-tricks-work", "komodo-dragon", "kol-nidrei-drunkard", "diamond-island-ch01", "parasha-bereishit"];

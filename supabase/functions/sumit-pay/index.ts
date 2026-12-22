@@ -7,6 +7,8 @@
 //        the browser comes back from Sumit with OG-PaymentID; the payment is checked with Sumit, then access opens
 //   POST/GET ?action=ipn&product=..&order=..                                  -> Sumit's server call after a payment
 //        (same as confirm; covers a customer who closed the page before returning)
+//   POST {action:"status"|"cancel", token, reason?}                          -> the signed-in subscriber's own subscription
+//        cancel.html (22.12): stops the monthly card charge in Sumit; the site stays open until the paid period ends
 //
 // Live vs test: an order is charged on the real Sumit account only when its product is listed in SUMIT_LIVE.
 // test_key (= SUMIT_TEST_KEY) sends it to the Sumit test organization instead (test cards, no money).
@@ -69,7 +71,7 @@ async function select(table: string, query: string) {
 
 async function catalog(product: string, plan: string) {
   const rows = await select("pay_catalog", `product=eq.${encodeURIComponent(product)}&plan=eq.${encodeURIComponent(plan)}&select=*`);
-  return rows[0] as { item_name: string; amount: number; monthly: number | null } | undefined;
+  return rows[0] as { item_name: string; amount: number; monthly: number | null; first_days: number | null } | undefined;
 }
 
 function clean(v: unknown, max = 120) {
@@ -87,6 +89,9 @@ async function start(b: any) {
   let order: number, plan: string, customer: Record<string, unknown>, back: string;
   if (product === "plan") {
     plan = clean(b.plan, 10);
+    // one plan since 22.12 (Avraham: 34 ₪ a month); the consent box under the form is required (migration 0045)
+    if (plan !== "full") return json({ ok: false, reason: "plan" }, 400);
+    if (b.consent !== true) return json({ ok: false, reason: "consent" });
     const r = await rpc("pay_new_plan_request", {
       p_phone: clean(b.phone, 30), p_email: clean(b.email, 190), p_plan: plan,
       p_visitor: b.visitor ? clean(b.visitor, 40) : null, p_source: b.c ? clean(b.c, 40) : null, p_test: test,
@@ -110,6 +115,13 @@ async function start(b: any) {
   }
   const item = await catalog(product, plan);
   if (!item) return json({ ok: false, reason: "plan" }, 400);
+  if (product === "plan") {
+    // what the buyer agreed to, kept with the order: the proof of consent is on the business (Consumer Protection Law 13א(ה))
+    await rpc("pay_note_consent", {
+      p_request: order,
+      p_terms: `${item.amount} ₪ ל-${item.first_days ?? 14} הימים הראשונים, ואחריהם ${item.monthly} ₪ בכל חודש, עד ביטול`,
+    });
+  }
 
   const ext = `${product}-${order}`;
   const query = `p=${product}&o=${order}`;
@@ -133,6 +145,70 @@ async function start(b: any) {
     return json({ ok: false, reason: "provider" });
   }
   return json({ ok: true, url, order });
+}
+
+// ---------- status / cancel: the signed-in subscriber's own subscription (cancel.html) ----------
+async function rest(method: string, table: string, query: string, body: unknown) {
+  const r = await fetch(`${SB_URL}/rest/v1/${table}${query ? "?" + query : ""}`, {
+    method,
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`${table}: ${r.status} ${(await r.text()).slice(0, 300)}`);
+}
+
+async function mySubscription(token: unknown) {
+  const t = String(token ?? "");
+  if (!t) return null;
+  const u = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${t}` } });
+  if (!u.ok) return null;
+  const email = String((await u.json())?.email || "").trim().toLowerCase();
+  if (!email) return null;
+  const rows = await select("subscribers", `email=eq.${encodeURIComponent(email)}&select=*`);
+  return { email, s: rows[0] as any };
+}
+
+function describe(email: string, s: any) {
+  const active = !!s && s.plan_status === "active" && (!s.current_period_end || new Date(s.current_period_end) > new Date());
+  return {
+    ok: true, email, active,
+    until: s?.current_period_end ?? null, // null + active = access given by hand, without charges
+    card: !!(s && s.provider === "sumit" && s.provider_subscription_id),
+    cancelled: !!s?.cancel_requested_at,
+  };
+}
+
+async function status(b: any) {
+  const me = await mySubscription(b.token);
+  if (!me) return { ok: false, reason: "login" };
+  return describe(me.email, me.s);
+}
+
+async function cancel(b: any) {
+  const me = await mySubscription(b.token);
+  if (!me) return { ok: false, reason: "login" };
+  const { email, s } = me;
+  const d = describe(email, s);
+  if (!d.active) return { ...d, ok: false, reason: "none" };
+  if (d.cancelled) return { ...d, already: true };
+  const reason = clean(b.reason, 500) || null;
+  let stopped = false, error: string | null = null;
+  if (d.card) {
+    const reqs = await select("plan_requests", `email=eq.${encodeURIComponent(email)}&sumit_recurring_id=eq.${Number(s.provider_subscription_id)}&select=is_test&limit=1`);
+    const test = !!reqs[0]?.is_test;
+    const r = await sumit("/billing/recurring/cancel/", {
+      Customer: { ID: Number(s.provider_customer_id) }, RecurringCustomerItemID: Number(s.provider_subscription_id),
+    }, test);
+    if (r.Status === 0) stopped = true;
+    else error = "recurring/cancel: " + (r.UserErrorMessage || r.TechnicalErrorDetails || r.Status);
+  }
+  const now = new Date().toISOString();
+  await rest("PATCH", "subscribers", `email=eq.${encodeURIComponent(email)}`, {
+    cancel_requested_at: now, cancel_reason: reason, updated_at: now, ...(stopped ? { provider_subscription_id: null } : {}),
+  });
+  // Avraham hears of every cancellation (daily_plan/leads.py); one that Sumit did not stop he stops by hand within 3 business days
+  await rest("POST", "plan_cancellations", "", { email, until: s.current_period_end, had_card: d.card, card_stopped: stopped, error, reason });
+  return { ...d, cancelled: true, stopped, card: d.card };
 }
 
 // ---------- confirm: check the payment with Sumit and open access ----------
@@ -228,6 +304,8 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     if (b.action === "start") return await start(b);
     if (b.action === "confirm") return json(await confirm(b.product, Number(b.order), Number(b.payment)));
+    if (b.action === "status") return json(await status(b));
+    if (b.action === "cancel") return json(await cancel(b));
     return json({ ok: false, reason: "action" }, 400);
   } catch (e) {
     console.error(e);

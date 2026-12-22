@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ביטול מנוי - זה קרה באמת</title>
+<meta name="theme-color" content="#0f8793">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .auth-page { min-height: calc(100dvh - 68px); }
+  .cancel-card { text-align: start; }
+  .cancel-card .auth-card__title { text-align: center; }
+  .cancel-card__lead { margin: 0.6rem 0 1.2rem; line-height: 1.7; }
+  .cancel-card__box { border-radius: 16px; background: var(--gold-100); padding: 1rem 1.1rem; margin: 0 0 1.2rem; line-height: 1.7; }
+  .cancel-card__box p { margin: 0 0 0.5rem; }
+  .cancel-card__box p:last-child { margin: 0; }
+  .cancel-card__email { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+  .cancel-card__actions { display: grid; gap: 0.75rem; margin-top: 1rem; }
+  .cancel-card__actions .btn { width: 100%; justify-content: center; }
+  .cancel-card__label { display: block; font-weight: 700; margin: 0.4rem 0 0.4rem; }
+  .cancel-card textarea { width: 100%; min-height: 5.5rem; font: inherit; padding: 0.7em 0.8em; border-radius: 12px; border: 2px solid var(--ink-soft); resize: vertical; background: #fff; }
+  .cancel-card textarea:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+  .cancel-card__ways { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(0, 0, 0, 0.08); line-height: 1.7; }
+  .cancel-card__ways h2 { font-size: 1.1rem; color: var(--teal-ink); margin: 0 0 0.4rem; }
+  .cancel-card__ways ul { margin: 0; padding-inline-start: 1.2em; }
+  .cancel-card [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- ביטול מנוי (רוני, 22.12.2026, אברהם: "כפתור לביטול המנוי... שהביטול עוצר את החיובים הבאים, אבל מאפשר להמשיך להשתמש
+     במנוי עד סוף התקופה שכבר שולמה"). חוק הגנת הצרכן: עסקה שנעשתה באתר מבטלים גם באתר, והקישור לכאן נמצא בתחתית העמוד הראשי.
+     השרת: supabase/functions/sumit-pay (action status / cancel). אברהם מקבל הודעה על כל ביטול (רוני המתכנת/Tools/daily_plan/leads.py). -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand">
+      <img class="brand__mark" src="icons/brand-mark.png" alt="" width="40" height="40">
+      <span class="brand__name">זה קרה באמת</span>
+    </a>
+  </div>
+</header>
+
+<main class="auth-page">
+  <div class="auth-card cancel-card">
+    <h1 class="auth-card__title">ביטול המנוי</h1>
+    <p class="cancel-card__lead">אפשר לבטל בכל עת. מהרגע שמבטלים לא יורד מכם עוד כסף, והאתר נשאר פתוח לכם עד סוף התקופה ששילמתם.</p>
+
+    <div id="cancel-state" aria-live="polite"><p>בודקים את המנוי שלכם...</p></div>
+
+    <!-- not signed in -->
+    <div id="cancel-login" hidden>
+      <p>כדי לבטל כאן, היכנסו עם כתובת המייל שאיתה נרשמתם למנוי.</p>
+      <div class="cancel-card__actions"><a class="btn btn--primary" href="login.html" id="cancel-login-btn">כניסה עם המייל</a></div>
+    </div>
+
+    <!-- signed in, active subscription -->
+    <form id="cancel-form" hidden novalidate>
+      <label class="cancel-card__label" for="cancel-reason">מה היה חסר לכם? (לא חובה)</label>
+      <textarea id="cancel-reason" maxlength="500" placeholder="נשמח לשמוע, כדי שנוכל להשתפר"></textarea>
+      <div class="cancel-card__actions">
+        <button type="submit" class="btn btn--primary" id="cancel-go">ביטול המנוי</button>
+        <a class="btn btn--outline" href="index.html">חזרה לאתר, בלי לבטל</a>
+      </div>
+    </form>
+
+    <!-- the second step: are you sure -->
+    <div id="cancel-sure" hidden>
+      <p><strong>לבטל את המנוי?</strong> <span id="cancel-sure-text"></span></p>
+      <div class="cancel-card__actions">
+        <button type="button" class="btn btn--primary" id="cancel-yes">כן, לבטל את המנוי</button>
+        <button type="button" class="btn btn--outline" id="cancel-no">לא, להשאיר את המנוי</button>
+      </div>
+    </div>
+
+    <p id="cancel-status" class="auth-card__status" role="status" aria-live="polite"></p>
+
+    <div class="cancel-card__ways">
+      <h2>עוד דרכים לבטל</h2>
+      <ul>
+        <li>בטלפון או בוואטסאפ: <a href="tel:+972559186168" dir="ltr">055-918-6168</a></li>
+        <li>במייל: <a href="mailto:abrahamgersten@gmail.com" dir="ltr">abrahamgersten@gmail.com</a></li>
+      </ul>
+      <p>בפנייה בטלפון, בוואטסאפ או במייל, כתבו את כתובת המייל שאיתה נרשמתם. <a href="about.html#subscription">פרטי המנוי והעסק</a></p>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  import { isSupabaseConfigured, getSession, signOut } from "./js/auth.js";
+  import { subscriptionStatus, cancelSubscription } from "./js/pay.js";
+
+  const $ = (id) => document.getElementById(id);
+  const show = (id, on = true) => { $(id).hidden = !on; };
+  let token = "";
+  let info = null;
+
+  function dateHe(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function state(...parts) {
+    const box = $("cancel-state");
+    box.textContent = "";
+    const div = document.createElement("div");
+    div.className = "cancel-card__box";
+    for (const t of parts.filter(Boolean)) {
+      const p = document.createElement("p");
+      if (Array.isArray(t)) p.append(...t); else p.textContent = t;
+      div.append(p);
+    }
+    box.append(div);
+  }
+  function email(e) {
+    const s = document.createElement("span");
+    s.className = "cancel-card__email";
+    s.textContent = e;
+    return s;
+  }
+
+  function render(r) {
+    info = r;
+    show("cancel-form", false);
+    show("cancel-sure", false);
+    if (!r.active) {
+      state(["לא מצאנו מנוי פעיל עם המייל ", email(r.email), "."], "אם נרשמתם עם מייל אחר, צאו מהחשבון והיכנסו עם המייל ההוא, או פנו אלינו באחת הדרכים למטה.");
+      const out = document.createElement("button");
+      out.type = "button";
+      out.className = "btn btn--outline";
+      out.textContent = "יציאה מהחשבון";
+      out.addEventListener("click", async () => {
+        out.disabled = true;
+        try { await signOut(); } catch (e) {}
+        try { sessionStorage.setItem("zkb_after_login", "cancel.html"); localStorage.setItem("zkb_after_login_ts", JSON.stringify({ page: "cancel.html", t: Date.now() })); } catch (e) {}
+        location.href = "login.html";
+      });
+      const row = document.createElement("div");
+      row.className = "cancel-card__actions";
+      row.append(out);
+      $("cancel-state").append(row);
+      return;
+    }
+    if (r.cancelled) {
+      state("המנוי שלכם כבר בוטל, ולא יורד מכם עוד כסף.", r.until ? "האתר פתוח לכם עד " + dateHe(r.until) + "." : "");
+      return;
+    }
+    if (!r.until) {
+      // access given by hand, with no charge: nothing to stop, but the request still reaches Avraham
+      state(["המנוי של ", email(r.email), " ניתן לכם בלי חיוב חודשי, ולכן לא יורד מכם כסף."], "אם בכל זאת תרצו לסיים אותו, אפשר לבטל כאן.");
+    } else {
+      state(["המנוי של ", email(r.email), " פתוח עד " + dateHe(r.until) + "."],
+        r.card ? "אחרי התאריך הזה המנוי מתחדש בכל חודש בכרטיס האשראי, עד שמבטלים." : "");
+    }
+    show("cancel-form");
+  }
+
+  (async function init() {
+    if (!isSupabaseConfigured()) { state("הביטול באתר לא זמין כרגע. אפשר לבטל באחת הדרכים למטה."); return; }
+    const session = await getSession();
+    if (!session) {
+      $("cancel-state").textContent = "";
+      show("cancel-login");
+      $("cancel-login-btn").addEventListener("click", () => { try { sessionStorage.setItem("zkb_after_login", "cancel.html"); localStorage.setItem("zkb_after_login_ts", JSON.stringify({ page: "cancel.html", t: Date.now() })); } catch (e) {} });
+      return;
+    }
+    token = session.access_token;
+    let r = null;
+    try { r = await subscriptionStatus(token); } catch (e) { r = null; }
+    if (!r || !r.ok) { state("לא הצלחנו לבדוק את המנוי, כנראה בגלל החיבור לאינטרנט. נסו שוב בעוד רגע, או בטלו באחת הדרכים למטה."); return; }
+    render(r);
+  })();
+
+  $("cancel-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    $("cancel-sure-text").textContent = info && info.until
+      ? "החיוב החודשי ייעצר, והאתר יישאר פתוח לכם עד " + dateHe(info.until) + "."
+      : "המנוי ייסגר. לא יורד מכם כסף גם עכשיו.";
+    show("cancel-form", false);
+    show("cancel-sure");
+    $("cancel-yes").focus();
+  });
+  $("cancel-no").addEventListener("click", () => { show("cancel-sure", false); show("cancel-form"); $("cancel-go").focus(); });
+  $("cancel-yes").addEventListener("click", async () => {
+    const btn = $("cancel-yes");
+    btn.disabled = true;
+    $("cancel-status").textContent = "מבטלים...";
+    let r = null;
+    try { r = await cancelSubscription(token, $("cancel-reason").value.trim()); } catch (e) { r = null; }
+    btn.disabled = false;
+    if (!r || !r.ok) {
+      $("cancel-status").textContent = "הביטול לא נשלח, כנראה בגלל החיבור לאינטרנט. נסו שוב, או בטלו באחת הדרכים למטה.";
+      return;
+    }
+    $("cancel-status").textContent = "";
+    show("cancel-sure", false);
+    state("המנוי בוטל. לא יורד מכם עוד כסף.", r.until ? "האתר נשאר פתוח לכם עד " + dateHe(r.until) + ". תודה שהייתם איתנו." : "תודה שהייתם איתנו.");
+  });
+</script>
+</body>
+</html>

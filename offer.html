@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הצטרפות למנוי - זה קרה באמת</title>
-<meta name="description" content="הצטרפו למנוי זה קרה באמת - שתי תוכניות: פרק חדש כל יום ב-26 ₪ לחודש, או כל התכנים ב-29 ₪ לחודש. השבועיים הראשונים ב-1 ₪. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.">
+<meta name="description" content="מנוי אחד לכל המשפחה: פרק חדש ובדיחה חדשה בכל יום, וכל ההקלטות של זה קרה באמת פתוחות. 34 ₪ לחודש, השבועיים הראשונים ב-1 ₪. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.">
 <meta name="theme-color" content="#0f8793">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -67,7 +67,7 @@
       <h1 class="offer-hero__title"><span class="kin"><span>סיפור חדש</span></span> <span class="kin"><span>לפני השינה,</span></span> <span class="kin kin--mark"><span>בכל ערב</span></span></h1>
       <p class="offer-hero__sub">הילדים שוכבים במיטה, עוצמים עיניים ומקשיבים. סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד, מוקלטים לילדים. רק שמע: בלי מסכים ובלי פרסומות.</p>
       <div class="offer-hero__actions">
-        <a class="btn btn--primary" href="#plans">לבחירת תוכנית, שבועיים בשקל</a>
+        <a class="btn btn--primary" href="#plans">להצטרפות, שבועיים בשקל</a>
         <a class="btn offer-hero__listen" href="#samples">לשמוע דוגמה מכל מדור</a>
       </div>
       <div class="offer-fan" id="offer-fan" aria-hidden="true"></div>
@@ -86,17 +86,98 @@
     </svg>
   </div>
 
-  <section class="offer-stats" aria-label="במספרים" data-reveal>
+  <section class="offer-stats offer-stats--two" aria-label="במספרים" data-reveal>
     <div class="offer-stat"><strong><span data-count="150">150</span>+</strong><span>הקלטות באתר</span></div>
-    <div class="offer-stat"><strong><span data-count="34">34</span></strong><span>פרקים בסיפורים בהמשכים</span></div>
-    <div class="offer-stat"><strong><span data-count="6">6</span></strong><span>ימים בשבוע מגיע פרק חדש</span></div>
-    <div class="offer-stat"><strong><span data-count="2900">2,900</span>+</strong><span>חברים בקבוצות הסיפורים</span></div>
+    <div class="offer-stat"><strong><span data-count="4">4</span></strong><span>סיפורים בהמשכים, פרק אחרי פרק</span></div>
   </section>
 
-  <!-- משחק המשימות המשפחתי (js/points.js באתר עצמו). הדוגמה כאן: js/offer.game.js. המשימות, 110 הנקודות והחוברות
+  <section class="offer-plans offer-plans--one" id="plans" aria-label="המנוי" data-reveal>
+    <article class="offer-plan offer-plan--main" id="plan-full">
+      <span class="offer-plan__flag">הכול פתוח</span>
+      <h2 class="offer-plan__name">מנוי אחד לכל המשפחה</h2>
+      <p class="offer-plan__for">פרק חדש בכל ערב, וכל ההקלטות פתוחות לכם, מתי שרוצים וכמה שרוצים.</p>
+      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="full">34</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
+      <p class="offer-plan__first">השבועיים הראשונים: <span data-price="first">1</span> ₪</p>
+      <!-- אברהם 22.12: "תציין וגם תציג את זה מבחינה ויזואלית שזה עולה כמו מנת פלאפל ופחית". הציורים כאן ב-SVG, בלי טקסט. -->
+      <figure class="offer-falafel">
+        <div class="offer-falafel__eq" aria-hidden="true">
+          <span class="offer-falafel__item offer-falafel__item--pita">
+          <svg viewBox="0 -4 84 100" width="84" height="100" focusable="false">
+            <ellipse class="ff-shadow" cx="42" cy="90" rx="26" ry="4"/>
+            <g transform="rotate(-9 42 56)">
+              <path d="M17 33 q4 -10 10 -4 q4 -10 10 -4 q5 -10 10 -4 q5 -10 10 -4 q5 -9 10 -2 l0 10 l-50 0 z" fill="#63b04c"/>
+              <circle cx="29" cy="25" r="9" fill="#94592a"/><circle cx="45" cy="20" r="10" fill="#9e612e"/><circle cx="58" cy="27" r="8.5" fill="#8f5527"/>
+              <circle cx="26.5" cy="22" r="2.6" fill="#c48a52"/><circle cx="42" cy="16.5" r="3" fill="#c98f57"/><circle cx="55.5" cy="24" r="2.4" fill="#c48a52"/>
+              <circle cx="32" cy="28" r="1.3" fill="#6f4019"/><circle cx="49" cy="24" r="1.4" fill="#6f4019"/><circle cx="61" cy="30" r="1.2" fill="#6f4019"/>
+              <path d="M21 20 q6 5 12 0 t12 0 t12 0 t10 1" fill="none" stroke="#fff6e2" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="37" cy="31" r="4" fill="#e4553e"/><circle cx="53" cy="32" r="3.6" fill="#e4553e"/>
+              <ellipse cx="42" cy="34" rx="26" ry="5" fill="#e2ad62"/>
+              <path d="M16 34 L16 66 Q16 86 42 86 Q68 86 68 66 L68 34 Q42 42 16 34 z" fill="#f3d08f" stroke="#c88f48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M24 50 q4 -2 8 0 M40 60 q4 -2 8 0 M28 72 q4 -2 8 0 M52 46 q4 -2 8 0" fill="none" stroke="#e0b06d" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+          </span>
+          <span class="offer-falafel__op">+</span>
+          <span class="offer-falafel__item offer-falafel__item--can">
+          <svg viewBox="0 0 56 80" width="56" height="80" focusable="false">
+            <ellipse class="ff-shadow" cx="28" cy="75" rx="21" ry="3.5"/>
+            <ellipse cx="28" cy="68" rx="20" ry="5" fill="#b9c2c7"/>
+            <rect x="8" y="12" width="40" height="56" rx="5" fill="#1f8d97"/>
+            <path d="M8 36 q10 -7 20 0 t20 0 v11 q-10 -7 -20 0 t-20 0 z" fill="#ffc46b"/>
+            <rect x="13" y="16" width="4.5" height="48" rx="2.2" fill="#fff" opacity="0.32"/>
+            <ellipse cx="28" cy="12" rx="20" ry="5" fill="#d5dbdf" stroke="#9fa9ae" stroke-width="1.5"/>
+            <rect x="23" y="7.5" width="10" height="5" rx="2.5" fill="#a7b1b6"/>
+          </svg>
+          </span>
+          <span class="offer-falafel__op">=</span>
+          <span class="offer-falafel__sum"><span data-price="full">34</span> ₪</span>
+        </div>
+        <figcaption class="offer-falafel__text"><strong>זה כמו מנת פלאפל ופחית שתייה.</strong> אבל במקום ארוחה אחת, מקבלים חודש שלם של סיפורים לכל המשפחה.</figcaption>
+      </figure>
+      <ul class="offer-plan__list">
+        <li>פרק חדש ובדיחה חדשה בכל יום, מיום ראשון עד יום שישי, בקבוצת הוואטסאפ של המנויים.</li>
+        <li>כל המדורים באתר פתוחים לכם: יותר מ-150 הקלטות, ותוכן חדש נוסף באופן קבוע.</li>
+        <li>ארבעה סיפורים בהמשכים, 34 פרקים, כמו "אי היהלומים" ו"המפה המופלאה".</li>
+        <li>כל הבדיחות, ו"מצא את ההבדלים" עם דפי צביעה להדפסה.</li>
+        <li>"נגן ברצף": כמה פרקים אחד אחרי השני, בלי לגעת בטלפון.</li>
+        <li>בונוס: משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
+        <li>גם באנגלית, וחלק מהתכנים גם בצרפתית.</li>
+      </ul>
+      <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">אני רוצה להצטרף</button>
+      <p class="offer-plan__aside">את "ידעני והחלום הגדול" רוכשים בנפרד. הטריילר והפרק הראשון שלו פתוחים לכם.</p>
+    </article>
+  </section>
+
+  <p class="offer-terms" data-reveal>השבועיים הראשונים עולים <span data-price="first">1</span> ₪. אחריהם המנוי מתחדש מעצמו בכל חודש ב-<span data-price="full">34</span> ₪, עד שמבטלים. המנוי הוא לכל המשפחה, ואפשר לבטל בכל עת באתר.</p>
+
+  <section class="offer-join" id="join" data-reveal>
+    <div class="offer-join__card">
+      <h2 class="offer-join__title">הצטרפות</h2>
+      <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
+      <form id="offer-form" class="offer-form" novalidate>
+        <input type="hidden" name="plan" value="full">
+        <label for="offer-phone" class="auth-card__label">מספר הטלפון שלכם בוואטסאפ</label>
+        <input id="offer-phone" name="phone" type="tel" inputmode="tel" required placeholder="050-0000000" class="auth-card__input" autocomplete="tel" dir="ltr">
+        <label for="offer-email" class="auth-card__label">כתובת המייל שאיתה תיכנסו לאתר</label>
+        <input id="offer-email" name="email" type="email" required placeholder="you@example.com" class="auth-card__input" autocomplete="email" dir="ltr">
+        <!-- ההסכמה לחידוש החודשי נשמרת עם ההזמנה (sumit-pay, pay_note_consent, מיגרציה 0045): חוק הגנת הצרכן 13א -->
+        <label class="offer-join__consent"><input type="checkbox" id="offer-consent" name="consent" required aria-describedby="offer-status"> <span>אנחנו מאשרים שאחרי השבועיים הראשונים המנוי מתחדש מעצמו בכל חודש ב-<span data-price="full">34</span> ₪, עד שנבטל אותו. אפשר לבטל בכל עת באתר.</span></label>
+        <button type="submit" class="btn btn--primary offer-form__cta">שלחו לי את פרטי ההצטרפות</button>
+        <p id="offer-status" class="auth-card__status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="offer-join__calm">בשלב הזה עדיין לא משלמים כלום.</p>
+      <ol class="offer-join__steps">
+        <li>אתם שולחים את הפרטים.</li>
+        <li>אנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</li>
+        <li>אחרי התשלום האתר נפתח לכם במייל שמסרתם.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- משחק המשימות המשפחתי (js/points.js באתר עצמו). הדוגמה כאן: js/offer.game.js. המשימות, 165 הנקודות והחוברות
        הן אלה של המשחק האמיתי (supabase/migrations/0005, 0031): משנים שם, משנים גם כאן. -->
   <section class="offer-game" id="game" aria-labelledby="game-title" data-reveal>
-    <p class="offer-game__eyebrow">משחק משפחתי, כלול בשתי התוכניות</p>
+    <p class="offer-game__eyebrow">בונוס במנוי: משחק משפחתי</p>
     <h2 id="game-title">גם המשימות בבית הופכות למשחק</h2>
     <p class="offer-game__lead">אתם בוחרים שלוש משימות שחשובות לכם, הילדים מסמנים בכל יום את מה שעשו, וכל המשפחה אוספת נקודות יחד לקראת פרס.</p>
 
@@ -109,7 +190,7 @@
           <li><button type="button" class="offer-game__task" aria-pressed="false"><span class="offer-game__check" aria-hidden="true">✓</span><span aria-hidden="true">🦷</span><span class="offer-game__label">צחצחתי שיניים</span><span class="offer-game__plus">+5</span></button></li>
         </ul>
         <div class="offer-game__progress">
-          <p class="offer-game__count">הנקודות שלכם: <strong id="offer-game-points">95</strong> מתוך 110</p>
+          <p class="offer-game__count">הנקודות שלכם: <strong id="offer-game-points">150</strong> מתוך 165</p>
           <div class="offer-game__track" aria-hidden="true"><div class="offer-game__fill" id="offer-game-fill"></div></div>
         </div>
         <div class="offer-game__prize">
@@ -140,119 +221,30 @@
     </div>
   </section>
 
-  <section class="offer-plans" id="plans" aria-label="התוכניות" data-reveal>
-    <article class="offer-plan" id="plan-daily">
-      <h2 class="offer-plan__name">פרק חדש כל יום</h2>
-      <p class="offer-plan__for">למשפחה שרוצה סיפור אחד חדש שמחכה לה בכל ערב.</p>
-      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="daily">26</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
-      <p class="offer-plan__first">השבועיים הראשונים: <span data-price="first">1</span> ₪</p>
-      <ul class="offer-plan__list">
-        <li>פרק חדש מגיע אליכם בכל יום, מיום ראשון עד יום שישי, בקבוצת וואטסאפ של המנויים.</li>
-        <li>יחד עם הפרק מגיעה לקבוצה גם בדיחה חדשה בכל יום.</li>
-        <li>בכל יום הפרק ממדור אחר: סיפורי צדיקים, נפלאות הבריאה, פרשת השבוע ועוד.</li>
-        <li>באתר פתוחים לכם כל הפרקים שיצאו בשבועיים האחרונים, לשמיעה חוזרת.</li>
-        <li>יוצא פחות משקל אחד לפרק.</li>
-        <li>כל הבדיחות באתר פתוחות לכם.</li>
-        <li>משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
-        <li class="offer-plan__no">הסיפורים בהמשכים לא כלולים בתוכנית הזו.</li>
-      </ul>
-      <button class="btn btn--outline offer-plan__cta" type="button" data-choose="daily">אני רוצה פרק חדש כל יום</button>
-    </article>
-
-    <article class="offer-plan offer-plan--main" id="plan-full">
-      <span class="offer-plan__flag">הכול פתוח</span>
-      <h2 class="offer-plan__name">המנוי המלא</h2>
-      <p class="offer-plan__for">למשפחה שרוצה לבחור בעצמה מה לשמוע, מתי שרוצים וכמה שרוצים.</p>
-      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="full">29</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
-      <p class="offer-plan__first">השבועיים הראשונים: <span data-price="first">1</span> ₪</p>
-      <ul class="offer-plan__list">
-        <li>כל המדורים באתר פתוחים לכם, בלי הגבלה: יותר מ-150 הקלטות, ותוכן חדש נוסף באופן קבוע.</li>
-        <li>גם אתם מקבלים פרק חדש ובדיחה חדשה בכל יום בקבוצת הוואטסאפ של המנויים.</li>
-        <li>ארבעה סיפורים בהמשכים, 34 פרקים, כמו "אי היהלומים" ו"המפה המופלאה".</li>
-        <li>את "ידעני והחלום הגדול" רוכשים בנפרד. הטריילר והפרק הראשון שלו פתוחים לכם.</li>
-        <li>כל הבדיחות, ו"מצא את ההבדלים" עם דפי צביעה להדפסה.</li>
-        <li>"נגן ברצף": כמה פרקים אחד אחרי השני, בלי לגעת בטלפון.</li>
-        <li>משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
-        <li>גם באנגלית, וחלק מהתכנים גם בצרפתית.</li>
-      </ul>
-      <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">אני רוצה את המנוי המלא</button>
-    </article>
-  </section>
-
-  <p class="offer-terms" data-reveal>בשתי התוכניות: השבועיים הראשונים עולים <span data-price="first">1</span> ₪, המנוי הוא לכל המשפחה, ואפשר לבטל בכל עת.</p>
-
-  <section class="offer-compare" aria-labelledby="compare-title" data-reveal>
-    <h2 id="compare-title">מה ההבדל, בקצרה</h2>
-    <table>
-      <thead>
-        <tr><th scope="col">מה מקבלים</th><th scope="col">פרק חדש כל יום</th><th scope="col">המנוי המלא</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">פרק חדש בכל יום בקבוצת הוואטסאפ של המנויים</th><td>כן</td><td>כן</td></tr>
-        <tr><th scope="row">בדיחה חדשה בכל יום בקבוצת המנויים</th><td>כן</td><td>כן</td></tr>
-        <tr><th scope="row">כל הבדיחות באתר</th><td>כן</td><td>כן</td></tr>
-        <tr><th scope="row">משחק המשימות המשפחתי והפרסים</th><td>כן</td><td>כן</td></tr>
-        <tr><th scope="row">הפרקים באתר</th><td>של השבועיים האחרונים</td><td>כולם, יותר מ-150</td></tr>
-        <tr><th scope="row">הסיפורים בהמשכים, 34 פרקים</th><td>לא</td><td>כן</td></tr>
-        <tr><th scope="row">"ידעני והחלום הגדול", שנמכר בנפרד</th><td>הפרק הראשון</td><td>הפרק הראשון</td></tr>
-        <tr><th scope="row">המחיר לחודש, אחרי השבועיים הראשונים</th><td><span data-price="daily">26</span> ₪</td><td><span data-price="full">29</span> ₪</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="offer-join" id="join" data-reveal>
-    <div class="offer-join__card">
-      <h2 class="offer-join__title">הצטרפות</h2>
-      <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
-      <form id="offer-form" class="offer-form" novalidate>
-        <fieldset class="offer-join__choice">
-          <legend>איזו תוכנית בחרתם?</legend>
-          <label class="offer-join__option"><input type="radio" name="plan" value="daily"> <span>פרק חדש כל יום: <span data-price="daily">26</span> ₪ לחודש</span></label>
-          <label class="offer-join__option"><input type="radio" name="plan" value="full" checked> <span>המנוי המלא: <span data-price="full">29</span> ₪ לחודש</span></label>
-        </fieldset>
-        <label for="offer-phone" class="auth-card__label">מספר הטלפון שלכם בוואטסאפ</label>
-        <input id="offer-phone" name="phone" type="tel" inputmode="tel" required placeholder="050-0000000" class="auth-card__input" autocomplete="tel" dir="ltr">
-        <label for="offer-email" class="auth-card__label">כתובת המייל שאיתה תיכנסו לאתר</label>
-        <input id="offer-email" name="email" type="email" required placeholder="you@example.com" class="auth-card__input" autocomplete="email" dir="ltr">
-        <button type="submit" class="btn btn--primary offer-form__cta">שלחו לי את פרטי ההצטרפות</button>
-        <p id="offer-status" class="auth-card__status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="offer-join__calm">בשלב הזה עדיין לא משלמים כלום.</p>
-      <ol class="offer-join__steps">
-        <li>אתם שולחים את הפרטים.</li>
-        <li>אנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</li>
-        <li>אחרי התשלום האתר נפתח לכם במייל שמסרתם.</li>
-      </ol>
-    </div>
-  </section>
-
   <section class="offer-faq" aria-labelledby="faq-title" data-reveal>
     <h2 id="faq-title">שאלות ששואלים אותנו</h2>
     <details>
-      <summary>מה ההבדל בין שתי התוכניות?</summary>
-      <p>בתוכנית "פרק חדש כל יום" אנחנו בוחרים בשבילכם פרק אחד ליום ושולחים אותו לקבוצת המנויים, ובאתר פתוחים הפרקים של השבועיים האחרונים וכל הבדיחות. במנוי המלא כל האתר פתוח, ואתם בוחרים בעצמכם מה לשמוע, כולל הסיפורים בהמשכים. רק את "ידעני והחלום הגדול" רוכשים בנפרד, והפרק הראשון שלו פתוח לכולם. גם הפרק היומי מגיע אליכם באותה קבוצה.</p>
-    </details>
-    <details>
-      <summary>מה ההבדל בין המנוי לבין קבוצת הסיפורים החינמית?</summary>
-      <p>בקבוצה החינמית מגיע סיפור פעמיים בשבוע. במנוי מגיעים פרק חדש ובדיחה חדשה בכל יום, מיום ראשון עד יום שישי, והאתר נפתח לכם לפי התוכנית שבחרתם.</p>
+      <summary>מה מקבלים במנוי?</summary>
+      <p>פרק חדש ובדיחה חדשה בכל יום, מיום ראשון עד יום שישי, בקבוצת הוואטסאפ של המנויים. וגם כל האתר פתוח לכם: יותר מ-150 הקלטות בכל המדורים, ארבעה סיפורים בהמשכים, כל הבדיחות ומשחק המשימות. רק את "ידעני והחלום הגדול" רוכשים בנפרד. קבוצת הסיפורים החינמית ממשיכה כרגיל, עם סיפור פעמיים בשבוע.</p>
     </details>
     <details>
       <summary>איך מאזינים?</summary>
-      <p>הפרק היומי והבדיחה היומית מגיעים כקובצי שמע לקבוצת הוואטסאפ של המנויים, ומאזינים להם ישר מהטלפון. באתר מאזינים מכל טלפון או מחשב, בלי להתקין שום דבר.</p>
+      <p>הפרק היומי והבדיחה מגיעים כקובצי שמע לקבוצת הוואטסאפ של המנויים, ומאזינים להם ישר מהטלפון. באתר מאזינים מכל טלפון או מחשב, בלי להתקין שום דבר. נכנסים עם כתובת המייל שמסרתם, בלי סיסמה: האתר שולח למייל קישור כניסה.</p>
     </details>
     <details>
-      <summary>האם זה מנוי שמתחדש?</summary>
-      <p>כן. השבועיים הראשונים עולים <span data-price="first">1</span> ₪, ואחריהם המנוי מתחדש בכל חודש במחיר של התוכנית שבחרתם, עד שמבטלים. אפשר לבטל בכל עת.</p>
+      <summary>כמה זה עולה אחרי השבועיים הראשונים?</summary>
+      <p>השבועיים הראשונים עולים <span data-price="first">1</span> ₪. אחריהם המנוי מתחדש מעצמו בכל חודש ב-<span data-price="full">34</span> ₪ לכל המשפחה, עד שמבטלים.</p>
     </details>
     <details>
-      <summary>מה קורה לפרק אחרי שבועיים, בתוכנית "פרק חדש כל יום"?</summary>
-      <p>הוא נסגר באתר, ופרקים חדשים נפתחים במקומו. בכל רגע פתוחים לכם באתר הפרקים של 14 הימים האחרונים.</p>
-    </details>
-    <details>
-      <summary>איך נכנסים לאתר אחרי שהצטרפנו?</summary>
-      <p>נכנסים עם כתובת המייל שמסרתם כאן. אין צורך בסיסמה: האתר שולח למייל קישור כניסה.</p>
+      <summary>איך מבטלים?</summary>
+      <p>בכל עת, באתר: בתחתית העמוד הראשי יש קישור "ביטול מנוי". אפשר גם בטלפון או בוואטסאפ, <a href="tel:+972559186168" dir="ltr">055-918-6168</a>, או במייל. מהרגע שביטלתם לא יורד מכם עוד כסף, והאתר נשאר פתוח עד סוף התקופה ששילמתם. <a href="cancel.html">כל הדרכים לביטול</a></p>
     </details>
   </section>
+
+  <div class="offer-endcta" data-reveal>
+    <p>השבועיים הראשונים ב-<span data-price="first">1</span> ₪, ואפשר לבטל בכל עת.</p>
+    <button class="btn btn--primary" type="button" data-choose="full">אני רוצה להצטרף</button>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -261,6 +253,10 @@
       <img class="brand__mark" src="icons/brand-mark.png" alt="" width="40" height="40">
       <span>זה קרה באמת</span>
     </div>
+    <nav class="site-footer__links" aria-label="קישורים">
+      <a href="cancel.html">ביטול מנוי</a>
+      <a href="about.html">פרטי העסק</a>
+    </nav>
   </div>
 </footer>
 
@@ -281,7 +277,7 @@
     const join = document.getElementById("join");
     join.querySelector(".offer-join__sub").textContent = PLAN_CARD_TEXT.sub;
     join.querySelector(".offer-form__cta").textContent = PLAN_CARD_TEXT.cta;
-    join.querySelector(".offer-join__calm").textContent = PLAN_CARD_TEXT.calm;
+    join.querySelector(".offer-join__calm").textContent = PLAN_CARD_TEXT.calm.replace("{price}", window.ZKB_PLANS.full.price);
     join.querySelectorAll(".offer-join__steps li").forEach((li, i) => { if (PLAN_CARD_TEXT.steps[i]) li.textContent = PLAN_CARD_TEXT.steps[i]; });
     if (new URLSearchParams(location.search).has("cancelled")) {
       document.getElementById("offer-status").textContent = "התשלום לא הושלם, ולא חויבתם. אפשר לנסות שוב.";
@@ -378,7 +374,7 @@
         <p class="offer-sample__section"><span aria-hidden="true">${x.icon}</span> ${x.section}</p>
         <h3 class="offer-sample__title">${x.title}</h3>
         <p class="offer-sample__about">${x.about}</p>
-        <p class="offer-sample__done" hidden>זו הייתה טעימה מהפרק. הפרק המלא מחכה לכם במנוי. <a href="#plans">לבחירת תוכנית</a></p>
+        <p class="offer-sample__done" hidden>זו הייתה טעימה מהפרק. הפרק המלא מחכה לכם במנוי. <a href="#plans">להצטרפות</a></p>
       </div>
     </article>`).join("");
   const fan = document.getElementById("offer-fan");
@@ -472,6 +468,13 @@
   ["offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
 
   const form = document.getElementById("offer-form");
+  document.getElementById("offer-consent").addEventListener("change", (e) => {
+    if (!e.target.checked) return;
+    e.target.closest(".offer-join__consent").classList.remove("is-error");
+    e.target.removeAttribute("aria-invalid");
+    const st = document.getElementById("offer-status");
+    if (st.textContent.includes("החידוש החודשי")) st.textContent = "";
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("offer-status");
@@ -488,6 +491,14 @@
       document.getElementById("offer-email").focus();
       return;
     }
+    const consent = document.getElementById("offer-consent");
+    if (!consent.checked) {
+      statusEl.textContent = "כדי להמשיך, סמנו את התיבה שמאשרת את החידוש החודשי.";
+      consent.closest(".offer-join__consent").classList.add("is-error");
+      consent.setAttribute("aria-invalid", "true");
+      consent.focus();
+      return;
+    }
     if (CHECKOUT_URL[plan]) {
       window.location.href = CHECKOUT_URL[plan] + "?email=" + encodeURIComponent(email);
       return;
@@ -498,7 +509,7 @@
       statusEl.textContent = "פותחים את דף התשלום...";
       let res = null;
       try {
-        res = await startPayment("plan", { plan, phone, email, c: channel || "", visitor: visitor || "" });
+        res = await startPayment("plan", { plan, phone, email, consent: true, c: channel || "", visitor: visitor || "" });
       } catch (err) {
         res = null;
       }
@@ -520,7 +531,8 @@
       }
       if (r !== "closed") {
         statusEl.textContent =
-          r === "phone" ? "מספר הטלפון לא התקבל. בדקו אותו ושלחו שוב."
+          r === "consent" ? "כדי להמשיך, סמנו את התיבה שמאשרת את החידוש החודשי."
+          : r === "phone" ? "מספר הטלפון לא התקבל. בדקו אותו ושלחו שוב."
           : r === "email" ? "כתובת המייל לא התקבלה. בדקו אותה ושלחו שוב."
           : "דף התשלום לא נפתח, כנראה בגלל החיבור לאינטרנט. נסו שוב בעוד רגע.";
         return;

@@ -12,7 +12,8 @@ export const PAY_LIVE = { plan: false, dream: false };
 export const PLAN_CARD_TEXT = {
   sub: "משאירים טלפון ומייל, ומשלמים בכרטיס אשראי בדף תשלום מאובטח.",
   cta: "להמשך לתשלום",
-  calm: "השבועיים הראשונים עולים 1 ₪. אחריהם המנוי מתחדש בכל חודש במחיר של התוכנית שבחרתם, ואפשר לבטל בכל עת.",
+  // {price} = ZKB_PLANS.full.price (offer.html fills it in)
+  calm: "השבועיים הראשונים עולים 1 ₪. אחריהם המנוי מתחדש מעצמו בכל חודש ב-{price} ₪, עד שמבטלים. אפשר לבטל בכל עת באתר.",
   steps: [
     "אתם ממלאים טלפון ומייל.",
     "משלמים 1 ₪ בכרטיס אשראי, בדף תשלום מאובטח. הקבלה נשלחת למייל.",
@@ -53,4 +54,13 @@ export function startPayment(product, fields) {
 
 export function confirmPayment(product, order, payment) {
   return call({ action: "confirm", product, order, payment });
+}
+
+// The signed-in subscriber's own subscription (cancel.html, 22.12). token = the site session's access_token.
+export function subscriptionStatus(token) {
+  return call({ action: "status", token });
+}
+
+export function cancelSubscription(token, reason) {
+  return call({ action: "cancel", token, reason: reason || "" });
 }

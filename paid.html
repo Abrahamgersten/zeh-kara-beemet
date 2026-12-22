@@ -107,12 +107,13 @@
       $("paid-small").hidden = false;
       return;
     }
-    const planName = r.plan === "daily" ? "פרק חדש כל יום" : "המנוי המלא";
+    // one plan since 22.12; "daily" only for an order made before that
+    const planName = r.plan === "daily" ? "המנוי \"פרק חדש כל יום\"" : "המנוי";
     lines(
-      `המנוי "${planName}" פתוח לכם עכשיו.`,
+      `${planName} פתוח לכם עכשיו.`,
       ["נכנסים לאתר עם המייל ששילמתם בו: ", span("paid-card__phone", r.email || "")],
       r.permanent ? "יש לכם כבר מנוי קבוע, ולכן לא נקבע חיוב חודשי." : r.monthly
-        ? `השבועיים הראשונים עלו 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, ואפשר לבטל בכל עת.`
+        ? `השבועיים הראשונים עלו 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, עד שמבטלים. אפשר לבטל בכל עת באתר, בקישור "ביטול מנוי" שבתחתית העמוד הראשי.`
         : "",
     );
     action("כניסה לאתר", "login.html?paid=1");

@@ -116,13 +116,13 @@
       <form id="grant-form" class="admin-form-row">
         <input type="email" id="grant-email" placeholder="email@example.com" required autocomplete="off">
         <select id="grant-plan" aria-label="תוכנית">
-          <option value="full">המנוי המלא (29 ₪)</option>
-          <option value="daily">פרק חדש כל יום (26 ₪)</option>
+          <option value="full">המנוי (34 ₪)</option>
+          <option value="daily">פרק חדש כל יום (תוכנית ישנה, לא נמכרת מ-22.12)</option>
         </select>
         <button type="submit" class="btn btn--primary" data-grant-type="permanent">הענק גישה לצמיתות</button>
         <button type="submit" class="btn btn--outline" data-grant-type="trial">הענק גישת נסיון לחודש</button>
       </form>
-      <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (שבועיים ראשונים ב-1 ₪, ואז 26 ₪ או 29 ₪ לחודש לפי התוכנית). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע. כדי להעביר מנוי מתוכנית לתוכנית, מעניקים לו שוב גישה עם התוכנית החדשה.</p>
+      <p class="admin-page__sub" style="margin:0.4em 0 0">גישת נסיון פגה אוטומטית אחרי חודש - בהתחברות הבאה שלהם הם יופנו לדף ההצטרפות הרגיל (שבועיים ראשונים ב-1 ₪, ואז 34 ₪ לחודש. מ-22.12 יש תוכנית אחת). ניתן להעניק "לצמיתות" בכל שלב כדי להפוך נסיון לקבוע. כדי להעביר מנוי מתוכנית לתוכנית, מעניקים לו שוב גישה עם התוכנית החדשה.</p>
       <p class="admin-page__sub" style="margin:0.4em 0 0"><a href="offer.html?preview=1" target="_blank" rel="noopener">לצפייה בדף המכירה</a> · <a href="index.html?plan=daily" target="_blank" rel="noopener">לצפייה באתר כמו מנוי "פרק חדש כל יום"</a></p>
       <p class="admin-page__sub" id="daily-subscribers" style="margin:0.4em 0 0"></p>
       <p id="grant-status" class="admin-status" role="status" aria-live="polite"></p>
@@ -329,7 +329,7 @@
       const email = document.getElementById("grant-email").value.trim();
       const statusEl = document.getElementById("grant-status");
       const plan = document.getElementById("grant-plan").value;
-      const planName = plan === "daily" ? "פרק חדש כל יום" : "המנוי המלא";
+      const planName = plan === "daily" ? "פרק חדש כל יום" : "המנוי";
       statusEl.textContent = "מעניק גישה...";
       const { error } = grantType === "trial"
         ? await supabase.rpc("admin_grant_trial_subscriber", { target_email: email, months: 1, target_plan: plan })
@@ -356,7 +356,7 @@
     else if (!data.length) host.textContent = "עדיין אין בקשות.";
     else {
       host.innerHTML = `<table class="admin-table"><thead><tr><th>מתי</th><th>תוכנית</th><th>טלפון</th><th>מייל</th><th></th></tr></thead><tbody>${data
-        .map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" })}</td><td>${r.plan === "daily" ? "פרק חדש כל יום (26 ₪)" : "המנוי המלא (29 ₪)"}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.email)}</td><td><button type="button" class="btn btn--outline" data-fill-email="${esc(r.email)}" data-fill-plan="${r.plan}">למלא בהענקת גישה</button></td></tr>`)
+        .map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" })}</td><td>${r.plan === "daily" ? "פרק חדש כל יום (26 ₪, ישן)" : "המנוי (34 ₪)"}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.email)}</td><td><button type="button" class="btn btn--outline" data-fill-email="${esc(r.email)}" data-fill-plan="${r.plan}">למלא בהענקת גישה</button></td></tr>`)
         .join("")}</tbody></table>`;
     }
     const subs = await supabase.rpc("admin_list_subscribers");

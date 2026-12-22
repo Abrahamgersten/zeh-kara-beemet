@@ -2,10 +2,13 @@
 /* The two subscription plans (Avraham, 2026-12-09). Prices and what each plan opens are written here only:
    offer.html (the sales page), js/plan.js (the site of a "new episode every day" subscriber) and admin.html read them. */
 // 2026-12-16, Avraham: "במנוי החודשי אני רוצה להעלות מחירים ל-26 ול-29" (were 22 and 26).
+// 2026-12-22, Avraham: one plan only, "אני רוצה שתעלה את המחירים ל-34 שקל למנוי חודשי". The sales page sells only "full";
+// "daily" is no longer sold (nobody paid for it); it stays here for js/plan.js and admin.html, in case one is ever opened by hand.
 window.ZKB_PLANS = {
-  firstMonth: 1, // ₪, both plans
-  daily: { price: 26, days: 14 }, // a new episode every day in the subscribers' WhatsApp group + the last two weeks on the site
-  full: { price: 29 }, // everything
+  firstMonth: 1, // ₪, the first two weeks
+  daily: { price: 26, days: 14, sold: false }, // a new episode every day in the subscribers' WhatsApp group + the last two weeks on the site
+  full: { price: 34 }, // everything: the daily episode and joke in the subscribers' group + the whole site
+  // the price next to "a falafel portion and a can" on the sales page (Avraham 22.12: "תציין וגם תציג את זה מבחינה ויזואלית")
   offerUrl: "offer.html",
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
