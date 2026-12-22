@@ -10,6 +10,17 @@ window.ZKB_PLANS = {
   full: { price: 34 }, // everything: the daily episode and joke in the subscribers' group + the whole site
   // the price next to "a falafel portion and a can" on the sales page (Avraham 22.12: "תציין וגם תציג את זה מבחינה ויזואלית")
   offerUrl: "offer.html",
+  // The windows on the gift and status links that used to ask for a phone "for when the subscription opens" (js/guest.js,
+  // js/gift.js). Avraham 22.12: "את כל החלונות הקופצים שמזמינים להשאיר פרטים צריך להפוך לממש יכולת להזמין".
+  // The button opens the sales page at the plan card; {first} and {price} are filled in from above.
+  join: {
+    endText: "מהיום אפשר להצטרף למנוי: כל ההקלטות באתר פתוחות לכם, ובכל יום מראשון עד שישי מחכים לכם פרק חדש ובדיחה חדשה בקבוצת המנויים בוואטסאפ.",
+    moreText: "כדי להאזין לפרק הזה ולכל הפרקים באתר, אפשר להצטרף למנוי. כל ההקלטות פתוחות לכם, מתי שרוצים וכמה שרוצים.",
+    price: "השבועיים הראשונים עולים {first} ₪. אחריהם {price} ₪ לחודש לכל המשפחה, ואפשר לבטל בכל עת באתר.",
+    button: "להצטרפות, שבועיים בשקל",
+    anchor: "#plans",
+    en: { endText: "You can now join the subscription: every recording on the site is open to you.", moreText: "To hear this episode and every episode on the site, you can join the subscription.", button: "Join the subscription" },
+  },
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
   subscribersGroup: {

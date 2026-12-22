@@ -5,7 +5,7 @@
    להתנגן, ואחרי טעימה (45 שניות) נעצר ומבקש להעלות את הסיפור לסטטוס בוואטסאפ. רק אחרי שלחצו על כפתור
    השיתוף ובחרו לאן לשתף מופיע הכפתור "העליתי, ממשיכים". זה על אמון: אין דרך לראות סטטוס מדף אינטרנט.
      * פרק אחד ביום (שעון ישראל). אותו פרק אפשר לשמוע שוב באותו יום. לא יותר משניים בשבעה ימים.
-     * פרק נוסף: ההודעה על תוכנית המנויים, עם שדה טלפון (guest_lead).
+     * פרק נוסף: הזמנה להצטרף למנוי, עם כפתור לדף המכירה (מ-22.12; לפני כן שדה טלפון, guest_lead).
      * "נגן ברצף" לא מוצג. מנוי מחובר רואה את האתר כרגיל (index.html לא מפעיל את המצב הזה).
    הספירה נשמרת במכשיר (localStorage), לא בשרת. קישור המתנה האישי (?g=, js/gift.js) נשאר כמו שהיה, ושם
    הכללים בשרת. הקובץ הזה מציג את עצמו לנגן (js/app.js) באותו ממשק: window.ZkbGift.active() / play().
@@ -167,10 +167,14 @@
 
   /* A/B on the invitation to the subscription (Avraham, 2026-11-17). On the gift link half of the browsers hear his
      recorded invitation BEFORE the gift episode (a) and half AFTER it (b); js/app.js plays the recording on its player
-     and asks here which one (clip). What is measured: who leaves a phone number ("lead"). Hebrew only: the recordings
+     and asks here which one (clip). What is measured: who taps the join button ("click"; until 22.12 a phone, "lead"). Hebrew only: the recordings
      are his. ?ab=a / ?ab=b shows one of them, for looking at it. The same counter holds the other test, of the story
      pages (js/story.js): whoever arrives here with that test's letter is its "enter" step. */
-  const CLIPS = { intro: "assets/audio/invites/sub-before-1.mp3", outro: "assets/audio/invites/sub-after-1.mp3" };
+  // 22.12: the old recordings (sub-before-1, sub-after-1) asked to leave details "for when it opens", and the window now
+  // sells the subscription, so they are off. His new recording (text: רוני המתכנת/Output/הקלטה - הזמנה למנוי בסוף פרק
+  // באתר המתנה - 2026-12-22.md) goes in as outro, after the episode for everyone: in the test "after" brought 24 phones
+  // out of ~90 listeners and "before" 18. Hebrew only (EN never gets a clip).
+  const CLIPS = { intro: null, outro: null };
   const storedArm = (key) => {
     try {
       const v = localStorage.getItem(key);
@@ -198,14 +202,6 @@
     if (!LIVE || !variant || abSent[k]) return;
     abSent[k] = true;
     rpc("ab_event", { p_test: test, p_variant: variant, p_event: event, p_slug: slug || null, p_visitor: visitor() }).catch(() => {});
-  }
-  const LEAD_LEFT = "zkb_lead_left";
-  function leadLeft() {
-    try {
-      return !!localStorage.getItem(LEAD_LEFT);
-    } catch (e) {
-      return false;
-    }
   }
   // the episode starts (js/app.js plays the invitation first when this browser is "a")
   function go(o) {
@@ -697,11 +693,10 @@
   }
   // The gift episode played to its end (called by js/app.js; Avraham, 2026-11-17): the window that invites to leave
   // details for the subscription, in his wording. An episode with "check yourself": when the questions are closed.
-  // Not shown to a browser that already left a phone number.
+  // Since 22.12 it invites to join the subscription, also for whoever once left a phone number.
   function ended(o) {
     if (!on) return;
     ab("gift", giftArm, "finish", o.slug);
-    if (leadLeft()) return;
     const open = () => {
       if (on && (!root || root.hidden)) offer(o, state(), true);
     };
@@ -716,7 +711,23 @@
     audio.addEventListener("seeking", onTime);
   }
 
-  /* ---------- another episode: the subscription plan (the wording of js/gift.js, Avraham 2026-11-10) ---------- */
+  /* ---------- the subscription: join it now (Avraham 22.12: "את כל החלונות הקופצים שמזמינים להשאיר פרטים צריך
+     להפוך לממש יכולת להזמין"). Until 22.12 this window asked for a phone "for when it opens" (guest_lead). Now the button
+     opens the sales page at the plan card; c = which window, for the Sunday report. Texts: js/plans.config.js (join). ---------- */
+  function joinBlock(c, kind) {
+    const P = window.ZKB_PLANS || {};
+    const J = P.join || {};
+    const T = EN ? J.en || {} : J;
+    const text = T[kind] || (EN ? "You can join the subscription." : "אפשר להצטרף למנוי.");
+    const price = EN || !J.price ? "" : J.price.replace("{first}", P.firstMonth != null ? P.firstMonth : 1).replace("{price}", (P.full && P.full.price) || 34);
+    const href = `${P.offerUrl || "offer.html"}?c=${c}${J.anchor || ""}`;
+    return `<p class="gift-sheet__text">${esc(text)}</p>
+      ${price ? `<p class="gift-sheet__text"><strong>${esc(price)}</strong></p>` : ""}
+      <div class="share-sheet__actions">
+        <a class="btn btn--primary share-sheet__primary" href="${esc(href)}" data-gift-join data-gift-first>${esc(T.button || L("להצטרפות", "Join"))}</a>
+        <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Not now`)}</button>
+      </div>`;
+  }
   function offer(o, s, atEnd) {
     track("offer", o.slug);
     if (atEnd) ab("gift", giftArm, "popup", o.slug);
@@ -724,76 +735,18 @@
     const hint = atEnd ? "" : s.reason === "day"
       ? `${L(`היום כבר בחרתם פרק${t ? `: "${esc(t)}"` : ""}. אפשר לשמוע אותו שוב כמה שרוצים, ומחר לבחור פרק חדש.`, `You already picked an episode today${t ? `: "${esc(t)}"` : ""}. You can listen to it again as many times as you like, and pick a new one tomorrow.`)}`
       : L("השבוע כבר האזנתם לשני פרקים. בשבוע הבא אפשר לבחור שוב.", "You've already heard two episodes this week. You can pick again next week.");
-    // at the end of the gift episode: Avraham's own wording (2026-11-17), and the phone field is there at once
+    // at the end of the gift episode the title is Avraham's own wording (2026-11-17)
     const head = atEnd
-      ? `<h2 class="share-sheet__title" id="gift-title">${L(`נהניתם מהסיפור? דמיינו שבכל יום מחכה לכם סיפור חדש!`, `Enjoyed the story? Imagine a new story waiting for you every day!`)}</h2>
-      <p class="gift-sheet__text">${L(`אנחנו עובדים על אפשרות להצטרף למנוי מיוחד, שבמסגרתו תקבלו בכל יום סיפור חדש ממדור אחר: סיפורי צדיקים, סיפורי פרשת השבוע, סיפורי הרפתקאות ועוד מגוון סיפורים מרתקים עם מסרים לחיים.`, `We're working on a special subscription that brings you a new story every day, from a different section each time: stories of tzaddikim, stories of the weekly parsha, adventure stories and many more fascinating stories with lessons for life.`)}</p>
-      <p class="gift-sheet__text">${L(`<strong>רוצים להיות הראשונים לקבל את המנוי כשהוא ייפתח?</strong><br>השאירו פרטים. אנחנו נעדכן אתכם ברגע שהאפשרות תהיה זמינה!`, `<strong>Want to be the first to get the subscription when it opens?</strong><br>Leave your details. We'll let you know the moment it's available!`)}</p>`
-      : `<h2 class="share-sheet__title" id="gift-title">${L(`רוצים להאזין גם לפרק הזה?`, `Want to hear this episode too?`)}</h2>
-      <p class="gift-sheet__text">${L(`כדי להאזין לפרק הזה ולכל הפרקים באתר, עומדת להיפתח <strong>תוכנית מנויים</strong>.`, `To hear this episode and every episode on the site, a <strong>subscription plan</strong> is about to open.`)}</p>
-      <p class="gift-sheet__text">${L(`<strong>רוצים שנפנה אליכם כשהיא תהיה זמינה לציבור?</strong>`, `<strong>Would you like us to let you know when it opens to the public?</strong>`)}</p>`;
+      ? `<h2 class="share-sheet__title" id="gift-title">${L(`נהניתם מהסיפור? דמיינו שבכל יום מחכה לכם סיפור חדש!`, `Enjoyed the story? Imagine a new story waiting for you every day!`)}</h2>`
+      : `<h2 class="share-sheet__title" id="gift-title">${L(`רוצים להאזין גם לפרק הזה?`, `Want to hear this episode too?`)}</h2>`;
     show(`
       ${head}
-      <div class="share-sheet__actions gift-sheet__ask"${atEnd ? " hidden" : ""}>
-        <button class="btn btn--primary share-sheet__primary" type="button" data-gift-want${atEnd ? "" : " data-gift-first"}>${L(`כן, עדכנו אותי`, `Yes, let me know`)}</button>
-        <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Not now`)}</button>
-      </div>
-      <form class="gift-sheet__form"${atEnd ? "" : " hidden"} novalidate>
-        <label class="gift-sheet__label" for="gift-phone">${L(`מספר הטלפון שלכם`, `Your phone number`)}</label>
-        <input class="gift-sheet__input" id="gift-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="${L(`050-1234567`, `(555) 123-4567`)}" aria-describedby="gift-phone-note">
-        <p class="share-sheet__note gift-sheet__note" id="gift-phone-note" role="status" aria-live="polite"></p>
-        <div class="share-sheet__actions">
-          <button class="btn btn--primary share-sheet__primary" type="submit"${atEnd ? " data-gift-first" : ""}>${atEnd ? L(`עדכנו אותי`, `Let me know`) : L(`שמירה`, `Save`)}</button>
-          <button class="share-sheet__link" type="button" data-gift-close>${atEnd ? L(`לא עכשיו`, `Not now`) : L(`ביטול`, `Cancel`)}</button>
-        </div>
-      </form>
+      ${joinBlock(atEnd ? (STATUS ? "status-end" : "gift-end") : (STATUS ? "status-more" : "gift-more"), atEnd ? "endText" : "moreText")}
       ${hint ? `<p class="gift-sheet__hint">${hint}</p>` : ""}`);
-    pendingGroup = true; // closed without a phone number: the group is offered next (groupInvite)
-    const form = card.querySelector(".gift-sheet__form");
-    const input = card.querySelector("#gift-phone");
-    const note = card.querySelector(".gift-sheet__note");
-    card.querySelector("[data-gift-want]").addEventListener("click", () => {
-      card.querySelector(".gift-sheet__ask").hidden = true;
-      form.hidden = false;
-      input.focus();
-    });
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const phone = input.value.replace(/[^0-9+]/g, "");
-      if (!/^\+?[0-9]{9,15}$/.test(phone)) {
-        note.textContent = L("נראה שחסרות ספרות במספר. בדקו ונסו שוב.", "It looks like some digits are missing. Please check and try again.");
-        input.setAttribute("aria-invalid", "true");
-        input.focus();
-        return;
-      }
-      input.removeAttribute("aria-invalid");
-      const submit = form.querySelector("[type='submit']");
-      submit.disabled = true;
-      note.textContent = L("שומרים…", "Saving…");
-      rpc("guest_lead", { p_phone: phone, p_slug: o.slug, p_visitor: visitor() })
-        .then((r) => {
-          if (!r || !r.ok) throw new Error("lead");
-          ab("gift", giftArm, "lead", null); // the step the A/B is judged by, from either window
-          try {
-            localStorage.setItem(LEAD_LEFT, "1");
-          } catch (err) {
-            // private browsing
-          }
-          if (PIXEL_ID && typeof window.fbq === "function") window.fbq("track", "Lead");
-          show(`
-            <h2 class="share-sheet__title" id="gift-title">${L(`תודה! רשמנו 🎧`, `Thank you! Got it 🎧`)}</h2>
-            <p class="gift-sheet__text">${L(`נעדכן אתכם ברגע שתוכנית המנויים תיפתח.`, `We'll let you know as soon as the subscription plan opens.`)}</p>
-            <p class="gift-sheet__text">${L(`ובינתיים, רוצים לקבל סיפור פעמיים בשבוע, בחינם? הצטרפו לקבוצת הוואטסאפ שלנו.`, `In the meantime, want a story every week, for free? Join our WhatsApp group.`)}</p>
-            <div class="share-sheet__actions">${groupLink(true)}<button class="share-sheet__link" type="button" data-gift-close>${L(`סגירה`, `Close`)}</button></div>`);
-          {
-            groupSeen();
-            wireGroup();
-          }
-        })
-        .catch(() => {
-          submit.disabled = false;
-          note.textContent = L("לא הצלחנו לשמור. בדקו את החיבור לאינטרנט ונסו שוב.", "We couldn't save it. Please check your internet connection and try again.");
-        });
+    pendingGroup = true; // closed without joining: the group is offered next (groupInvite)
+    card.querySelector("[data-gift-join]").addEventListener("click", () => {
+      pendingGroup = false;
+      ab("gift", giftArm, "click", o.slug); // the step the A/B is judged by since 22.12 (was "lead")
     });
   }
 
@@ -865,7 +818,7 @@
     active: () => on,
     play,
     // for js/app.js: the invitation to play before ("intro") or after ("outro") the gift episode, or nothing
-    clip: (kind) => (on && giftArm === (kind === "intro" ? "a" : "b") ? CLIPS[kind] : null),
+    clip: (kind) => (on && !EN ? CLIPS[kind] || null : null),
     clipDone: (kind, slug, played) => { if (played) ab("gift", giftArm, "invite", slug); },
     ended,
     // a logged-in subscriber opened the link: the full site

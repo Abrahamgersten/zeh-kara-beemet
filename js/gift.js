@@ -217,7 +217,9 @@
     });
   }
 
-  // another episode: the subscription plan is about to open - shall we tell you? (Avraham, 2026-11-10)
+  // another episode: join the subscription (Avraham, 2026-11-10; since 22.12 the button opens the sales page instead of
+  // asking for a phone, his words: "את כל החלונות הקופצים שמזמינים להשאיר פרטים צריך להפוך לממש יכולת להזמין").
+  // Texts: js/plans.config.js (join), the same as js/guest.js.
   function offer(o, reason) {
     const why = reason || (state && state.reason);
     const today = state && state.today ? titleOf(state.today) : "";
@@ -226,58 +228,20 @@
       : why === "week"
         ? L("השבוע כבר האזנתם לשני פרקים במתנה.", "You've already heard two gift episodes this week.")
         : L("כל סטטוס שמעלים = פרק אחד לבחירה. המתנה הבאה מחכה לסטטוס הבא שלכם.", "Every status you post = one episode of your choice. Your next gift is waiting for your next status.");
+    const P = window.ZKB_PLANS || {};
+    const J = P.join || {};
+    const T = EN ? J.en || {} : J;
+    const price = EN || !J.price ? "" : J.price.replace("{first}", P.firstMonth != null ? P.firstMonth : 1).replace("{price}", (P.full && P.full.price) || 34);
+    const href = `${P.offerUrl || "offer.html"}?c=gift-token${J.anchor || ""}`;
     show(`
       <h2 class="share-sheet__title" id="gift-title">${L(`רוצים להאזין גם לפרק הזה?`, `Want to hear this episode too?`)}</h2>
-      <p class="gift-sheet__text">${L(`כדי להאזין לפרק הזה ולכל הפרקים באתר, עומדת להיפתח <strong>תוכנית מנויים</strong>.`, `To hear this episode and every episode on the site, a <strong>subscription plan</strong> is about to open.`)}</p>
-      <p class="gift-sheet__text">${L(`<strong>רוצים שנפנה אליכם כשהיא תהיה זמינה לציבור?</strong>`, `<strong>Would you like us to let you know when it opens to the public?</strong>`)}</p>
-      <div class="share-sheet__actions gift-sheet__ask">
-        <button class="btn btn--primary share-sheet__primary" type="button" data-gift-want data-gift-first>${L(`כן, עדכנו אותי`, `Yes, let me know`)}</button>
+      <p class="gift-sheet__text">${esc(T.moreText || L("אפשר להצטרף למנוי.", "You can join the subscription."))}</p>
+      ${price ? `<p class="gift-sheet__text"><strong>${esc(price)}</strong></p>` : ""}
+      <div class="share-sheet__actions">
+        <a class="btn btn--primary share-sheet__primary" href="${esc(href)}" data-gift-first>${esc(T.button || L("להצטרפות", "Join"))}</a>
         <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Not now`)}</button>
       </div>
-      <form class="gift-sheet__form" hidden novalidate>
-        <label class="gift-sheet__label" for="gift-phone">${L(`מספר הטלפון שלכם`, `Your phone number`)}</label>
-        <input class="gift-sheet__input" id="gift-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="${L(`050-1234567`, `(555) 123-4567`)}" aria-describedby="gift-phone-note">
-        <p class="share-sheet__note gift-sheet__note" id="gift-phone-note" role="status" aria-live="polite"></p>
-        <div class="share-sheet__actions">
-          <button class="btn btn--primary share-sheet__primary" type="submit"${L(`>שמירה<`, `>Save<`)}/button>
-          <button class="share-sheet__link" type="button" data-gift-close${L(`>ביטול<`, `>Cancel<`)}/button>
-        </div>
-      </form>
       <p class="gift-sheet__hint">${hint}</p>`);
-    const form = card.querySelector(".gift-sheet__form");
-    const input = card.querySelector("#gift-phone");
-    const note = card.querySelector(".gift-sheet__note");
-    card.querySelector("[data-gift-want]").addEventListener("click", () => {
-      card.querySelector(".gift-sheet__ask").hidden = true;
-      form.hidden = false;
-      input.focus();
-    });
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const phone = input.value.replace(/[^0-9+]/g, "");
-      if (!/^\+?[0-9]{9,15}$/.test(phone)) {
-        note.textContent = L("נראה שחסרות ספרות במספר. בדקו ונסו שוב.", "It looks like some digits are missing. Please check and try again.");
-        input.setAttribute("aria-invalid", "true");
-        input.focus();
-        return;
-      }
-      input.removeAttribute("aria-invalid");
-      const submit = form.querySelector("[type='submit']");
-      submit.disabled = true;
-      note.textContent = L("שומרים…", "Saving…");
-      rpc("gift_lead", { p_token: TOKEN, p_phone: phone, p_slug: o.slug })
-        .then((r) => {
-          if (!r || !r.ok) throw new Error("lead");
-          show(`
-            <h2 class="share-sheet__title" id="gift-title">${L(`תודה! רשמנו 🎧`, `Thank you! Got it 🎧`)}</h2>
-            <p class="gift-sheet__text">${L(`נעדכן אתכם ברגע שתוכנית המנויים תיפתח.`, `We'll let you know as soon as the subscription plan opens.`)}</p>
-            <div class="share-sheet__actions"><button class="btn btn--primary share-sheet__primary" type="button" data-gift-close ${L(`data-gift-first>סגירה<`, `data-gift-first>Close<`)}/button></div>`);
-        })
-        .catch(() => {
-          submit.disabled = false;
-          note.textContent = L("לא הצלחנו לשמור. בדקו את החיבור לאינטרנט ונסו שוב.", "We couldn't save it. Please check your internet connection and try again.");
-        });
-    });
   }
 
   function play(o) {
