@@ -112,7 +112,7 @@
       `המנוי "${planName}" פתוח לכם עכשיו.`,
       ["נכנסים לאתר עם המייל ששילמתם בו: ", span("paid-card__phone", r.email || "")],
       r.permanent ? "יש לכם כבר מנוי קבוע, ולכן לא נקבע חיוב חודשי." : r.monthly
-        ? `החודש הזה עלה 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, ואפשר לבטל בכל עת.`
+        ? `השבועיים הראשונים עלו 1 ₪. מ-${dateHe(r.until ? new Date(new Date(r.until).getTime() - 3 * 864e5) : "")} המנוי מתחדש ב-${r.monthly} ₪ בחודש, ואפשר לבטל בכל עת.`
         : "",
     );
     action("כניסה לאתר", "login.html?paid=1");

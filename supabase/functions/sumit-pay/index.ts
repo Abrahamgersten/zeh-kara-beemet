@@ -115,7 +115,7 @@ async function start(b: any) {
   const query = `p=${product}&o=${order}`;
   const res = await sumit("/billing/payments/beginredirect/", {
     Customer: customer,
-    Items: [{ Item: { Name: product === "plan" ? item.item_name + " - חודש ראשון" : item.item_name }, Quantity: 1, UnitPrice: Number(item.amount) }],
+    Items: [{ Item: { Name: product === "plan" ? item.item_name + " - שבועיים ראשונים" : item.item_name }, Quantity: 1, UnitPrice: Number(item.amount) }],
     VATIncluded: true,
     DocumentType: 1, // חשבונית מס קבלה
     MaximumPayments: 0, // no installments
@@ -186,7 +186,7 @@ async function confirm(product: string, orderId: number, paymentId: number) {
   if (!g?.ok) return { ok: false, reason: "grant" };
   let recurringError = "";
   if (!g.again && !g.permanent && item?.monthly) {
-    // the monthly charge, on the card that was just saved, from the day the paid month ends
+    // the monthly charge, on the card that was just saved, from the day the paid first two weeks end
     const rec = await sumit("/billing/recurring/charge/", {
       Customer: { ID: p.CustomerID },
       Items: [{
