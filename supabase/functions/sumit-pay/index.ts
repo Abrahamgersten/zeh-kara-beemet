@@ -99,7 +99,10 @@ async function start(b: any) {
     if (!r?.ok) return json(r || { ok: false });
     order = r.id;
     const email = clean(b.email, 190).toLowerCase();
-    customer = { Name: email, EmailAddress: email, Phone: clean(b.phone, 30), SearchMode: 0 };
+    // 23.12: the name opens the welcome email (daily_plan/welcome_mail.py) and goes on the receipt (migration 0046)
+    const name = clean(b.name, 60);
+    if (name) await rest("PATCH", "plan_requests", `id=eq.${order}`, { name });
+    customer = { Name: name || email, EmailAddress: email, Phone: clean(b.phone, 30), SearchMode: 0 };
     back = SITE + "offer.html";
   } else {
     plan = clean(b.plan, 10);

@@ -133,6 +133,9 @@
       <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
       <form id="offer-form" class="offer-form" novalidate>
         <input type="hidden" name="plan" value="full">
+        <!-- 23.12: the name opens the welcome email ("שלום [שם]", Avraham) and goes on the Sumit receipt -->
+        <label for="offer-name" class="auth-card__label">איך לפנות אליכם? (שם פרטי או שם המשפחה)</label>
+        <input id="offer-name" name="name" type="text" required maxlength="60" placeholder="למשל: משפחת כהן" class="auth-card__input" autocomplete="name">
         <label for="offer-phone" class="auth-card__label">מספר הטלפון שלכם בוואטסאפ</label>
         <input id="offer-phone" name="phone" type="tel" inputmode="tel" required placeholder="050-0000000" class="auth-card__input" autocomplete="tel" dir="ltr">
         <label for="offer-email" class="auth-card__label">כתובת המייל שאיתה תיכנסו לאתר</label>
@@ -311,7 +314,7 @@
       track("choose", btn.dataset.choose);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("join").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      document.getElementById("offer-phone").focus({ preventScroll: true });
+      document.getElementById("offer-name").focus({ preventScroll: true });
     });
   });
 
@@ -442,7 +445,7 @@
     e.preventDefault();
     target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
   }));
-  ["offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
+  ["offer-name", "offer-phone", "offer-email"].forEach((id) => document.getElementById(id).addEventListener("input", () => track("form", document.getElementById("offer-form").elements.plan.value), { once: true }));
 
   const form = document.getElementById("offer-form");
   document.getElementById("offer-consent").addEventListener("change", (e) => {
@@ -456,8 +459,14 @@
     e.preventDefault();
     const statusEl = document.getElementById("offer-status");
     const plan = form.elements.plan.value;
+    const name = document.getElementById("offer-name").value.trim();
     const phone = document.getElementById("offer-phone").value.trim();
     const email = document.getElementById("offer-email").value.trim();
+    if (name.length < 2) {
+      statusEl.textContent = "כתבו איך לפנות אליכם, למשל השם הפרטי או שם המשפחה.";
+      document.getElementById("offer-name").focus();
+      return;
+    }
     if (phone.replace(/[^0-9]/g, "").length < 9) {
       statusEl.textContent = "נראה שחסרות ספרות במספר הטלפון. בדקו אותו ושלחו שוב.";
       document.getElementById("offer-phone").focus();
@@ -486,7 +495,7 @@
       statusEl.textContent = "פותחים את דף התשלום...";
       let res = null;
       try {
-        res = await startPayment("plan", { plan, phone, email, consent: true, c: channel || "", visitor: visitor || "" });
+        res = await startPayment("plan", { plan, name, phone, email, consent: true, c: channel || "", visitor: visitor || "" });
       } catch (err) {
         res = null;
       }
