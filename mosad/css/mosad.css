@@ -103,6 +103,12 @@ html[data-time="night"] .ms-sky__moon { opacity: 1; transform: none; }
 .ms-fact span { color: var(--ms-ink-soft); font-weight: 600; }
 .ms-fact--word b { font-size: clamp(1.35rem, 2.4vw, 1.7rem); padding-top: 0.2em; }
 
+/* ---- the promise (Avraham 23.12): one line, in his words, between the numbers and the day ---- */
+.ms-promise { margin: -1.5rem auto 4.5rem; }
+.ms-promise__line { margin: 0; max-width: 23em; font-family: "Suez One", serif; font-size: clamp(1.45rem, 3.3vw, 2.5rem); line-height: 1.45; color: var(--ms-teal); text-wrap: balance; }
+.ms-promise__mark { color: var(--ms-ink); background: linear-gradient(transparent 64%, rgba(244, 166, 58, 0.5) 64%, rgba(244, 166, 58, 0.5) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
 /* ---- a day at school: a timeline, the clock on the start side ---- */
 .ms-h2 { margin: 0 0 0.6rem; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.2; color: var(--ms-teal); }
 .ms-sub { margin: 0 0 1.6rem; color: var(--ms-ink-soft); font-size: 1.08rem; line-height: 1.6; max-width: 40em; }
@@ -117,6 +123,7 @@ html[data-time="night"] .ms-sky__moon { opacity: 1; transform: none; }
 .ms-scene__body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.6rem; align-items: center; padding: 1.6rem; background: rgba(255, 250, 241, 0.9); border-radius: var(--ms-r); box-shadow: var(--ms-shadow); }
 .ms-scene__text h3 { margin: 0 0 0.45rem; font-size: clamp(1.35rem, 2.4vw, 1.7rem); color: var(--ms-teal); line-height: 1.25; }
 .ms-scene__text p { margin: 0; line-height: 1.7; font-size: 1.06rem; color: var(--ms-ink-soft); }
+.ms-scene__text p + p { margin-top: 0.7rem; }
 
 /* one recording to play (the lesson) */
 .ms-player { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 1.1rem; align-items: center; }
@@ -253,6 +260,8 @@ html[data-time="evening"] .ms-samples .ms-sub { color: #3b3550; }
 .ms-steps { margin: 0 0 1rem; padding-inline-start: 1.3rem; display: grid; gap: 0.45rem; line-height: 1.6; color: var(--ms-ink-soft); }
 .ms-steps b { color: var(--ms-ink); }
 .ms-done__help { font-size: 0.95rem; }
+.ms-done > p.ms-done__trial { padding: 0.75rem 0.95rem; border-radius: 12px; background: #fff3dc; color: var(--ms-ink); font-weight: 600; }
+.ms-done > p.ms-done__trial[hidden] { display: none; }
 
 /* ---- questions ---- */
 .ms-faq { margin-bottom: 4.5rem; }
@@ -290,6 +299,7 @@ html[data-time="evening"] .ms-samples .ms-sub { color: #3b3550; }
   .ms-sky__moon { width: 46px; height: 46px; box-shadow: inset -11px 4px 0 0 #fff1c4; }
   html[data-time="night"] .ms-sky__moon { opacity: 0.55; }
   .ms-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 3rem; }
+  .ms-promise { margin: -0.8rem auto 3rem; }
   .ms-scene { grid-template-columns: 1fr; gap: 0.7rem; padding-bottom: 2rem; }
   .ms-scene::before { display: none; }
   .ms-scene__clock { flex-direction: row; align-items: baseline; gap: 0.6rem; }

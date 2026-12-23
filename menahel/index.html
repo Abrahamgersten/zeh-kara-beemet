@@ -83,6 +83,17 @@
   .mn-now__btns .btn { flex: 1 1 8em; min-height: 46px; background: #fff; color: var(--teal-heading); border: 2px solid #fff; }
   .mn-now__btns .btn[hidden] { display: none; }
   .mn-now__btns .btn--ghost { background: transparent; color: #fff; }
+  /* שבועיים ניסיון לבית ספר שנרשם בעצמו בדף המכירה (mosad/, אברהם 23.12: "אחרי שבועיים אני רוצה שזה יחסם, אלא אם כן
+     מסדר תשלום. התשלום יהיה מולנו בוואטסאפ"). השרת מחזיר trial_ends בזמן הניסיון ו-ended אחריו (מיגרציה 0048). */
+  .mn-trial { display: grid; gap: 0.7rem; margin: -0.3rem 0 1rem; padding: 0.95rem 1.05rem; border: 2px solid var(--teal-300); border-radius: var(--radius-md); background: #fff; }
+  .mn-trial p { margin: 0; line-height: 1.55; }
+  .mn-trial b { color: var(--teal-heading); }
+  .mn-trial .btn { justify-self: start; min-height: 46px; }
+  .mn-trial--soon { border-color: var(--gold-300); background: #fff8e6; }
+  .mn-ended { text-align: center; padding: 1.6rem 1.2rem; }
+  .mn-ended h2 { font-size: 1.35rem; margin-bottom: 0.7em; }
+  .mn-ended p { max-width: 34em; margin-inline: auto; }
+  .mn-ended .btn { min-height: 50px; margin-top: 0.4rem; }
 </style>
 </head>
 <body>
@@ -206,6 +217,7 @@
   ]).then(function (res) {
     var s = res[0], index = res[1];
     if (!s) { fail("לא מצאנו את הדף לקישור הזה. בקשו את הקישור המלא ממי ששלח אותו."); return; }
+    if (s.ended) { renderEnded(s); return; }
     var mapOpen = res[3] && res[3].released > 0 ? res[3].released : 1;
     render(s, ((index && index.stories) || []).filter(function (st) { return allowed(st, mapOpen); }), res[2] || {});
   }).catch(function () { fail("לא הצלחנו לטעון את הדף כרגע. בדקו את החיבור לאינטרנט ונסו שוב.", true); });
@@ -218,6 +230,65 @@
     m = /^wondrous-map-ch(\d+)$/.exec(st.slug);
     if (m) return +m[1] <= mapOpen;
     return true;
+  }
+
+  // the two weeks of a school that signed up by itself on mosad/ (migration 0048). The payment is arranged with us on
+  // WhatsApp, on the business number: what people write there that the bots do not take reaches Avraham ("מענה").
+  // The prefilled words were checked against the bots' triggers (none of them, and nothing close to them).
+  var WA = "972559186168", WA_SHOWN = "055-918-6168";
+  var DAY = 86400000;
+  function hebDay(n) { // 27 -> כ"ז, 6 -> ו'
+    if (n === 15 || n === 16) return "ט\"" + (n === 15 ? "ו" : "ז");
+    var t = ["", "י", "כ", "ל"][Math.floor(n / 10)] + ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"][n % 10];
+    return t.length === 1 ? t + "'" : t.slice(0, -1) + '"' + t.slice(-1);
+  }
+  // the date in Israel as a whole day number, and as "יום רביעי, כ"ז בטבת (6.1)" (Hebrew date first, as he asked on 23.12)
+  function ilDate(ms) {
+    var p = {}, h = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", year: "numeric", month: "numeric", day: "numeric", weekday: "short" })
+      .formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    var wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    var heb = "";
+    try {
+      new Intl.DateTimeFormat("he-u-ca-hebrew", { timeZone: "Asia/Jerusalem", day: "numeric", month: "long" })
+        .formatToParts(new Date(ms)).forEach(function (x) { h[x.type] = x.value; });
+      if (+h.day && h.month) heb = hebDay(+h.day) + " ב" + h.month + " ";
+    } catch (e) { /* an old browser: the date alone */ }
+    return {
+      n: Math.round(Date.UTC(+p.year, +p.month - 1, +p.day) / DAY),
+      text: (wd === 6 ? "שבת" : "יום " + ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"][wd]) + ", " + (heb ? heb + "(" + p.day + "." + p.month + ")" : p.day + "." + p.month)
+    };
+  }
+  function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  function trialHtml(s) {
+    var last = ilDate(new Date(s.trial_ends).getTime() - 1), left = last.n - ilDate(Date.now()).n;
+    var when = left <= 0 ? "היום הוא היום האחרון של תקופת הניסיון." : left === 1 ? "מחר הוא היום האחרון של תקופת הניסיון." : left === 2 ? "נשארו עוד יומיים לתקופת הניסיון." : "נשארו עוד " + left + " ימים לתקופת הניסיון.";
+    return '<section class="mn-trial' + (left <= 3 ? " mn-trial--soon" : "") + '" aria-label="תקופת הניסיון">' +
+      "<p><b>" + when + "</b> הדף פתוח לכם בחינם עד " + esc(last.text) + ", כולל.</p>" +
+      "<p>רוצים להמשיך אחרי זה? כתבו לנו בוואטסאפ, ונסדר את התשלום. הדף ימשיך בלי הפסקה, עם כל המספרים.</p>" +
+      '<a class="btn btn--outline" href="' + esc(waLink("שלום, פתחנו דף לסיפורים של \"זה קרה באמת\" עבור " + s.name + ", ונשמח להמשיך אחרי השבועיים. איך מסדרים את התשלום?")) +
+        '" target="_blank" rel="noopener">כתיבה אלינו בוואטסאפ</a>' +
+      "</section>";
+  }
+  function renderEnded(s) {
+    document.title = s.name + " - זה קרה באמת";
+    var last = s.trial_ends ? ilDate(new Date(s.trial_ends).getTime() - 1).text : "";
+    root.innerHTML =
+      '<div class="mn-page">' +
+        '<p class="mn-eyebrow">סיפורים להורים · זה קרה באמת</p>' +
+        "<h1>" + esc(s.name) + "</h1>" +
+        '<section class="mn-card mn-ended" aria-labelledby="end-h">' +
+          (s.closed
+            ? '<h2 id="end-h">הדף הזה סגור כרגע</h2><p>כדי לפתוח אותו שוב, כתבו לנו בוואטסאפ.</p>'
+            : '<h2 id="end-h">תקופת הניסיון הסתיימה</h2>' +
+              "<p>השבועיים בחינם נגמרו" + (last ? " ב" + esc(last) : "") + ". כדי לפתוח את הדף שוב, כתבו לנו בוואטסאפ ונסדר את התשלום. " +
+              "מיד אחרי זה הדף נפתח, עם כל הסיפורים, ההשמעה בכיתה והמספרים של ההורים.</p>") +
+          "<p>הסיפורים ששלחתם להורים ממשיכים לעבוד. גם ההורים שנכנסים אליהם עכשיו נספרים, והמספרים נשמרים לכם.</p>" +
+          '<a class="btn btn--primary" href="' + esc(waLink("שלום, השבועיים של " + s.name + " בסיפורים של \"זה קרה באמת\" נגמרו, ונשמח להמשיך. איך מסדרים את התשלום?")) +
+            '" target="_blank" rel="noopener">כתיבה אלינו בוואטסאפ</a>' +
+          '<p class="mn-meta" style="margin:0.9em auto 0">או בטלפון: <a href="tel:+' + WA + '" dir="ltr">' + WA_SHOWN + "</a></p>" +
+        "</section>" +
+      "</div>";
   }
 
   function render(s, stories, media) {
@@ -298,6 +369,7 @@
       '<div class="mn-page">' +
         '<p class="mn-eyebrow">סיפורים להורים · זה קרה באמת' + (s.archived ? " (הדף הזה הועבר לארכיון)" : "") + "</p>" +
         "<h1>" + esc(s.name) + "</h1>" +
+        (s.trial_ends ? trialHtml(s) : "") +
         '<section aria-labelledby="nums-h"><h2 id="nums-h" class="mn-hidden">כמה הורים הקשיבו</h2>' +
           '<div class="mn-hero"><span class="mn-hero__num">' + plays + '</span><span class="mn-hero__label">' +
             (plays === 1 ? "הורה אחד לחץ נגן על סיפור ששלחתם" : "הורים לחצו נגן על סיפורים ששלחתם") + "</span></div>" +

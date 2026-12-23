@@ -319,9 +319,37 @@
   const phoneOk = (v) => /^(0\d{8,9}|972\d{8,9})$/.test(v.replace(/\D/g, ""));
   [[fName, "e-name"], [fSchool, "e-school"], [fPhone, "e-phone"]].forEach(([input, id]) => input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") bad(input, id, false); }));
 
-  function showDone(school, key, existing) {
+  // the last free day in Israel (trial_ends is the start of the day after it, migration 0048): "יום רביעי, כ"ז בטבת (6.1)"
+  function hebDay(n) {
+    if (n === 15 || n === 16) return 'ט"' + (n === 15 ? "ו" : "ז");
+    const t = ["", "י", "כ", "ל"][Math.floor(n / 10)] + ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"][n % 10];
+    return t.length === 1 ? t + "'" : t.slice(0, -1) + '"' + t.slice(-1);
+  }
+  function lastDay(iso) {
+    const d = new Date(new Date(iso).getTime() - 1), p = {}, h = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", month: "numeric", day: "numeric", weekday: "short" })
+      .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    let heb = "";
+    try {
+      new Intl.DateTimeFormat("he-u-ca-hebrew", { timeZone: "Asia/Jerusalem", day: "numeric", month: "long" })
+        .formatToParts(d).forEach((x) => { h[x.type] = x.value; });
+      if (+h.day && h.month) heb = `${hebDay(+h.day)} ב${h.month} `;
+    } catch (e) { /* an old browser: the date alone */ }
+    return (wd === 6 ? "שבת" : "יום " + ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"][wd]) + ", " +
+      (heb ? `${heb}(${p.day}.${p.month})` : `${p.day}.${p.month}`);
+  }
+
+  function showDone(r) {
+    const school = r.school, key = r.stats_key, existing = r.existing;
     const link = new URL("../menahel/?k=" + encodeURIComponent(key), location.href).href;
-    $("join-title").textContent = existing ? `הדף של ${school} כבר מחכה לכם` : `הדף של ${school} מוכן`;
+    $("join-title").textContent = r.ended ? `הדף של ${school} כבר נפתח בעבר` : existing ? `הדף של ${school} כבר מחכה לכם` : `הדף של ${school} מוכן`;
+    $("done-trial").textContent = r.ended
+      ? "תקופת הניסיון של הדף הזה כבר הסתיימה. כדי לפתוח אותו שוב, כתבו לנו בוואטסאפ ונסדר את התשלום."
+      : r.trial_ends
+        ? `הדף פתוח לכם בחינם עד ${lastDay(r.trial_ends)}, כולל. רוצים להמשיך אחרי זה? כותבים לנו בוואטסאפ ומסדרים את התשלום.`
+        : $("done-trial").textContent;
+    $("done-trial").hidden = !!(existing && !r.trial_ends && !r.ended); // a school that already pays
     $("done-title").hidden = true;
     $("done-link").textContent = link;
     $("done-link").href = link;
@@ -354,7 +382,7 @@
         if (!r || !r.stats_key) throw { message: "net" };
         track("sent", plan);
         try { localStorage.setItem("zkb_ms_page", JSON.stringify({ school: r.school, key: r.stats_key })); } catch (x) { /* private mode */ }
-        showDone(r.school, r.stats_key, r.existing);
+        showDone(r);
       })
       .catch((err) => {
         const m = String((err && err.message) || "");
