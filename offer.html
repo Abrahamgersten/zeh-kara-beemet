@@ -96,8 +96,12 @@
       <span class="offer-plan__flag">הכול פתוח</span>
       <h2 class="offer-plan__name">מנוי אחד לכל המשפחה</h2>
       <p class="offer-plan__for">פרק חדש בכל ערב, וכל ההקלטות פתוחות לכם, מתי שרוצים וכמה שרוצים.</p>
-      <p class="offer-plan__price"><span class="offer-plan__amount"><span data-price="full">34</span> ₪</span><span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
-      <p class="offer-plan__first">השבועיים הראשונים: <span data-price="first">1</span> ₪</p>
+      <!-- אברהם 23.12: "תדגיש יותר בדף המכירה ששבועיים ראשונים זה בשקל. זה כתוב עכשיו קטן". המחיר המלא נשאר גלוי מיד מתחת (חוק הגנת הצרכן). -->
+      <div class="offer-trial">
+        <span class="offer-trial__coin" aria-hidden="true"><span><span data-price="first">1</span> ₪</span></span>
+        <p class="offer-trial__text"><strong>השבועיים הראשונים</strong> <span>עולים שקל אחד בלבד</span></p>
+      </div>
+      <p class="offer-plan__price offer-plan__then"><span class="offer-plan__unit">ואחר כך</span> <span class="offer-plan__amount"><span data-price="full">34</span> ₪</span> <span class="offer-plan__unit">לחודש, לכל המשפחה</span></p>
       <!-- אברהם 22.12: "תציין וגם תציג את זה מבחינה ויזואלית שזה עולה כמו מנת פלאפל ופחית". הציור: Gemini בסגנון האתר (22.12, "כן" שלו), חתוך לשקוף; המקור ב-רוני המתכנת/Output/falafel_illustration. -->
       <figure class="offer-falafel">
         <div class="offer-falafel__eq" aria-hidden="true">
@@ -117,7 +121,7 @@
         <li>בונוס: משחק המשימות המשפחתי, עם חוברות קומיקס כפרס.</li>
         <li>גם באנגלית, וחלק מהתכנים גם בצרפתית.</li>
       </ul>
-      <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">אני רוצה להצטרף</button>
+      <button class="btn btn--primary offer-plan__cta" type="button" data-choose="full">להצטרפות, שבועיים בשקל</button>
     </article>
   </section>
 
@@ -125,7 +129,7 @@
 
   <section class="offer-join" id="join" data-reveal>
     <div class="offer-join__card">
-      <h2 class="offer-join__title">הצטרפות</h2>
+      <h2 class="offer-join__title">הצטרפות: שבועיים ב-1 ₪</h2>
       <p class="offer-join__sub">משאירים כאן פרטים, ואנחנו שולחים לכם בוואטסאפ את פרטי התשלום.</p>
       <form id="offer-form" class="offer-form" novalidate>
         <input type="hidden" name="plan" value="full">
@@ -215,8 +219,8 @@
   </section>
 
   <div class="offer-endcta" data-reveal>
-    <p>השבועיים הראשונים ב-<span data-price="first">1</span> ₪, ואפשר לבטל בכל עת.</p>
-    <button class="btn btn--primary" type="button" data-choose="full">אני רוצה להצטרף</button>
+    <p><strong>השבועיים הראשונים ב-<span data-price="first">1</span> ₪</strong> ואפשר לבטל בכל עת.</p>
+    <button class="btn btn--primary" type="button" data-choose="full">להצטרפות, שבועיים בשקל</button>
   </div>
 </main>
 

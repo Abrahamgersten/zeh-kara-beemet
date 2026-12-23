@@ -11,7 +11,7 @@ export const PAY_LIVE = { plan: true, dream: true }; // plan on 22.12 (Avraham: 
 // Texts that change on the subscription page once paying is by card (the old texts promise a WhatsApp message).
 export const PLAN_CARD_TEXT = {
   sub: "משאירים טלפון ומייל, ומשלמים בכרטיס אשראי בדף תשלום מאובטח.",
-  cta: "להמשך לתשלום",
+  cta: "להמשך לתשלום של 1 ₪", // 23.12: the trial price on the button too ("תדגיש יותר ששבועיים ראשונים זה בשקל")
   // {price} = ZKB_PLANS.full.price (offer.html fills it in)
   calm: "השבועיים הראשונים עולים 1 ₪. אחריהם המנוי מתחדש מעצמו בכל חודש ב-{price} ₪, עד שמבטלים. אפשר לבטל בכל עת באתר.",
   steps: [
