@@ -10,6 +10,7 @@
 |---|---|
 | מחירים, שמות המסלולים, מה כלול בכל מסלול, "מחיר השקה" | `js/offer.config.js` (`plans`, `launchNote`) |
 | קישורי תשלום (כשתהיה סליקה) | `js/offer.config.js` (`checkout`). ריק = טופס הזמנה |
+| תשלום בכרטיס (Sumit, מ-23.12) | המתג `PAY_LIVE.dream` והטקסטים `DREAM_CARD_TEXT` ב-`../js/pay.js`; הטופס מוסיף שדה מייל לקבלה. המפה: `רוני המתכנת/Tools/sumit/README.md` |
 | שאלות ותשובות | `js/offer.config.js` (`faq`) |
 | תגובות של הורים ומורים | `js/offer.config.js` (`testimonials`). ריק = החלק מוסתר. רק תגובות אמיתיות |
 | כותרות ומלל של אתר הטעימה | `index.html`. הנוסח למורים בתכונה `data-school` של אותו אלמנט |
