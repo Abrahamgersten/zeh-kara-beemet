@@ -45,7 +45,7 @@
 </main>
 
 <script type="module">
-  import { confirmPayment } from "./js/pay.js";
+  import { confirmPayment, hebDate } from "./js/pay.js";
 
   const q = new URLSearchParams(location.search);
   const product = q.get("p");
@@ -75,9 +75,7 @@
     s.textContent = text;
     return s;
   }
-  function dateHe(iso) {
-    try { return new Date(iso).toLocaleDateString("he-IL", { day: "numeric", month: "long" }); } catch { return ""; }
-  }
+  const dateHe = hebDate; // Hebrew date, Gregorian in brackets (Avraham 23.12)
 
   async function run(tries) {
     let r = null;

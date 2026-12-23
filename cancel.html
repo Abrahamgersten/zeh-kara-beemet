@@ -91,17 +91,14 @@
 
 <script type="module">
   import { isSupabaseConfigured, getSession, signOut } from "./js/auth.js";
-  import { subscriptionStatus, cancelSubscription } from "./js/pay.js";
+  import { subscriptionStatus, cancelSubscription, hebDate } from "./js/pay.js";
 
   const $ = (id) => document.getElementById(id);
   const show = (id, on = true) => { $(id).hidden = !on; };
   let token = "";
   let info = null;
 
-  function dateHe(iso) {
-    if (!iso) return "";
-    return new Date(iso).toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
-  }
+  const dateHe = hebDate; // Hebrew date, Gregorian in brackets (Avraham 23.12)
   function state(...parts) {
     const box = $("cancel-state");
     box.textContent = "";

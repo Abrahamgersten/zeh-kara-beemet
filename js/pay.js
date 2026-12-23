@@ -79,3 +79,18 @@ export function subscriptionStatus(token) {
 export function cancelSubscription(token, reason) {
   return call({ action: "cancel", token, reason: reason || "" });
 }
+
+// Avraham 23.12: "במקום חודש לועזי תכתוב תאריך עברי ובסוגריים תאריך לועזי" -> כ"ז בטבת (6 בינואר).
+// Same rule as the subscriber emails (רוני המתכנת/Tools/daily_plan/welcome_mail.py, date_he).
+export function hebDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const parts = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { day: "numeric", month: "long" }).formatToParts(d);
+  const n = Number((parts.find((p) => p.type === "day") || {}).value);
+  const month = (parts.find((p) => p.type === "month") || {}).value || "";
+  const ones = " אבגדהוזחט", tens = " יכל";
+  let t = n === 15 ? "טו" : n === 16 ? "טז" : (tens[Math.floor(n / 10)] + ones[n % 10]).replace(/ /g, "");
+  t = t.length === 1 ? t + "'" : t.slice(0, -1) + '"' + t.slice(-1);
+  return `${t} ב${month} (${d.toLocaleDateString("he-IL", { day: "numeric", month: "long" })})`;
+}
