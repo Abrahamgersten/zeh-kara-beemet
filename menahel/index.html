@@ -60,6 +60,29 @@
   .mn-toast { position: fixed; inset-inline: 0; bottom: 1.2rem; margin: 0 auto; width: max-content; max-width: 90vw; background: var(--teal-900); color: #fff; padding: 0.7em 1.2em; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-card); opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; z-index: 50; }
   .mn-toast.is-on { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .mn-toast { transition: none; } }
+  /* השמעה בכיתה ובארוחה (אברהם 23.12: "להשמיע לתלמידים תוכן תורני ואיכותי בשיעורים או בזמן הארוחות"): בוחרים כמה זמן ומה,
+     והסיפורים מתנגנים אחד אחרי השני דרך אותו נגן של הדף. המסך נשאר דולק (Wake Lock), ובמסך הנעול רואים מה מתנגן. */
+  .mn-class p.mn-class__lead { margin-bottom: 1rem; }
+  .mn-pick { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+  .mn-pick legend { font-weight: 700; margin: 0 0 0.5em; padding: 0; }
+  .mn-pick__opts { display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .mn-pick label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0.4em 1.05em; border: 2px solid var(--teal-300); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+  .mn-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .mn-pick label:has(input:checked) { background: var(--teal-heading); border-color: var(--teal-heading); color: #fff; }
+  .mn-pick label:has(input:focus-visible) { outline: 3px solid var(--gold-300); outline-offset: 2px; }
+  .mn-class__go { width: 100%; min-height: 50px; }
+  .mn-class__note { margin: 0.7em 0 0; }
+  .mn-now { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0.75rem 0.9rem; align-items: center; margin-top: 1rem; padding: 0.95rem; background: var(--teal-heading); color: #fff; border-radius: var(--radius-md); }
+  .mn-now[hidden] { display: none; }
+  .mn-now img { width: 76px; height: 76px; object-fit: cover; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.12); }
+  .mn-now img[hidden] { display: none; }
+  .mn-now__label { display: block; font-size: 0.84rem; opacity: 0.88; }
+  .mn-now__title { display: block; font-size: 1.05rem; line-height: 1.35; margin: 0.1em 0 0.2em; overflow-wrap: anywhere; }
+  .mn-now__left { display: block; font-size: 0.86rem; opacity: 0.88; }
+  .mn-now__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .mn-now__btns .btn { flex: 1 1 8em; min-height: 46px; background: #fff; color: var(--teal-heading); border: 2px solid #fff; }
+  .mn-now__btns .btn[hidden] { display: none; }
+  .mn-now__btns .btn--ghost { background: transparent; color: #fff; }
 </style>
 </head>
 <body>
@@ -94,6 +117,14 @@
   var VISIBLE = 4; // cards shown in each section before "show more", as on the site (INITIAL_VISIBLE_EPISODES)
   // a light copy of each picture (WebP, 800 wide), as on the site (js/app.js imgSrc); if it is missing, the original
   var IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+  // which chapters of "המפה המופלאה" the groups have opened (Tools/map_campaign in רוני; the same file the map page reads)
+  var MAP_STATE = "https://abrahamgersten.github.io/zeh-kara-beemet-audio/map/state.json";
+  // השמעה בכיתה: what each choice plays. Serial chapters (out of order) and jokes are not in these mixes.
+  var MIX = {
+    torah: ["tzadikim", "parasha-what", "parasha-idea", "what-to-do"],
+    know: ["wonders", "enlightenment", "healthy-to-know"],
+    all: ["tzadikim", "parasha-what", "parasha-idea", "what-to-do", "wonders", "enlightenment", "healthy-to-know"]
+  };
   var root = document.getElementById("root");
   var toast = document.getElementById("toast");
   var k = null;
@@ -170,12 +201,24 @@
   Promise.all([
     post(RPC),
     fetch("../s/index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }),
-    fetch("../s/media.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch("../s/media.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch(MAP_STATE, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (res) {
     var s = res[0], index = res[1];
     if (!s) { fail("לא מצאנו את הדף לקישור הזה. בקשו את הקישור המלא ממי ששלח אותו."); return; }
-    render(s, (index && index.stories) || [], res[2] || {});
+    var mapOpen = res[3] && res[3].released > 0 ? res[3].released : 1;
+    render(s, ((index && index.stories) || []).filter(function (st) { return allowed(st, mapOpen); }), res[2] || {});
   }).catch(function () { fail("לא הצלחנו לטעון את הדף כרגע. בדקו את החיבור לאינטרנט ונסו שוב.", true); });
+
+  // What is sold apart, or opened step by step, is not given away here (23.12): "ידעני והחלום הגדול" after chapter 1
+  // (sold at chalom/buy, locked on the site by js/dream-lock.js), and the chapters of the map the groups have not opened yet.
+  function allowed(st, mapOpen) {
+    var m = /^dream-ch(\d+)$/.exec(st.slug);
+    if (m) return +m[1] <= 1;
+    m = /^wondrous-map-ch(\d+)$/.exec(st.slug);
+    if (m) return +m[1] <= mapOpen;
+    return true;
+  }
 
   function render(s, stories, media) {
     var code = s.code;
@@ -211,7 +254,7 @@
     function cardHtml(st, i, c) {
       var m = info(st.slug);
       var player = m.a
-        ? '<div class="player-wrap"><div class="player" data-src="' + esc("../" + m.a) + '" data-title="' + esc(st.title) + '">' +
+        ? '<div class="player-wrap"><div class="player" data-src="' + esc("../" + m.a) + '" data-title="' + esc(st.title) + '" data-slug="' + esc(st.slug) + '">' +
             '<button class="player__btn" type="button" aria-label="הפעלת ההקראה של ' + esc(st.title) + '">▶</button>' +
             '<div class="player__body"><input class="player__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="התקדמות ההקראה של ' + esc(st.title) + '">' +
             '<div class="player__times"><span class="player__current">0:00</span><span class="player__duration">--:--</span></div></div>' +
@@ -268,6 +311,29 @@
           ? '<section class="mn-card" aria-labelledby="rank-h"><h2 id="rank-h">לפי סיפור</h2><ul class="mn-rank">' + ranked + "</ul>" + more +
             (s.last ? '<p class="mn-meta" style="margin:0.6em 0 0">כניסה אחרונה: ' + esc(ago(s.last)) + ".</p>" : "") + "</section>"
           : '<section class="mn-card"><p style="margin:0">עוד לא נכנס אף הורה. שלחו סיפור מהרשימה שלמטה, והמספרים יופיעו כאן מיד כשההורים ייכנסו.</p></section>') +
+        '<section class="mn-card mn-class" id="cm" aria-labelledby="class-h"><h2 id="class-h">השמעה בכיתה ובארוחה</h2>' +
+          '<p class="mn-class__lead">מחברים את הטלפון לרמקול, בוחרים כמה זמן ומה לשמוע, והסיפורים מתנגנים אחד אחרי השני. לא צריך מסך.</p>' +
+          '<fieldset class="mn-pick"><legend>כמה זמן?</legend><div class="mn-pick__opts">' +
+            '<label><input type="radio" name="cm-min" value="10" checked>10 דקות, לשיעור</label>' +
+            '<label><input type="radio" name="cm-min" value="20">20 דקות, לארוחה</label>' +
+            '<label><input type="radio" name="cm-min" value="30">30 דקות</label>' +
+          "</div></fieldset>" +
+          '<fieldset class="mn-pick"><legend>מה לשמוע?</legend><div class="mn-pick__opts">' +
+            '<label><input type="radio" name="cm-mix" value="torah" checked>סיפורי צדיקים, פרשה והלכה</label>' +
+            '<label><input type="radio" name="cm-mix" value="know">נפלאות הבריאה, ידע ובריאות</label>' +
+            '<label><input type="radio" name="cm-mix" value="all">מכל המדורים</label>' +
+          "</div></fieldset>" +
+          '<button type="button" class="btn btn--primary mn-class__go" id="cm-go">התחלת ההשמעה</button>' +
+          '<p class="mn-meta mn-class__note">כל פעם סיפורים אחרים, ולא חוזרים על מה ששמעתם לאחרונה בטלפון הזה. הסיפור האחרון מתנגן עד הסוף, גם אם הזמן עבר בדקה או שתיים.</p>' +
+          '<div class="mn-now" id="cm-now" hidden aria-live="polite">' +
+            '<img id="cm-pic" alt="" hidden>' +
+            '<div><span class="mn-now__label" id="cm-label">מתנגן עכשיו</span><b class="mn-now__title" id="cm-title"></b><span class="mn-now__left" id="cm-left"></span></div>' +
+            '<div class="mn-now__btns">' +
+              '<button type="button" class="btn" id="cm-pause">השהיה</button>' +
+              '<button type="button" class="btn" id="cm-next">הסיפור הבא</button>' +
+              '<button type="button" class="btn btn--ghost" id="cm-stop">סיום ההשמעה</button>' +
+            "</div></div>" +
+        "</section>" +
         '<section class="mn-card" aria-labelledby="how-h"><h2 id="how-h">איך שולחים סיפור להורים</h2>' +
           "<p>מקשיבים לסיפור כאן, ולוחצים על \"שליחה להורים בוואטסאפ\" שמתחת לו. אחר כך בוחרים את הקבוצה של ההורים. אפשר גם להעתיק את ההודעה ולהדביק אותה בכל מקום.</p>" +
           '<label class="mn-search" for="q">חיפוש סיפור לפי השם</label>' +
@@ -330,7 +396,134 @@
       none.hidden = !v || shown > 0;
     });
 
-    setupPlayers();
+    setupClass(setupPlayers());
+  }
+
+  // השמעה בכיתה ובארוחה: a queue of the page's own players, played one after another until the chosen time has passed.
+  // The time counts real listening (not pauses); the last story always plays to its end.
+  function setupClass(api) {
+    var box = document.getElementById("cm");
+    if (!box) return;
+    function $(id) { return document.getElementById(id); }
+    var go = $("cm-go"), now = $("cm-now"), pic = $("cm-pic"), label = $("cm-label"), title = $("cm-title"), left = $("cm-left");
+    var pauseB = $("cm-pause"), nextB = $("cm-next"), stopB = $("cm-stop");
+    var on = false, queue = [], target = 0, played = 0, lastT = 0, waitT = 0, lock = null;
+    var KEY_RECENT = "zkb_class_recent";
+    function val(name) { var r = box.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+    function recent() { try { return JSON.parse(localStorage.getItem(KEY_RECENT) || "[]"); } catch (e) { return []; } }
+    function remember(slug) {
+      var r = recent().filter(function (x) { return x !== slug; });
+      r.unshift(slug);
+      try { localStorage.setItem(KEY_RECENT, JSON.stringify(r.slice(0, 80))); } catch (e) {}
+    }
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function build(mix) {
+      var ids = MIX[mix] || MIX.all, all = [];
+      ids.forEach(function (id) {
+        var sec = document.getElementById("cat-" + id);
+        if (sec) all = all.concat([].slice.call(sec.querySelectorAll(".player")));
+      });
+      var seen = recent();
+      var fresh = all.filter(function (p) { return seen.indexOf(p.getAttribute("data-slug")) < 0; });
+      return shuffle(fresh.length >= 4 ? fresh : all); // everything was heard lately: start the circle again
+    }
+    function minutes(sec) {
+      var n = Math.floor(sec / 60);
+      return n < 1 ? "פחות מדקה" : n === 1 ? "דקה אחת" : n + " דקות";
+    }
+    function status() { left.textContent = "עד עכשיו " + minutes(played) + " מתוך " + (target / 60) + "."; }
+    function lockScreen() {
+      if (!navigator.wakeLock || lock) return;
+      navigator.wakeLock.request("screen").then(function (l) {
+        lock = l;
+        l.addEventListener("release", function () { lock = null; });
+      }).catch(function () {});
+    }
+    function unlock() { if (lock) { lock.release().catch(function () {}); lock = null; } }
+    document.addEventListener("visibilitychange", function () { if (on && document.visibilityState === "visible") lockScreen(); });
+    function show(p) {
+      var card = p.closest(".content-card");
+      var img = card && card.querySelector("img");
+      pic.hidden = !img;
+      if (img) pic.src = img.currentSrc || img.src;
+      label.textContent = "מתנגן עכשיו";
+      title.textContent = p.getAttribute("data-title");
+      pauseB.textContent = "השהיה";
+      pauseB.hidden = nextB.hidden = false;
+      stopB.textContent = "סיום ההשמעה";
+      if ("mediaSession" in navigator && window.MediaMetadata) {
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: p.getAttribute("data-title"), artist: "זה קרה באמת" }); } catch (e) {}
+      }
+    }
+    function next() {
+      clearTimeout(waitT);
+      if (!on) return;
+      if (played >= target - 45) { finish("ההשמעה הסתיימה"); return; }
+      var p = queue.shift();
+      if (!p) { finish("שמעתם את כל הסיפורים שבחרתם"); return; }
+      remember(p.getAttribute("data-slug"));
+      p.setAttribute("data-at", "0");
+      lastT = 0;
+      show(p);
+      status();
+      api.start(p);
+    }
+    function finish(text) {
+      on = false;
+      clearTimeout(waitT);
+      unlock();
+      if (!api.audio.paused) api.audio.pause();
+      label.textContent = text;
+      title.textContent = played >= 60 ? "הקשבתם " + minutes(played) + ". אפשר להתחיל שוב מתי שרוצים." : "אפשר להתחיל שוב מתי שרוצים.";
+      left.textContent = "";
+      pic.hidden = true;
+      pauseB.hidden = nextB.hidden = true;
+      stopB.textContent = "סגירה";
+      go.textContent = "התחלת ההשמעה";
+    }
+    go.addEventListener("click", function () {
+      queue = build(val("cm-mix"));
+      if (!queue.length) { flash("לא מצאנו סיפורים לבחירה הזו. נסו בחירה אחרת."); return; }
+      on = true;
+      target = (parseInt(val("cm-min"), 10) || 10) * 60;
+      played = 0;
+      now.hidden = false;
+      go.textContent = "התחלה מחדש";
+      lockScreen();
+      next();
+    });
+    pauseB.addEventListener("click", function () {
+      if (!on) return;
+      if (api.audio.paused) api.audio.play().catch(function () {}); else api.audio.pause();
+    });
+    nextB.addEventListener("click", function () { if (on) next(); });
+    stopB.addEventListener("click", function () {
+      if (on) finish("עצרתם את ההשמעה");
+      else now.hidden = true;
+    });
+    api.audio.addEventListener("pause", function () { if (on) pauseB.textContent = "המשך"; });
+    api.audio.addEventListener("play", function () { if (on) pauseB.textContent = "השהיה"; });
+    api.hooks.time = function (t) {
+      if (!on) return;
+      var d = t - lastT;
+      if (d > 0 && d < 2) played += d;
+      lastT = t;
+      status();
+    };
+    api.hooks.ended = function () {
+      if (!on) return;
+      label.textContent = "עוד רגע הסיפור הבא";
+      if (document.hidden) next(); // timers sleep in a hidden tab; the next story starts right away
+      else waitT = setTimeout(next, 2500);
+    };
+    api.hooks.error = function () { if (on) waitT = setTimeout(next, 1500); };
+    api.hooks.manual = function () { if (on) finish("ההשמעה ברצף נעצרה, כי בחרתם סיפור בעצמכם"); };
+    if ("mediaSession" in navigator) {
+      try { navigator.mediaSession.setActionHandler("nexttrack", function () { if (on) next(); }); } catch (e) {}
+    }
   }
 
   // One player for the whole page, in the look of the site's player. It plays the recording itself (as on the site),
@@ -342,6 +535,7 @@
     var base = "";       // its recording, before the lighter copy is chosen
     var watching = false;
     var seeking = false;
+    var hooks = { time: null, ended: null, error: null, manual: null }; // השמעה בכיתה (setupClass) listens here
     function fmt(t) {
       if (!isFinite(t) || t < 0) return "--:--";
       t = Math.floor(t);
@@ -393,6 +587,7 @@
     audio.addEventListener("play", function () { if (cur) ui(cur, true); });
     audio.addEventListener("pause", function () { if (cur) ui(cur, false); });
     audio.addEventListener("timeupdate", function () {
+      if (cur && hooks.time) hooks.time(audio.currentTime);
       if (!cur || seeking || !audio.duration) return;
       part(cur, ".player__seek").value = String(audio.currentTime / audio.duration * 100);
       part(cur, ".player__current").textContent = fmt(audio.currentTime);
@@ -403,17 +598,20 @@
       cur.setAttribute("data-at", "0");
       part(cur, ".player__seek").value = "0";
       part(cur, ".player__current").textContent = "0:00";
+      if (hooks.ended) hooks.ended(cur);
     });
     audio.addEventListener("error", function () {
       if (!cur) return;
       if (audio.error && audio.error.code >= 3 && window.ZkbTier && window.ZkbTier.failed(audio.currentSrc)) { swap(); return; } // no lighter copy: one step up
       ui(cur, false);
       flash("לא הצלחנו להשמיע את הסיפור. בדקו את החיבור לאינטרנט ונסו שוב.");
+      if (hooks.error) hooks.error(cur);
     });
     root.addEventListener("click", function (e) {
       var b = e.target.closest(".player__btn");
       if (!b) return;
       var p = b.closest(".player");
+      if (hooks.manual) hooks.manual();
       if (p !== cur) { start(p); return; }
       if (audio.paused) audio.play().catch(function () {}); else audio.pause();
     });
@@ -427,10 +625,12 @@
       if (!e.target.classList.contains("player__seek")) return;
       var p = e.target.closest(".player");
       seeking = false;
+      if (p !== cur && hooks.manual) hooks.manual();
       var pct = parseFloat(e.target.value) || 0;
       if (p === cur && audio.duration) audio.currentTime = pct / 100 * audio.duration;
       else start(p, pct); // moving the bar of a story that is not playing starts it from there
     });
+    return { start: start, audio: audio, hooks: hooks };
   }
 })();
 </script>
