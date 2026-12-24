@@ -205,12 +205,18 @@ function endingAudio(L, slug, kind) {
 // on the page's player around the site's own recording, so the "<slug>-link.mp3" version (the "spread it" ending) is
 // no longer played on these pages. The window at the end of the story links to the group's gift link (gift_tokens,
 // wa_id group-link-1). A rebuilt invitation gets a new number in its name (the site keeps audio cache-first).
+// 24.12 (Avraham: "בסוף הפרקים שאני משתף כל בשני וחמישי שההקלטה בסוף תהיה ההקלטה שמזמינה להצטרף לתוכנית המנויים. וכן
+// הכפתור שקופץ בסוף יהיה כזה שמזמין לדף המכירה של המנוי"): on every day the story plays as it is, then his subscription
+// invitation (sub, the same recording as the gift links' ending, js/guest.js), and the window opens with a button to the
+// sales page (offer, channel "story-end"). The gift invitation stays here for ?mode=gift.
 const INVITE = { before: "assets/audio/invites/gift-before-1.mp3", after: "assets/audio/invites/gift-after-1.mp3",
+  sub: "assets/audio/invites/sub-join-1.mp3", offer: "offer.html?c=story-end#plans",
   link: `${SITE_URL}?g=aa5d1a7cd121b39b29e0&from=story` };
 function inviteOf(L, cat, ep, root, up) {
   if (L.langRoot || cat.id === "jokes") return null;
-  for (const f of [INVITE.before, INVITE.after]) if (!fs.existsSync(path.join(REPO, f))) throw new Error(`missing ${f} - run build_invites.py`);
-  return { before: root + INVITE.before, after: root + INVITE.after, plain: fullAudio(up, ep.audio), link: INVITE.link };
+  for (const f of [INVITE.before, INVITE.after, INVITE.sub]) if (!fs.existsSync(path.join(REPO, f))) throw new Error(`missing ${f} - run build_invites.py`);
+  return { before: root + INVITE.before, after: root + INVITE.after, sub: root + INVITE.sub, offer: root + INVITE.offer,
+    plain: fullAudio(up, ep.audio), link: INVITE.link };
 }
 // Status links carry the campaign "site-status" (Avraham, 2026-10-25), so campaigns.html shows how many came from
 // statuses shared from the site - to listen (story page ?c=, migration 0016) and to join the group.
@@ -437,7 +443,8 @@ ${MARKER}
 <script type="application/json" id="story-data">${storyData}</script>${status || video ? `
 <script src="${root}js/share-sheet.js" defer></script>` : ""}${quiz ? `
 <script src="${root}${L.quizJs || "js/quiz.js"}" defer></script>` : ""}
-<script src="${root}js/tier.js" defer></script>
+${invite ? `<script src="${root}js/plans.config.js" defer></script>
+` : ""}<script src="${root}js/tier.js" defer></script>
 <script src="${root}js/progress.js" defer></script>
 <script src="${root}js/story.js" defer></script>
 </body>

@@ -83,18 +83,21 @@
                  gift story AFTER it, and the window with the button to the gift story.
        every other day (Monday's story): no gift invitation at all. The recording with his "share it" ending
                  (<slug>-link.mp3, as before 17.11) and the window that invites to share the story in a status.
-     The day is the day in Israel. ?mode=gift / ?mode=status shows one of them, for looking at it. */
+     The day is the day in Israel. ?mode=gift / ?mode=status shows one of them, for looking at it.
+     24.12 (Avraham: "בסוף הפרקים שאני משתף כל בשני וחמישי שההקלטה בסוף תהיה ההקלטה שמזמינה להצטרף לתוכנית המנויים. וכן
+     הכפתור שקופץ בסוף יהיה כזה שמזמין לדף המכירה של המנוי"): on both days "sub": the story as it is, then his
+     subscription invitation (INVITE.sub, the gift links' ending too), and the window with the button to the sales page
+     (INVITE.offer). Someone who came from a status (?from=status) still hears the invitation to the group, and a story a
+     principal sent to parents (?c=horim-..., menahel/) keeps the "share it" ending: no sales pitch inside a school's link.
+     ?mode=sub too. */
   const MODE = (() => {
     const q = new URLSearchParams(location.search).get("mode");
-    if (q === "gift" || q === "status") return q;
-    try {
-      return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short" }).format(new Date()) === "Thu" ? "gift" : "status";
-    } catch (e) {
-      return new Date().getDay() === 4 ? "gift" : "status";
-    }
+    if (q === "gift" || q === "status" || q === "sub") return q;
+    return CAMPAIGN && CAMPAIGN.indexOf("horim-") === 0 ? "status" : "sub";
   })();
-  const INVITE = !FROM_STATUS && MODE === "gift" && STORY.invite && STORY.invite.plain ? STORY.invite : null;
-  const ARM = INVITE ? "b" : null; // the invitation always comes after the story; the letter stays for the counter
+  const SUB = MODE === "sub" && !!(STORY.invite && STORY.invite.sub && STORY.invite.offer);
+  const INVITE = !FROM_STATUS && (MODE === "gift" || SUB) && STORY.invite && STORY.invite.plain ? STORY.invite : null;
+  const ARM = INVITE && !SUB ? "b" : null; // the gift invitation always comes after the story; the letter stays for the counter
   const abSent = new Set();
   function ab(event) {
     if (!ARM || TEST || abSent.has(event) || location.hostname !== "abrahamgersten.github.io") return;
@@ -156,7 +159,7 @@
     function startClip(kind) {
       clip = kind;
       seek.disabled = true;
-      audio.src = kind === "intro" ? INVITE.before : INVITE.after;
+      audio.src = kind === "intro" ? INVITE.before : SUB ? INVITE.sub : INVITE.after;
       audio.play().catch((e) => {
         if (e && e.name !== "AbortError") endClip(false);
       });
@@ -282,6 +285,17 @@
       track("finish");
       if (!INVITE) {
         inviteToStatus();
+        return;
+      }
+      if (SUB) {
+        // the recording says "לוחצים על הכפתור שמופיע עכשיו על המסך": the window opens as it starts. An episode with
+        // "check yourself": the question first, and the invitation when the questions are closed (they do not talk over each other)
+        const go = () => {
+          startClip("outro");
+          inviteToSub();
+        };
+        if (STORY.quiz && window.ZkbQuiz && openQuiz(false)) document.addEventListener("zkb-quiz-close", go, { once: true });
+        else go();
         return;
       }
       // the gift invitation (Avraham, 2026-11-17): b hears it now, and the window that invites to the gift story comes
@@ -563,6 +577,42 @@
     giftRoot.querySelector("[data-gift-go]").focus();
   }
   let giftLastFocus = null;
+
+  /* The window at the end of the story, from 24.12: the subscription, with the wording and the prices of js/plans.config.js
+     (the same window as at the end of a gift episode, js/guest.js). The sales page counts the arrivals ("story-end"). */
+  function inviteToSub() {
+    const P = window.ZKB_PLANS || {};
+    const J = P.join || {};
+    track("popup");
+    if (!giftRoot) {
+      giftRoot = document.createElement("div");
+      giftRoot.className = "lightbox share-sheet gift-sheet";
+      giftRoot.hidden = true;
+      document.body.appendChild(giftRoot);
+      giftRoot.addEventListener("click", (e) => {
+        if (e.target === giftRoot || e.target.closest("[data-gift-close]")) closeGift();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !giftRoot.hidden) closeGift();
+      });
+    }
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const price = J.price ? J.price.replace("{first}", P.firstMonth != null ? P.firstMonth : 1).replace("{price}", (P.full && P.full.price) || 34) : "";
+    giftRoot.innerHTML = `<div class="share-sheet__card" role="dialog" aria-modal="true" aria-labelledby="sub-invite-title">
+      <button class="share-sheet__close" type="button" data-gift-close aria-label="סגירה">✕</button>
+      <h2 class="share-sheet__title" id="sub-invite-title">נהניתם מהסיפור? דמיינו שבכל יום מחכה לכם סיפור חדש!</h2>
+      ${J.endText ? `<p class="gift-sheet__text">${esc(J.endText)}</p>` : ""}
+      ${price ? `<p class="gift-sheet__text"><strong>${esc(price)}</strong></p>` : ""}
+      <div class="share-sheet__actions">
+        <a class="btn btn--primary share-sheet__primary" href="${esc(INVITE.offer)}" data-gift-go>${esc(J.button || "להצטרפות למנוי")}</a>
+        <button class="share-sheet__link" type="button" data-gift-close>לא עכשיו</button>
+      </div>
+    </div>`;
+    giftLastFocus = document.activeElement;
+    giftRoot.hidden = false;
+    document.body.style.overflow = "hidden";
+    giftRoot.querySelector("[data-gift-go]").focus();
+  }
   function closeGift() {
     if (!giftRoot || giftRoot.hidden) return;
     giftRoot.hidden = true;
