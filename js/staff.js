@@ -115,6 +115,19 @@ export async function initStaff() {
   const supabase = getSupabaseClient();
   if (!supabase) return;
   const { data, error } = await supabase.rpc("is_admin");
+  if (!error) {
+    // js/app.js shows the episodes that did not open to everyone yet only on a device with this mark (Avraham 24.12).
+    // His first visit on a device: they were left out, so the page is drawn once more, with them.
+    try {
+      const was = localStorage.getItem("zkb_admin") === "1";
+      if (data) localStorage.setItem("zkb_admin", "1"); else localStorage.removeItem("zkb_admin");
+      if (data && !was && window.zkbHeldHidden > 0 && !sessionStorage.getItem("zkb_admin_redraw")) {
+        sessionStorage.setItem("zkb_admin_redraw", "1");
+        location.reload();
+        return;
+      }
+    } catch (e) { /* private mode: he sees the site as everyone does */ }
+  }
   if (error || !data) return;
   const run = () => {
     addButtons();

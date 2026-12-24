@@ -225,6 +225,8 @@
   // What is sold apart, or opened step by step, is not given away here (23.12): "ידעני והחלום הגדול" after chapter 1
   // (sold at chalom/buy, locked on the site by js/dream-lock.js), and the chapters of the map the groups have not opened yet.
   function allowed(st, mapOpen) {
+    // a new episode opens to everyone only on its own day (Avraham 24.12; releaseAt from js/app.js)
+    if (st.releaseAt && Date.parse(st.releaseAt) > Date.now()) return false;
     var m = /^dream-ch(\d+)$/.exec(st.slug);
     if (m) return +m[1] <= 1;
     m = /^wondrous-map-ch(\d+)$/.exec(st.slug);

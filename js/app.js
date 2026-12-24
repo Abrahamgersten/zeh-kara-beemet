@@ -1730,6 +1730,8 @@ const CATEGORIES = [
         description: "שבת בבית: אתמול אבא תלה תמונה חדשה ושכח את הפטיש על אדן החלון, וידעני כבר רוצה להחזיר אותו לארגז הכלים. אבל הרב, שבא לקידוש, עוצר אותו רגע לפני. מה זה בעצם מוקצה, ולמה חכמים אסרו להזיז אותו בשבת? שלוש הסיבות של הרמב\"ם, והסיבה שהוסיף הראב\"ד.",
         image: "assets/images/what-is-muktze.jpeg",
         audio: "assets/audio/what-is-muktze-sfx5.mp3",
+        releaseDay: "2026-12-30",
+        releaseAt: "2026-12-30T17:00:00+02:00",
         niche: "shabbat",
         quiz: [
           {
@@ -1772,6 +1774,8 @@ const CATEGORIES = [
         description: "שבת אחר הצהריים, וידעני מחזיק קערה מלאה אגוזים. מפצח האגוזים נשבר, והפטיש של אבא עדיין על אדן החלון. אבל פטיש זה מוקצה, נכון? מה זה כלי שמלאכתו לאיסור, מתי מותר להזיז אותו בשבת, ולמה בשבוע שעבר הרב לא נתן להחזיר את הפטיש לארגז הכלים?",
         image: "assets/images/kli-shemelachto-leisur.jpeg",
         audio: "assets/audio/kli-shemelachto-leisur-sfx4.mp3",
+        releaseDay: "2027-01-06",
+        releaseAt: "2027-01-06T17:00:00+02:00",
         niche: "shabbat",
         quiz: [
           {
@@ -1930,6 +1934,8 @@ const CATEGORIES = [
         image: "assets/images/glasswing-butterfly.jpeg",
         images: ["assets/images/glasswing-butterfly.jpeg", "assets/images/glasswing-butterfly-photo.jpeg"],
         audio: "assets/audio/glasswing-butterfly-sfx4.mp3",
+        releaseDay: "2027-01-05",
+        releaseAt: "2027-01-05T17:00:00+02:00",
       },
       {
         title: "כבשים: לא רק מההה",
@@ -1944,6 +1950,8 @@ const CATEGORIES = [
         image: "assets/images/komodo-dragon.jpeg",
         images: ["assets/images/komodo-dragon.jpeg", "assets/images/komodo-dragon-photo.jpeg"],
         audio: "assets/audio/komodo-dragon-sfx4.mp3",
+        releaseDay: "2026-12-29",
+        releaseAt: "2026-12-29T17:00:00+02:00",
       },
     ],
   },
@@ -2045,6 +2053,8 @@ const CATEGORIES = [
         description: "בני ישראל משועבדים במצרים, משה נולד ומוסתר בתיבה בין קני הסוף, בת פרעה מצילה אותו, משה בורח למדיין ופוגש את יתרו, הקדוש ברוך הוא נגלה אליו בסנה הבוער ושולח אותו לגאול את בני ישראל, ופרעה מסרב לשלח את העם.",
         image: "assets/images/parasha-shemot.jpeg",
         audio: "assets/audio/parasha-shemot-sfx4.mp3",
+        releaseDay: "2026-12-31",
+        releaseAt: "2026-12-31T17:00:00+02:00",
       },
     ],
   },
@@ -2179,6 +2189,8 @@ const CATEGORIES = [
         description: "לידעני יש נעליים חדשות עם שרוכים, כמו של גדולים, ובכיתה הרב אמר שיש בתורה הלכות איך נועלים נעליים ואיך קושרים אותן. מה זה קשור לעבודת ה'? אבא מספר למה פרעה רצה להשאיר במצרים את הצאן והבקר, ולמה משה רבנו לא ויתר אפילו על פרסה אחת. ומה ידעני מבקש לקחת מהארון?",
         image: "assets/images/parasha-idea-bo.jpeg",
         audio: "assets/audio/parasha-idea-bo-sfx5.mp3",
+        releaseDay: "2027-01-15",
+        releaseAt: "2027-01-15T12:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-bo.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2188,6 +2200,8 @@ const CATEGORIES = [
         description: "הרב הציע לידעני לעבור לקבוצה של הגדולים, אבל בקבוצה שלו טוב לו: הוא יושב ליד החלון, יודע את כל התשובות וכולם חברים שלו. אבא מספר למה היו בני ישראל שרצו לחזור למצרים אחרי כל הניסים, ומה פירוש המילה 'מצרים'. מה ידעני מחליט, ומה קורה לשלוימי כשהוא מוותר על הכרית?",
         image: "assets/images/parasha-idea-beshalach.jpeg",
         audio: "assets/audio/parasha-idea-beshalach-sfx5.mp3",
+        releaseDay: "2027-01-22",
+        releaseAt: "2027-01-22T12:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-beshalach.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2197,6 +2211,8 @@ const CATEGORIES = [
         description: "ביום שלישי ידעני היה עם אבא בהכנסת ספר תורה, עם תופים וריקודים, והתרגש כל כך שקיבל על עצמו לברך כל ברכה לאט ובכוונה. אבל ביום חמישי זה כבר היה קצת פחות. לאן נעלמה ההתרגשות? אבא מספר מה שמע יתרו, למה הוא לא הסתפק בזה ובא אל משה במדבר, ומה עושים כדי שההתרגשות לא תברח.",
         image: "assets/images/parasha-idea-yitro.jpeg",
         audio: "assets/audio/parasha-idea-yitro-sfx5.mp3",
+        releaseDay: "2027-01-29",
+        releaseAt: "2027-01-29T12:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-yitro.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
@@ -2293,6 +2309,8 @@ const CATEGORIES = [
         description: "בכמעט כל ארון מטבח יש לפחות קופסת שימורים אחת: תירס, טונה, שעועית או רסק עגבניות. איך האוכל שבתוכה נשמר חודשים ואפילו שנים בלי להתקלקל? הצבא של נפוליאון, צנצנת סגורה, וקופסת פח שהומצאה באנגליה. ובעל המכולת השכונתית מספר מה קרה כששכח פעם קופסה פתוחה על השיש.",
         image: "assets/images/canned-food.jpeg",
         audio: "assets/audio/canned-food-sfx4.mp3",
+        releaseDay: "2027-01-03",
+        releaseAt: "2027-01-03T17:00:00+02:00",
       },
     ],
   },
@@ -2721,6 +2739,8 @@ const CATEGORIES = [
         description: "ידעני מצא בחנות הנעליים של אלכסנדר נעליים עם אורות, שמהבהבות בכל צעד. נכון, הן קצת לוחצות, אבל אמא אומרת שנעליים מתרחבות עם הזמן, לא? מה הנעליים קשורות לגב, מה זו קשת כף הרגל, ואיך יודעים שהגיע הזמן להחליף? ארבעה דברים שכדאי לדעת לפני שקונים נעליים.",
         image: "assets/images/choosing-shoes.jpeg",
         audio: "assets/audio/choosing-shoes-sfx5.mp3",
+        releaseDay: "2027-01-09",
+        releaseAt: "2027-01-09T21:00:00+02:00",
       },
     ],
   },
@@ -2919,7 +2939,20 @@ const CATEGORIES = [
 ];
 
 // פרק עם hidden: true לא מוצג באתר (דף הסיפור שלו ב-s/ נשאר, כדי שקישורים שכבר נשלחו ימשיכו לעבוד)
-CATEGORIES.forEach((cat) => { cat.episodes = cat.episodes.filter((ep) => !ep.hidden); });
+// releaseAt (אברהם 24.12: "שהכל יופיע רק באתר בחשבון שלי. לכולם אני רוצה שרק מה שסיפור שהשתחרר באותו יום השתחרר לאתר"):
+// עד הרגע הזה הפרק מוצג רק לאברהם (zkb_admin, ש-js/staff.js מסמן אחרי is_admin), עם תווית שאומרת מתי ייפתח לכולם.
+// את releaseDay/releaseAt כותב רוני המתכנת/Tools/daily_plan/release.py; ברגע עצמו לא משתנה כלום, הדף משווה לשעון.
+const ZKB_ADMIN = (() => { try { return localStorage.getItem("zkb_admin") === "1"; } catch (e) { return false; } })();
+window.zkbHeldHidden = 0;
+CATEGORIES.forEach((cat) => {
+  cat.episodes = cat.episodes.filter((ep) => {
+    if (ep.hidden) return false;
+    if (!ep.releaseAt || !(Date.parse(ep.releaseAt) > Date.now())) return true;
+    if (ZKB_ADMIN) return (ep.held = true);
+    window.zkbHeldHidden++;
+    return false;
+  });
+});
 
 /* ---------------------------------------------------------------
    Utilities
@@ -3356,6 +3389,29 @@ function setupNewTags() {
     if (media && !media.querySelector(".content-card__new")) {
       media.insertAdjacentHTML("beforeend", '<span class="content-card__new">חדש</span>');
     }
+  });
+}
+
+/* Only on his account: an episode that did not open to everyone yet says when it opens (releaseAt, see the filter above) */
+function setupHeldTags() {
+  const when = {};
+  CATEGORIES.forEach((cat) => cat.episodes.forEach((ep) => {
+    if (!ep.held) return;
+    const n = ep.audio.split("/").pop();
+    when[n.includes("-sfx") ? n.slice(0, n.lastIndexOf("-sfx")) : n.replace(/\.[^.]+$/, "")] = new Date(ep.releaseAt);
+  }));
+  const fmt = (d) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", weekday: "long", day: "numeric",
+      month: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+    return `${p.weekday} ${p.day}.${p.month} ב-${p.hour}:${p.minute}`;
+  };
+  document.querySelectorAll("[data-share-slug]").forEach((b) => {
+    const d = when[b.dataset.shareSlug];
+    const card = d && b.closest(".content-card");
+    const media = card && card.querySelector(".content-card__media");
+    if (!media || media.querySelector(".content-card__held")) return;
+    card.classList.add("content-card--held");
+    media.insertAdjacentHTML("beforeend", `<span class="content-card__held">🔒 רק אצלך. לכולם ${fmt(d)}</span>`);
   });
 }
 
@@ -4544,6 +4600,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupContinuousDropdowns();
   setupPlayers();
   setupNewTags();
+  setupHeldTags();
   setupEpisodeLink();
   setupStoryShare();
   setupCatNavTracking();

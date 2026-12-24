@@ -493,8 +493,12 @@ for (const [lang, L] of Object.entries(LANGS)) {
       const url = new URL(`${L.langRoot ? L.langRoot + "/" : ""}s/${slug}/`, SITE_URL).href;
       // shareText: what "share" sends - on the story page and on the episode's card on the site (js/app.js)
       const status = statusOf(lang, slug, url, L.langRoot ? "../" : "");
-      sitemap.push(url);
-      stories.push(Object.assign({ slug, title: ep.title, category: cat.id, url, shareText: shareMessage(L, lang, cat, ep, slug, url) }, status ? { status } : {}));
+      // an episode that waits for its own day (releaseAt, Avraham 24.12; Tools/daily_plan/release.py): not in the sitemap yet,
+      // and the principals' page (menahel/) leaves it out until then
+      const waits = !!(ep.releaseAt && Date.parse(ep.releaseAt) > Date.now());
+      if (!waits) sitemap.push(url);
+      stories.push(Object.assign({ slug, title: ep.title, category: cat.id, url, shareText: shareMessage(L, lang, cat, ep, slug, url) },
+        status ? { status } : {}, ep.releaseAt ? { releaseAt: ep.releaseAt } : {}));
       // the principal's page (menahel/) shows each story as a card of the site (Avraham 20.12: "that it looks like the
       // site"): i = the main picture, a = the recording as the site plays it, d = the description. Paths are relative to
       // the language's root. A separate file, so that page does not download every share message.

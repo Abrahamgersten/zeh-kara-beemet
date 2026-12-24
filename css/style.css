@@ -1994,6 +1994,23 @@ body.auth-pending { visibility: hidden; }
   box-shadow: 0 6px 16px -6px rgba(7, 34, 41, 0.55);
   pointer-events: none;
 }
+/* only on his account: an episode that did not open to everyone yet (js/app.js setupHeldTags, Avraham 24.12) */
+.content-card__held {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: rgba(7, 34, 41, 0.86);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.content-card--held { outline: 2px dashed var(--gold-500); outline-offset: 4px; }
 .player--resume .player__current { color: var(--teal-ink); font-weight: 700; }
 .content-card--flash { animation: card-flash 2.4s ease-out; }
 @keyframes card-flash {
