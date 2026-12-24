@@ -269,7 +269,8 @@
   const stay = q.has("preview") || q.has("upgrade");
 
   // מדידה (supabase/migrations/0038): כל צעד נספר פעם אחת לדפדפן. ?c=<ערוץ> בקישור אומר מאיפה האדם הגיע.
-  // מנוי שמסתכל על הדף (preview / upgrade) לא נספר.
+  // רק מנוי מחובר שמסתכל על הדף לא נספר. עד 24.12 גם כל מי שהגיע מקישור עם preview לא נספר,
+  // ולכן שלושת המשלמים של 23.12 לא הופיעו בדוח.
   const channel = (() => {
     const c = (q.get("c") || "").toLowerCase();
     try {
@@ -291,11 +292,11 @@
   const sentEvents = new Set();
   function track(event, plan) {
     const key = event + ":" + (plan || "");
-    if (!counted || sentEvents.has(key) || !isSupabaseConfigured()) return;
+    if (!counted || sentEvents.has(key) || !isSupabaseConfigured()) return Promise.resolve();
     sentEvents.add(key);
     try {
-      getSupabaseClient().rpc("offer_event", { p_event: event, p_plan: plan || null, p_channel: channel, p_visitor: visitor }).then(() => {}, () => {});
-    } catch (_) {}
+      return getSupabaseClient().rpc("offer_event", { p_event: event, p_plan: plan || null, p_channel: channel, p_visitor: visitor }).then(() => {}, () => {});
+    } catch (_) { return Promise.resolve(); }
   }
 
   document.querySelectorAll("[data-price]").forEach((el) => {
@@ -319,11 +320,13 @@
   });
 
   (async function init() {
+    let entitled = false;
     if (isSupabaseConfigured()) {
       const session = await getSession();
       if (session) {
         const row = await fetchEntitlement();
         if (isEntitled(row)) {
+          entitled = true;
           if (!stay) { window.location.replace(INDEX_URL); return; }
           if (q.has("preview")) document.getElementById("offer-preview-note").hidden = false;
           const email = document.getElementById("offer-email");
@@ -331,7 +334,7 @@
         }
       }
     }
-    counted = !stay;
+    counted = !entitled;
     track("view");
     revealPage();
   })();
@@ -500,7 +503,8 @@
         res = null;
       }
       if (res && res.ok && res.url) {
-        track("sent", plan);
+        // the step is written before the page leaves for Sumit (until 24.12 it was cut off by the redirect)
+        await Promise.race([track("sent", plan), new Promise((r) => setTimeout(r, 800))]);
         window.location.href = res.url;
         return;
       }
