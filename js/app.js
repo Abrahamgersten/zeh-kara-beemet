@@ -68,7 +68,7 @@ const CATEGORIES = [
       },
       {
         title: "הקצין המאמין",
-        description: "סיפור אמיתי שסיפר קצין חילוני לרבי שלמה קרליבך במלחמת יום הכיפורים - על בקשתו האחרונה של חבר פצוע, ועל הרגע ששתי מילים שינו הכול.",
+        description: "סיפור אמיתי שסיפר קצין חילוני לרבי שלמה קרליבך — מה קרה במלחמת יום הכיפורים שנחרת בלבו ולא שכח כל חייו.",
         image: "assets/images/believing-officer.jpeg",
         audio: "assets/audio/believing-officer-sfx5.mp3",
       },
