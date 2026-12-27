@@ -1953,6 +1953,15 @@ const CATEGORIES = [
         releaseDay: "2026-12-29",
         releaseAt: "2026-12-29T17:00:00+02:00",
       },
+      {
+        title: "מה אוכל ההיפופוטם?",
+        description: "איזה בעל חיים אוכל בכל ארוחה כמות אוכל ששוקלת כמו ילד בן שתים עשרה? ההיפופוטם. אז מה יש לו בצלחת, למה הוא צריך כל כך הרבה, ולמה הוא שוכב כל היום בתוך המים? ובשביל מה יש לו שיניים באורך של חצי מטר, אם הוא לא צריך אותן כדי לאכול? ופלאפי ההיפופוטם מצטרף לפרק, חצי ישן ורעב מאוד.",
+        image: "assets/images/hippo-food.jpeg",
+        images: ["assets/images/hippo-food.jpeg", "assets/images/hippo-food-photo.jpeg"],
+        audio: "assets/audio/hippo-food-sfx4.mp3",
+        releaseDay: "2027-01-12",
+        releaseAt: "2027-01-12T17:00:00+02:00",
+      },
     ],
   },
   {
