@@ -2060,7 +2060,7 @@ const CATEGORIES = [
         title: "פרשת וארא",
         parasha: "וארא",
         description: "הקדוש ברוך הוא מבטיח להוציא את בני ישראל ממצרים ולהביא אותם אל ארץ ישראל, המטה של אהרן בולע את המטות של החרטומים, ושבע המכות הראשונות יורדות על מצרים: דם, צפרדע, כינים, ערוב, דבר, שחין וברד, ופרעה עדיין מסרב לשלח את העם.",
-        image: "assets/images/parasha-vaera.jpeg",
+        image: "assets/images/parasha-vaera-v2.jpeg",
         audio: "assets/audio/parasha-vaera-sfx4.mp3",
         releaseDay: "2027-01-07",
         releaseAt: "2027-01-07T17:00:00+02:00",
