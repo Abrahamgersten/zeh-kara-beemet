@@ -2764,7 +2764,7 @@ const CATEGORIES = [
         title: "בחירת נעליים נכונות",
         description: "ידעני מצא בחנות הנעליים של אלכסנדר נעליים עם אורות, שמהבהבות בכל צעד. נכון, הן קצת לוחצות, אבל אמא אומרת שנעליים מתרחבות עם הזמן, לא? מה הנעליים קשורות לגב, מה זו קשת כף הרגל, ואיך יודעים שהגיע הזמן להחליף? ארבעה דברים שכדאי לדעת לפני שקונים נעליים.",
         image: "assets/images/choosing-shoes.jpeg",
-        audio: "assets/audio/choosing-shoes-sfx5.mp3",
+        audio: "assets/audio/choosing-shoes-sfx6.mp3",
         releaseDay: "2027-01-09",
         releaseAt: "2027-01-09T21:00:00+02:00",
       },
