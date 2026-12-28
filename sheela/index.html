@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שאלה לפני השינה - זה קרה באמת</title>
+<meta name="theme-color" content="#0e1a40">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="🌙 שאלה לפני השינה">
+<meta property="og:description" content="קוראים לילדים את השאלה במיטה, כל המשפחה עונה, וכותבים כאן. כל מי שעונה מקבל עמוד קומיקס במתנה.">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0e1a40; --night-2: #1a2c66; --night-3: #243b80;
+    --cream: #fff8ea; --ink: #1f2b3d; --ink-soft: #55627a;
+    --gold: #ffcb5c; --gold-deep: #b86e00;
+    --display: "Suez One", "David Libre", serif; --body: "Heebo", "Segoe UI", Arial, sans-serif;
+    --r-lg: 26px; --r-md: 18px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; background: var(--night); }
+  body {
+    margin: 0; min-height: 100dvh; font-family: var(--body); color: var(--cream); line-height: 1.55;
+    background: radial-gradient(140% 900px at 85% 0%, var(--night-3) 0%, var(--night-2) 40%, var(--night) 100%) no-repeat, var(--night);
+  }
+  .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .sky i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sky i { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+  }
+  .wrap { position: relative; z-index: 1; width: min(100% - 2rem, 560px); margin: 0 auto; padding: 1rem 0 3rem; }
+  .top { display: flex; align-items: center; gap: 0.6rem; color: var(--cream); text-decoration: none; font-weight: 700; opacity: 0.9; }
+  .top img { width: 34px; height: 34px; border-radius: 10px; }
+
+  .hero { text-align: center; padding: 1.6rem 0 1.2rem; }
+  .moon { width: 78px; height: 78px; margin: 0 auto 0.6rem; border-radius: 50%; position: relative;
+          background: radial-gradient(circle at 38% 38%, #fff6d6, #ffd76e 60%, #f2b63c); box-shadow: 0 0 40px 8px rgba(255, 215, 110, 0.35); }
+  .moon::after { content: ""; position: absolute; inset: -2px -14px 10px 18px; border-radius: 50%; background: var(--night-2); }
+  .kicker { display: inline-block; color: var(--gold); font-weight: 700; letter-spacing: 0.02em; font-size: 0.95rem; margin: 0; }
+  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.15; margin: 0.15rem 0 0.2rem; }
+  .date { color: #c9d4ff; margin: 0; font-size: 0.98rem; }
+
+  .qcard { background: var(--cream); color: var(--ink); border-radius: var(--r-lg); padding: 1.4rem 1.3rem 1.5rem; position: relative;
+           box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6); text-align: center; }
+  .topic { display: inline-flex; align-items: center; gap: 0.45rem; background: #ffeec6; color: var(--gold-deep); font-weight: 700;
+           border-radius: 999px; padding: 0.3em 0.95em 0.3em 0.7em; font-size: 0.92rem; }
+  .topic img { width: 28px; height: 28px; }
+  .qtext { font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 6vw, 1.8rem); line-height: 1.38; margin: 0.8rem 0 0; text-wrap: balance; }
+
+  .how { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .how li { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-md);
+            padding: 0.8rem 0.5rem; text-align: center; font-size: 0.9rem; line-height: 1.4; color: #e8edff; }
+  .how b { display: block; font-size: 1.6rem; margin-bottom: 0.25rem; }
+
+  .who { margin: 2rem 0 0.8rem; text-align: center; }
+  .who h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 0; }
+  .who p { margin: 0.2rem 0 0; color: #c9d4ff; }
+
+  .members { display: flex; flex-direction: column; gap: 0.9rem; }
+  .member { --c: #ff8a65; --c-soft: #ffe3da; background: #fff; color: var(--ink); border-radius: var(--r-md); padding: 1rem 1rem 1.1rem;
+            border-inline-start: 8px solid var(--c); position: relative; box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.55); }
+  .member:nth-child(5n+2) { --c: #ffb627; --c-soft: #fff0cc; }
+  .member:nth-child(5n+3) { --c: #34c38f; --c-soft: #d9f6ea; }
+  .member:nth-child(5n+4) { --c: #4aa8ff; --c-soft: #dcefff; }
+  .member:nth-child(5n+5) { --c: #a57cff; --c-soft: #ece4ff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .member.is-new { animation: pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+  }
+  .member__head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.55rem; }
+  .avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; background: var(--c-soft); }
+  .member__title { font-weight: 800; font-size: 1.05rem; flex: 1; }
+  .remove { border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.9rem; cursor: pointer; padding: 0.4rem 0.5rem;
+            border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; }
+  .remove:focus-visible { outline: 3px solid var(--c); }
+  .row { display: grid; grid-template-columns: 1fr 7.5rem; gap: 0.6rem; }
+  label.lbl { display: block; font-weight: 700; font-size: 0.92rem; margin: 0.35rem 0 0.25rem; }
+  .in { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fbfbfd; border: 2px solid #dde3ee; border-radius: 12px; padding: 0.6rem 0.75rem; }
+  .in:focus-visible { outline: none; border-color: var(--c); box-shadow: 0 0 0 3px var(--c-soft); }
+  textarea.in { min-height: 5.6rem; resize: vertical; line-height: 1.55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+  .chip { font: inherit; font-size: 0.88rem; border: 2px solid var(--c-soft); background: var(--c-soft); color: var(--ink); border-radius: 999px;
+          padding: 0.22em 0.85em; cursor: pointer; }
+  .chip:hover { border-color: var(--c); }
+  .chip:focus-visible { outline: 3px solid var(--c); outline-offset: 1px; }
+
+  .add { width: 100%; margin-top: 0.9rem; font: inherit; font-weight: 800; font-size: 1.05rem; color: var(--cream); cursor: pointer;
+         background: rgba(255, 255, 255, 0.07); border: 2px dashed rgba(255, 203, 92, 0.8); border-radius: var(--r-md); padding: 0.95rem;
+         display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .add:hover { background: rgba(255, 203, 92, 0.12); }
+  .add:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .add span { font-size: 1.4rem; line-height: 1; }
+
+  .consent { display: flex; gap: 0.65rem; align-items: flex-start; margin: 1.3rem 0 0.3rem; color: #e8edff; font-size: 0.95rem; cursor: pointer; }
+  .consent input { width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; flex: none; accent-color: var(--gold); }
+  .send { width: 100%; margin-top: 0.9rem; font: inherit; font-weight: 800; font-size: 1.15rem; color: #3a2200; cursor: pointer; border: 0;
+          border-radius: 999px; padding: 0.95rem 1rem; background: linear-gradient(180deg, #ffd97a, #ffb627); box-shadow: 0 12px 28px -10px rgba(255, 182, 39, 0.7); }
+  .send:disabled { opacity: 0.7; cursor: progress; }
+  .send:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .status { min-height: 1.5em; margin: 0.6rem 0 0; text-align: center; color: #e8edff; }
+  .status.err { color: #ffb4a8; font-weight: 700; }
+
+  .done { text-align: center; }
+  .done h2 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0.4rem 0 0.3rem; }
+  .done p { margin: 0 0 0.8rem; color: #e8edff; }
+  .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .names li { background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 0.2em 0.9em; font-weight: 700; }
+  .gift { margin: 0.4rem auto 0.6rem; border-radius: var(--r-md); overflow: hidden; background: var(--cream); aspect-ratio: 1200 / 1697;
+          width: min(100%, 420px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6); }
+  .gift img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tip { font-size: 0.86rem; color: #c9d4ff; }
+  .ghost { display: inline-block; margin-top: 0.6rem; font: inherit; font-weight: 700; color: var(--cream); background: transparent; cursor: pointer;
+           border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 999px; padding: 0.7rem 1.3rem; text-decoration: none; }
+  .ghost:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .none { text-align: center; padding: 2rem 0; }
+  .none h2 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin: 0 0 0.4rem; }
+  .demo { background: rgba(255, 203, 92, 0.15); border: 1px solid rgba(255, 203, 92, 0.6); color: #ffe3a3; border-radius: 12px;
+          padding: 0.55rem 0.9rem; text-align: center; font-size: 0.9rem; margin: 0.8rem 0 0; }
+  @media (max-width: 380px) {
+    .how { grid-template-columns: 1fr; }
+    .how li { display: flex; align-items: center; gap: 0.6rem; text-align: start; padding: 0.6rem 0.8rem; }
+    .how b { margin: 0; font-size: 1.4rem; }
+    .row { grid-template-columns: 1fr 6.5rem; }
+  }
+</style>
+</head>
+<body>
+<!-- שאלה לפני השינה (רוני, 28.12.2026). אברהם: "שהממשק יהיה צבעוני ויזמין כמה וכמה מבני המשפחה לענות על השאלות - ושאופן
+     ההצגה של הדברים יהיה שזו שאלה שניתן להציג לילדים בזמן ההשכבה - לשמוע את התשובות ולענות והתשובות יופיעו בקבוצת המנויים".
+     השאלה: bedtime_get (מיגרציה 0050), שאברהם בוחר ב-sheelot.html מתוך המאגר שלו (sheela/qbank.json).
+     כל בן משפחה = שורה ב-kid_answers עם slug bq-YYYYMMDD (kid_answer_submit, מיגרציה 0049), שמחזירה את הקומיקס במתנה.
+     הבחירה של הבוקר: רוני המתכנת/Tools/daily_plan/bedtime.py. ?demo=1 = דוגמה בלי שמירה. -->
+<div class="sky" aria-hidden="true" id="sky"></div>
+<div class="wrap">
+  <a class="top" href="../index.html"><img src="../icons/brand-mark.png" alt="" width="34" height="34">זה קרה באמת</a>
+
+  <header class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <p class="kicker">שאלה לפני השינה</p>
+    <h1>מה עונים הערב?</h1>
+    <p class="date" id="date"></p>
+  </header>
+
+  <p id="loading" class="status" role="status">טוענים את השאלה...</p>
+
+  <main id="ask" hidden>
+    <section class="qcard" aria-labelledby="qtext">
+      <span class="topic" id="topic"><img id="topic-icon" src="data:," alt="" width="28" height="28"><span id="topic-name"></span></span>
+      <h2 class="qtext" id="qtext"></h2>
+    </section>
+    <p class="demo" id="demo-note" hidden>זו דוגמה: כך המשפחות יראו את הדף. מה שכותבים כאן לא נשמר.</p>
+
+    <ol class="how" aria-label="איך עושים את זה">
+      <li><b aria-hidden="true">🛏️</b>כשהילדים במיטה, קוראים להם את השאלה</li>
+      <li><b aria-hidden="true">👂</b>כל אחד עונה, גם אבא ואמא</li>
+      <li><b aria-hidden="true">✍️</b>כותבים כאן, ומחר רואים בקבוצה</li>
+    </ol>
+
+    <form id="form" novalidate>
+      <div class="who">
+        <h2>מי עונה הערב?</h2>
+        <p>כרטיס לכל אחד במשפחה. אפשר לכתוב במילים של הילד.</p>
+      </div>
+      <div class="members" id="members"></div>
+      <button class="add" type="button" id="add"><span aria-hidden="true">＋</span> עוד מישהו מהמשפחה עונה</button>
+
+      <label class="consent"><input type="checkbox" id="consent">
+        <span>אנחנו מסכימים שהתשובות יתפרסמו בקבוצת המנויים, עם השם הפרטי והגיל.</span></label>
+      <button class="send" type="submit" id="send">שולחים את התשובות 🌙</button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <section id="done" class="done" hidden aria-live="polite">
+    <h2>תודה, משפחה! 🎉</h2>
+    <p id="done-text"></p>
+    <ul class="names" id="done-names"></ul>
+    <p>והנה עמוד קומיקס במתנה, לקרוא יחד:</p>
+    <div class="gift"><img id="comic" src="data:," alt="עמוד קומיקס מתוך החוברת חיוך עם משמעות"></div>
+    <p class="tip">כדי לשמור את הקומיקס, לוחצים עליו לחיצה ארוכה ובוחרים "שמירת תמונה".</p>
+    <button class="ghost" type="button" id="again">עוד מישהו במשפחה רוצה לענות</button>
+  </section>
+
+  <section id="none" class="none" hidden>
+    <h2>עוד אין כאן שאלה</h2>
+    <p>השאלה לפני השינה מגיעה בקבוצת המנויים, עם קישור לכאן. נסו שוב מהקישור שבקבוצה.</p>
+    <a class="ghost" href="../index.html">לאתר הסיפורים</a>
+  </section>
+</div>
+
+<template id="member-tpl">
+  <div class="member is-new">
+    <div class="member__head">
+      <span class="avatar" aria-hidden="true"></span>
+      <span class="member__title"></span>
+      <button type="button" class="remove">הסרה</button>
+    </div>
+    <div class="row">
+      <div>
+        <label class="lbl" data-for="name">השם הפרטי</label>
+        <input class="in" data-f="name" maxlength="30" autocomplete="off">
+      </div>
+      <div>
+        <label class="lbl" data-for="age">גיל</label>
+        <select class="in" data-f="age"></select>
+      </div>
+    </div>
+    <div class="chips" role="group" aria-label="בחירה מהירה">
+      <button type="button" class="chip">אבא</button>
+      <button type="button" class="chip">אמא</button>
+      <button type="button" class="chip">סבא</button>
+      <button type="button" class="chip">סבתא</button>
+    </div>
+    <label class="lbl" data-for="answer">התשובה</label>
+    <textarea class="in" data-f="answer" maxlength="400"></textarea>
+  </div>
+</template>
+
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../js/supabase-config.js";
+
+const $ = (id) => document.getElementById(id);
+const API = `${SUPABASE_URL}/rest/v1/rpc/`;
+const H = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" };
+const COMIC = (n) => `${SUPABASE_URL}/storage/v1/object/public/wa-media/promo/comics/comic-${String(n).padStart(2, "0")}.jpg`;
+const AVATARS = ["🦁", "🐻", "🦊", "🐰", "🐼", "🦉", "🐯", "🐨", "🐧", "🦒"];
+const params = new URLSearchParams(location.search);
+const DEMO = params.has("demo");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const show = (id) => ["loading", "ask", "done", "none"].forEach((x) => { $(x).hidden = x !== id; });
+let day = null, slug = null, count = 0;
+
+// a few stars
+(() => {
+  const sky = $("sky");
+  for (let i = 0; i < 46; i++) {
+    const s = document.createElement("i");
+    s.style.top = `${Math.random() * 100}%`;
+    s.style.left = `${Math.random() * 100}%`;
+    s.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
+    if (Math.random() < 0.25) { s.style.width = s.style.height = "2px"; }
+    sky.appendChild(s);
+  }
+})();
+
+function visitor() {
+  try {
+    let v = localStorage.getItem("zk_kid_visitor");
+    if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); localStorage.setItem("zk_kid_visitor", v); }
+    return v;
+  } catch { return null; }
+}
+
+function addMember(focus) {
+  const n = ++count;
+  const node = $("member-tpl").content.firstElementChild.cloneNode(true);
+  const id = (f) => `m${n}-${f}`;
+  node.querySelector(".avatar").textContent = AVATARS[(n - 1) % AVATARS.length];
+  node.querySelector(".member__title").textContent = n === 1 ? "הראשון שעונה" : `עונה מספר ${n}`;
+  node.querySelectorAll("[data-f]").forEach((el) => { el.id = id(el.dataset.f); });
+  node.querySelectorAll("[data-for]").forEach((el) => { el.htmlFor = id(el.dataset.for); });
+  const name = node.querySelector('[data-f="name"]');
+  name.placeholder = n === 1 ? "למשל: נועה" : n === 2 ? "למשל: יוסי" : "השם הפרטי";
+  const age = node.querySelector('[data-f="age"]');
+  age.add(new Option("לא חובה", ""));
+  for (let a = 3; a <= 14; a++) age.add(new Option(String(a), String(a)));
+  age.add(new Option("גדול/ה", "big"));
+  node.querySelector('[data-f="answer"]').placeholder = "מה הוא או היא ענו?";
+  node.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+    name.value = c.textContent;
+    age.value = "big";
+    node.querySelector('[data-f="answer"]').focus();
+  }));
+  const rm = node.querySelector(".remove");
+  if (n === 1) rm.remove();
+  else rm.addEventListener("click", () => {
+    node.remove();
+    $("add").focus();
+  });
+  $("members").appendChild(node);
+  if (focus) name.focus();
+  setTimeout(() => node.classList.remove("is-new"), 500);
+}
+
+// the Hebrew date with Hebrew letters (כ״א בכסלו), then the regular date in brackets (his way, 23.12)
+function heNum(n) {
+  const ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"], tens = ["", "י", "כ", "ל"];
+  const s = n === 15 ? "טו" : n === 16 ? "טז" : tens[Math.floor(n / 10)] + ones[n % 10];
+  return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
+}
+function dateText(d) {
+  const t = new Date(`${d}T12:00:00`);
+  const wd = t.toLocaleDateString("he-IL", { weekday: "long", timeZone: "Asia/Jerusalem" });
+  const parts = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { day: "numeric", month: "long", timeZone: "Asia/Jerusalem" }).formatToParts(t);
+  const dn = Number((parts.find((x) => x.type === "day") || {}).value), mon = (parts.find((x) => x.type === "month") || {}).value;
+  const heb = dn && mon ? `${heNum(dn)} ב${mon.replace(/^ב/, "")}` : t.toLocaleDateString("he-IL-u-ca-hebrew", { day: "numeric", month: "long" });
+  return `${wd === "יום שבת" ? "מוצאי שבת" : wd + " בערב"}, ${heb} (${t.getDate()}.${t.getMonth() + 1})`;
+}
+
+async function load() {
+  addMember(false);
+  addMember(false);
+  let q = null, bank = null;
+  try {
+    bank = await (await fetch("qbank.json", { cache: "no-cache" })).json();
+  } catch {}
+  if (DEMO) {
+    const c = (bank && bank.cats.find((x) => x.id === (params.get("cat") || "fun"))) || (bank && bank.cats[0]);
+    const i = Math.min(Number(params.get("q") || 2), c ? c.qs.length - 1 : 0);
+    q = c ? { day: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()), question: c.qs[i], topic: c.name, icon: c.icon } : null;
+    $("demo-note").hidden = false;
+  } else {
+    try {
+      const want = /^\d{4}-\d{2}-\d{2}$/.test(params.get("d") || "") ? params.get("d") : null;
+      const r = await fetch(API + "bedtime_get", { method: "POST", headers: H, body: JSON.stringify({ p_day: want }) });
+      if (r.ok) q = await r.json();
+    } catch {}
+  }
+  if (!q || !q.question) { show("none"); return; }
+  day = q.day;
+  slug = "bq-" + day.replace(/-/g, "");
+  $("qtext").textContent = q.question;
+  $("date").textContent = dateText(day);
+  const cat = bank && bank.cats.find((c) => c.name === q.topic || c.icon === q.icon);
+  $("topic-name").textContent = (cat && cat.head) || q.topic || "שאלה לפני השינה";
+  const icon = q.icon || (cat && cat.icon);
+  if (icon) $("topic-icon").src = `icons/${icon}.webp`;
+  else $("topic-icon").remove();
+  document.title = `שאלה לפני השינה: ${q.question} - זה קרה באמת`;
+  show("ask");
+}
+
+$("add").addEventListener("click", () => addMember(true));
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = $("status");
+  status.classList.remove("err");
+  const cards = [...document.querySelectorAll("#members .member")];
+  const filled = [];
+  for (const c of cards) {
+    const name = c.querySelector('[data-f="name"]'), answer = c.querySelector('[data-f="answer"]'), age = c.querySelector('[data-f="age"]');
+    const nv = name.value.trim(), av = answer.value.trim();
+    if (!nv && !av) continue;
+    if (!nv) { status.textContent = "חסר שם פרטי למי שענה. כתבו אותו בכרטיס."; status.classList.add("err"); name.focus(); return; }
+    if (av.length < 2) { status.textContent = `חסרה התשובה של ${nv}. כתבו אותה בכרטיס.`; status.classList.add("err"); answer.focus(); return; }
+    filled.push({ card: c, name: nv, answer: av, age: /^\d+$/.test(age.value) ? Number(age.value) : null });
+  }
+  if (!filled.length) {
+    status.textContent = "עוד לא כתבתם תשובה. כתבו את השם והתשובה בכרטיס הראשון.";
+    status.classList.add("err");
+    cards[0].querySelector('[data-f="name"]').focus();
+    return;
+  }
+  const btn = $("send");
+  btn.disabled = true;
+  status.textContent = "שולחים...";
+  const comics = [], sent = [];
+  try {
+    for (const f of filled) {
+      if (DEMO) { comics.push(1); sent.push(f); continue; }
+      const r = await fetch(API + "kid_answer_submit", {
+        method: "POST", headers: H,
+        body: JSON.stringify({ p_slug: slug, p_name: f.name, p_age: f.age, p_answer: f.answer, p_consent: $("consent").checked, p_visitor: visitor() }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      const { comic } = await r.json();
+      comics.push(comic);
+      sent.push(f);
+      f.card.remove();
+    }
+  } catch {
+    btn.disabled = false;
+    status.textContent = sent.length
+      ? `${sent.length} תשובות נשלחו, והשאר לא. בדקו שיש אינטרנט ולחצו שוב.`
+      : "השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב.";
+    status.classList.add("err");
+    return;
+  }
+  btn.disabled = false;
+  status.textContent = "";
+  $("done-text").textContent = (sent.length === 1 ? "קיבלנו את התשובה." : `קיבלנו ${sent.length} תשובות.`) + ($("consent").checked
+    ? " אולי נבחר חלק מהן, ואז הן יופיעו מחר בבוקר בקבוצה."
+    : " בלי הסכמה לפרסם, הן נשארות רק אצלנו.");
+  $("done-names").replaceChildren(...sent.map((f) => Object.assign(document.createElement("li"), { textContent: f.name })));
+  $("comic").src = COMIC(comics[0] || 1);
+  show("done");
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+});
+
+$("again").addEventListener("click", () => {
+  $("members").replaceChildren();
+  count = 0;
+  addMember(false);
+  show("ask");
+  $("members").querySelector("input").focus();
+});
+
+load();
+</script>
+</body>
+</html>

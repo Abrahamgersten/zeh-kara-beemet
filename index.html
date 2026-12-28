@@ -42,6 +42,24 @@
         initPoints();
       })
       .catch(() => {});
+  } else if (/[?&]trial=[a-f0-9]{16}(?:&|$)/.test(location.search) || (() => { try { return /^[a-f0-9]{16}$/.test(localStorage.getItem("zkb_trial") || ""); } catch (e) { return false; } })()) {
+    // Two weeks' trial (js/trial.js, Avraham 28.12): no login; the stories are locked, everything else is open. A logged-in
+    // subscriber who opens the link (or was once in a trial on this device) gets the full site as always.
+    getSession()
+      .then((session) => (session ? fetchEntitlement() : null))
+      .catch(() => null)
+      .then(async (row) => {
+        if (isEntitled(row)) {
+          await loadPlan(row);
+          revealPage();
+          initPoints();
+          import("./js/staff.js").then((m) => m.initStaff()).catch(() => {});
+          return;
+        }
+        const run = () => (window.ZkbTrial ? window.ZkbTrial.start() : window.location.replace("login.html"));
+        if (window.ZkbTrial) run();
+        else window.addEventListener("DOMContentLoaded", run);
+      });
   } else {
     // Avraham, 2026-11-12 (night): the regular link is the usual door again (login / subscription). The taste, the status
     // request and one episode a day belong to the gift link only (js/gift.js + js/guest.js).
@@ -153,6 +171,7 @@
 <script src="js/tier.js" defer></script>
 <script src="js/plans.config.js" defer></script>
 <script src="js/plan.js" defer></script>
+<script src="js/trial.js" defer></script>
 <script src="js/dream-lock.js" defer></script>
 <script src="js/hero-motion.js" defer></script>
 <script src="js/progress.js" defer></script>

@@ -30,6 +30,21 @@
   const P = window.ZKB_PLANS || { daily: { price: 26, days: 14 }, full: { price: 29 }, offerUrl: "offer.html" };
   let rows = null; // null: the full plan, nothing here runs
   let open = null;
+  // Two weeks' trial of the subscription plan (Avraham, 28.12: "שהסיפורים יהיו מוגבלים ויהיה כתוב שהם זמינים למנויים -
+  // וכל שאר התכנים שיהיו פתוחים"). js/trial.js calls trial() once the server says the cohort's link is valid. Only these
+  // sections are locked; "ידעני והחלום הגדול" (OWN) stays with js/dream-lock.js, as for everyone.
+  let trialMode = false;
+  const TRIAL_LOCKED = ["#cat-tzadikim", "#cat-serials"];
+  const T = (window.ZKB_PLANS && window.ZKB_PLANS.trial) || {
+    chip: "פתוח למנויים",
+    note: "הסיפורים במדור הזה פתוחים למנויים.",
+    title: "הסיפורים פתוחים למנויים",
+    text: "בשבועיים ההתנסות פתוחים לכם באתר כל שאר התכנים. במנוי, ב-{price} ₪ לחודש לכל המשפחה, נפתחים לכם גם כל הסיפורים: \"זה קרה באמת\" והסיפורים בהמשכים.",
+    button: "לפרטים על המנוי",
+    link: "לפרטים על המנוי",
+    offer: "offer.html?c=trial#plans",
+  };
+  const inTrialLock = (el) => !!(el.closest && !el.closest(OWN) && TRIAL_LOCKED.some((s) => el.closest(s)));
   const FREE = "#cat-jokes"; // the whole jokes section is open in the daily plan (Avraham, 10.12)
   // "ידעני והחלום הגדול" is sold on its own, in every plan (Avraham, 22.12): js/dream-lock.js decides there, so chapter 1
   // stays open here too and the other chapters do not say "open in the full plan"
@@ -41,6 +56,7 @@
   }
 
   function locked(el) {
+    if (trialMode && el) return inTrialLock(el);
     if (!open || !el) return false;
     if (el.closest && (el.closest(FREE) || el.closest(OWN))) return false;
     const player = el.matches && el.matches(".player") ? el : el.querySelector && el.querySelector(".player[data-src]");
@@ -56,6 +72,29 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function invite() {
+    if (trialMode && !dialog) {
+      // the trial's own window: the same look, its own words (no "your plan opens the last two weeks")
+      dialog = document.createElement("div");
+      dialog.className = "plan-invite";
+      dialog.hidden = true;
+      dialog.innerHTML = `
+        <div class="plan-invite__box" role="dialog" aria-modal="true" aria-labelledby="plan-invite-title">
+          <span class="plan-invite__lock" aria-hidden="true">🔒</span>
+          <h2 id="plan-invite-title" class="plan-invite__title">${T.title}</h2>
+          <p class="plan-invite__text">${T.text.replace("{price}", P.full.price)}</p>
+          <a class="btn btn--primary plan-invite__go" href="${T.offer}">${T.button}</a>
+          <button class="btn btn--outline plan-invite__close" type="button">לא עכשיו</button>
+        </div>`;
+      document.body.appendChild(dialog);
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog || e.target.closest(".plan-invite__close")) closeInvite();
+        if (e.target.closest(".plan-invite__go") && window.ZkbTrial) window.ZkbTrial.event("offer");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dialog && !dialog.hidden) closeInvite();
+      });
+    }
+    if (trialMode && window.ZkbTrial) window.ZkbTrial.event("lock");
     if (!dialog) {
       dialog = document.createElement("div");
       dialog.className = "plan-invite";
@@ -85,8 +124,48 @@
     dialog.querySelector(".plan-invite__go").focus();
   }
 
+  function cover(card, chip) {
+    card.classList.add("content-card--locked");
+    const title = card.querySelector(".content-card__title");
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "plan-lock";
+    c.setAttribute("aria-label", (trialMode ? T.chip + ": " : L("פרק נעול, פתוח במנוי המלא: ", "Locked, open in the full plan: ")) + (title ? title.textContent : ""));
+    c.innerHTML = `<span class="plan-lock__chip">🔒 ${chip}</span>`;
+    card.appendChild(c);
+    // what is under the cover is out of the keyboard's way as well
+    card.querySelectorAll("button, a, input, select, [tabindex]").forEach((x) => {
+      if (x !== c) x.setAttribute("tabindex", "-1");
+    });
+  }
+
+  function markTrial(host) {
+    host.dataset.planMarked = "1";
+    document.body.classList.add("plan-trial");
+    TRIAL_LOCKED.forEach((sel) => {
+      const section = host.querySelector(sel);
+      if (!section) return;
+      section.querySelectorAll(".content-card").forEach((card) => {
+        if (!card.closest(OWN)) cover(card, T.chip);
+      });
+      // a line under the section's heading says it in words, not only on the cards
+      const head = section.querySelector(".category-section__tagline") || section.querySelector(".category-section__head");
+      if (head && !section.querySelector(".plan-note")) {
+        const note = document.createElement("p");
+        note.className = "plan-note";
+        note.innerHTML = `<span aria-hidden="true">🔒</span> ${T.note} <a href="${T.offer}">${T.link}</a>`;
+        note.querySelector("a").addEventListener("click", () => window.ZkbTrial && window.ZkbTrial.event("offer"));
+        head.insertAdjacentElement("afterend", note);
+      }
+    });
+    host.addEventListener("click", (e) => {
+      if (e.target.closest(".plan-lock")) invite();
+    });
+  }
+
   function mark() {
     const host = document.getElementById("category-sections");
+    if (trialMode && host && !host.dataset.planMarked && host.querySelector(".content-card")) return markTrial(host);
     if (!open || !host || host.dataset.planMarked || !host.querySelector(".content-card")) return;
     host.dataset.planMarked = "1";
     document.body.classList.add("plan-daily");
@@ -145,7 +224,13 @@
     mark();
   }
 
-  window.ZkbPlan = { set, locked, invite, limited: () => !!open };
+  // js/trial.js: the cohort's link is valid, so the stories are locked and the rest of the site is open
+  function trial() {
+    trialMode = true;
+    mark();
+  }
+
+  window.ZkbPlan = { set, locked, invite, trial, limited: () => !!open || trialMode };
   if (window.zkbDailyPlan) set(window.zkbDailyPlan); // js/auth.js got here first
   // the cards are built by js/app.js on DOMContentLoaded, in a listener that is registered after this one
   document.addEventListener("DOMContentLoaded", () => setTimeout(mark, 0));

@@ -2221,6 +2221,46 @@ a.gift-bar__btn { text-decoration: none; }
   .plan-invite__box { transform: none; }
 }
 
+/* שבועיים התנסות בתוכנית המנויים (js/trial.js + js/plan.js, אברהם 28.12): הסיפורים נעולים עם "פתוח למנויים",
+   שורה מתחת לכותרת המדור, ופס ברוכים הבאים מעל הקטגוריות. */
+.plan-note {
+  margin: -0.4rem auto 1.4rem;
+  max-width: 34rem;
+  text-align: center;
+  background: var(--gold-100);
+  color: var(--gold-ink);
+  border-radius: var(--radius-md);
+  padding: 0.55em 1.2em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.plan-note a { color: var(--teal-heading); font-weight: 700; text-underline-offset: 3px; }
+.trial-ribbon { padding: 1.5rem 1rem 0; }
+.trial-ribbon__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #10245a, #1c3f7a 60%, #0a6e78);
+  color: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.trial-ribbon__moon { font-size: 2rem; line-height: 1; flex: none; }
+.trial-ribbon__text { display: flex; flex-direction: column; gap: 0.2rem; line-height: 1.5; flex: 1; min-width: 0; }
+.trial-ribbon__text strong { font-size: 1.08rem; }
+.trial-ribbon__go { flex: none; }
+.trial-ribbon__login { color: var(--teal-200); font-size: 0.88rem; flex: none; text-underline-offset: 3px; }
+.trial-ribbon__inner { flex-wrap: wrap; }
+.trial-ribbon__text { flex: 1 1 20rem; }
+@media (max-width: 560px) {
+  .trial-ribbon__inner { flex-wrap: wrap; }
+  .trial-ribbon__text { flex-basis: calc(100% - 3rem); }
+  .trial-ribbon__go { width: 100%; justify-content: center; }
+}
+
 /* ---------------------------------------------------------------
    "ידעני והחלום הגדול" נמכר בנפרד (js/dream-lock.js, אברהם 22.12): הטריילר בראש הכרטיסייה, מנעול על פרקים 2-15,
    וכרטיס הזמנה אחרי פרק 1 (וגם בחלון), בצבעי הלילה של הסיפור.

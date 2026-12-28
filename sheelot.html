@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שאלה לפני השינה: בחירת השאלה - זה קרה באמת</title>
+<meta name="theme-color" content="#0e1a40">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #0e1a40; --night-2: #1a2c66; --cream: #fff8ea; --ink: #1f2b3d; --ink-soft: #55627a; --gold: #ffcb5c;
+          --display: "Suez One", serif; --body: "Heebo", "Segoe UI", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: #f5f1e8; line-height: 1.55; }
+  body.auth-pending main, body.auth-pending .denied { visibility: hidden; }
+  .head { background: radial-gradient(120% 120% at 85% 0%, #243b80, var(--night-2) 40%, var(--night)); color: var(--cream); padding: 1.4rem 1rem 1.6rem; }
+  .head__in, .in { width: min(100% - 2rem, 900px); margin: 0 auto; }
+  .head a { color: #c9d4ff; font-size: 0.9rem; }
+  .head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 6vw, 2.3rem); margin: 0.4rem 0 0.2rem; }
+  .head p { margin: 0; color: #e0e6ff; max-width: 40rem; }
+  .days { display: flex; gap: 0.5rem; overflow-x: auto; padding: 1rem 0 0.4rem; scrollbar-width: thin; }
+  .day { flex: none; font: inherit; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: var(--cream);
+         border-radius: 16px; padding: 0.45rem 0.85rem; cursor: pointer; text-align: center; line-height: 1.3; min-width: 5.6rem; }
+  .day small { display: block; font-size: 0.8rem; opacity: 0.85; }
+  .day.has::after { content: "✓ יש שאלה"; display: block; font-size: 0.75rem; color: var(--gold); font-weight: 700; }
+  .day[aria-pressed="true"] { background: var(--gold); color: #3a2200; border-color: var(--gold); }
+  .day[aria-pressed="true"]::after { color: #6b3d00; }
+  .day:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .chosen { margin: 1.2rem auto 0; background: #fff; border-radius: 20px; padding: 1.1rem 1.2rem; box-shadow: 0 14px 30px -18px rgba(7, 34, 41, 0.45);
+            border-inline-start: 8px solid var(--gold); }
+  .chosen h2 { margin: 0; font-size: 1rem; color: var(--ink-soft); font-weight: 700; }
+  .chosen .q { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 0.3rem 0 0.6rem; }
+  .chosen .empty { margin: 0.3rem 0 0; color: var(--ink-soft); }
+  .chosen .when { margin: 0 0 0.7rem; color: #2c6b2f; font-weight: 600; font-size: 0.95rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn { font: inherit; font-weight: 700; font-size: 0.95rem; border-radius: 999px; padding: 0.5rem 1.05rem; cursor: pointer; text-decoration: none;
+         border: 2px solid #0a7681; color: #0a7681; background: #fff; display: inline-flex; align-items: center; gap: 0.35rem; }
+  .btn--main { background: #0a7681; color: #fff; }
+  .btn--warn { border-color: #b3261e; color: #b3261e; }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.4rem auto 2rem; }
+  .cat { --c: #ff8a65; --c-soft: #fff0eb; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -20px rgba(7, 34, 41, 0.5); }
+  .cat:nth-child(6n+2) { --c: #ffb627; --c-soft: #fff5dc; }
+  .cat:nth-child(6n+3) { --c: #34c38f; --c-soft: #e3f8ef; }
+  .cat:nth-child(6n+4) { --c: #4aa8ff; --c-soft: #e6f3ff; }
+  .cat:nth-child(6n+5) { --c: #a57cff; --c-soft: #f1ebff; }
+  .cat:nth-child(6n+6) { --c: #ef6fa6; --c-soft: #fdeaf3; }
+  .cat__head { display: flex; align-items: center; gap: 0.6rem; background: var(--c-soft); padding: 0.75rem 1rem; border-bottom: 3px solid var(--c); }
+  .cat__head img { width: 40px; height: 40px; flex: none; }
+  .cat__head h3 { margin: 0; font-size: 1.08rem; }
+  .cat ul { list-style: none; margin: 0; padding: 0.4rem; }
+  .qbtn { width: 100%; text-align: start; font: inherit; font-size: 0.98rem; color: var(--ink); background: transparent; border: 0; border-radius: 12px;
+          padding: 0.6rem 0.7rem; cursor: pointer; line-height: 1.45; display: flex; gap: 0.5rem; }
+  .qbtn:hover { background: var(--c-soft); }
+  .qbtn:focus-visible { outline: 3px solid var(--c); }
+  .qbtn .used { flex: none; font-size: 0.75rem; color: var(--ink-soft); background: #eef0f4; border-radius: 999px; padding: 0.05em 0.6em; align-self: center; }
+  .qbtn.is-now { background: var(--c-soft); font-weight: 700; }
+  .recent { margin: 0 auto 3rem; }
+  .recent h2 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .recent table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; font-size: 0.95rem; }
+  .recent th, .recent td { padding: 0.55rem 0.7rem; text-align: start; border-bottom: 1px solid #eee; vertical-align: top; }
+  .recent th { background: #f0ece2; font-size: 0.85rem; }
+  .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(8, 20, 50, 0.55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .sheet__box { background: #fff; border-radius: 22px; padding: 1.4rem 1.3rem; width: min(100%, 460px); text-align: center; }
+  .sheet__box h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-soft); }
+  .sheet__box .q { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 0 0 1rem; }
+  .sheet__box .acts { justify-content: center; }
+  .toast { position: fixed; bottom: 1rem; inset-inline: 1rem; margin: 0 auto; max-width: 480px; background: #123; color: #fff; border-radius: 14px;
+           padding: 0.8rem 1rem; text-align: center; z-index: 60; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+  .denied { width: min(100% - 2rem, 480px); margin: 3rem auto; text-align: center; }
+  @media (max-width: 520px) { .recent td:nth-child(2) { font-size: 0.9rem; } }
+</style>
+</head>
+<body class="auth-pending">
+<!-- שאלה לפני השינה: המסך של אברהם (רוני, 28.12.2026). "אני יוכל לבחור אותה בממשק מיוחד שלי מתוך רשימת השאלות שנתתי לך ביום
+     חמישי למייזם העלונים המשפחתיים". רק הוא (is_admin). השאלות: sheela/qbank.json (מ-עלון משפחתי/site/js/qbank.js, bedtime.py
+     sync-bank). הבחירה: admin_bedtime_pick / admin_bedtime_clear / admin_bedtime_list (מיגרציה 0050). מה שקורה אחרי הבחירה:
+     רוני המתכנת/Tools/daily_plan/bedtime.py (17:00 עם הפרק, ולמחרת ב-8:00 עד 15 תשובות). -->
+<header class="head">
+  <div class="head__in">
+    <a href="admin.html">למסך הניהול</a>
+    <h1>🌙 שאלה לפני השינה</h1>
+    <p>בוחרים יום, ואז שאלה מהרשימה שלך. השאלה יוצאת ל"מה שולחים היום" עם הפרק של אותו יום, ולמחרת בבוקר מגיעות עד 15 תשובות נבחרות.</p>
+    <div class="days" id="days" role="group" aria-label="בחירת היום"></div>
+  </div>
+</header>
+
+<main id="root" hidden>
+  <div class="in">
+    <section class="chosen" id="chosen" aria-live="polite"></section>
+    <div class="cats" id="cats"></div>
+    <section class="recent" id="recent" hidden>
+      <h2>שאלות שנבחרו ומה ענו</h2>
+      <table><thead><tr><th>יום</th><th>שאלה</th><th>ענו</th></tr></thead><tbody id="recent-body"></tbody></table>
+    </section>
+  </div>
+</main>
+
+<div class="denied" id="denied" hidden><h1>המסך הזה רק לאברהם</h1><p>צריך להיכנס עם החשבון שלו.</p><a class="btn" href="login.html">כניסה</a></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="sheet-day">
+    <h2 id="sheet-day"></h2>
+    <p class="q" id="sheet-q"></p>
+    <div class="acts">
+      <button class="btn btn--main" type="button" id="sheet-ok">זו השאלה</button>
+      <button class="btn" type="button" id="sheet-no">לא, חזרה לרשימה</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module">
+import { getSupabaseClient, getSession, isSupabaseConfigured, revealPage } from "./js/auth.js";
+
+const $ = (id) => document.getElementById(id);
+const PAGE = "https://abrahamgersten.github.io/zeh-kara-beemet/sheela/?d=";
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ilDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(d);
+// the same words as bedtime.py question_text (what the families get)
+const message = (q, day) => `🌙 *שאלה לפני השינה*\n\n*${q}*\n\nכשהילדים כבר במיטה, קראו להם את השאלה והקשיבו לתשובות. גם אבא ואמא עונים 😊\nכתבו כאן את התשובות של כל המשפחה, וכל מי שעונה מקבל עמוד קומיקס במתנה 🎁\nמחר בבוקר נפרסם כאן חלק מהתשובות.\n${PAGE}${day}`;
+
+let supabase = null, bank = null, picks = {}, used = {}, day = null, pending = null;
+
+function days() {
+  const out = [], now = new Date();
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(now.getTime() + i * 864e5);
+    const iso = ilDate(d);
+    const t = new Date(`${iso}T12:00:00`);
+    const wd = t.toLocaleDateString("he-IL", { weekday: "long" });
+    const label = i === 0 ? "היום" : i === 1 ? "מחר" : wd.replace("יום ", "");
+    out.push({ iso, label: t.getDay() === 6 ? "מוצאי שבת" : label, sub: `${t.getDate()}.${t.getMonth() + 1}`, wd, sat: t.getDay() === 6, fri: t.getDay() === 5 });
+  }
+  return out;
+}
+
+function dayName(iso) {
+  const t = new Date(`${iso}T12:00:00`);
+  return t.getDay() === 6 ? `מוצאי שבת ${t.getDate()}.${t.getMonth() + 1}` : `${t.toLocaleDateString("he-IL", { weekday: "long" })} ${t.getDate()}.${t.getMonth() + 1}`;
+}
+
+function whenText(iso) {
+  const t = new Date(`${iso}T12:00:00`);
+  const today = ilDate(new Date());
+  const hm = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).replace(":", ""));
+  if (t.getDay() === 6) return "יוצאת ביום שישי ב-12:00, עם הפרק של מוצאי שבת.";
+  const at = t.getDay() === 5 ? 1200 : 1700;
+  if (iso === today && hm >= at) return "הפרק של היום כבר יצא, אז השאלה תגיע ל\"מה שולחים היום\" לבד, בתוך כ-10 דקות.";
+  return `יוצאת ל"מה שולחים היום" ${iso === today ? "היום" : "ב" + dayName(iso).replace(/ \d.*/, "")} ב-${at === 1200 ? "12:00" : "17:00"}, עם הפרק.`;
+}
+
+function renderDays() {
+  $("days").innerHTML = days().map((d) => `<button type="button" class="day${picks[d.iso] ? " has" : ""}" data-day="${d.iso}" aria-pressed="${d.iso === day}">
+      ${esc(d.label)}<small>${esc(d.sub)}</small></button>`).join("");
+}
+
+function renderChosen() {
+  const p = picks[day];
+  const box = $("chosen");
+  if (!p) {
+    box.innerHTML = `<h2>${esc(dayName(day))}</h2><p class="empty">עוד לא נבחרה שאלה ליום הזה. בחרו שאלה מהרשימה למטה.</p>`;
+    return;
+  }
+  box.innerHTML = `<h2>השאלה של ${esc(dayName(day))}</h2>
+    <p class="q">${esc(p.question)}</p>
+    <p class="when">${esc(whenText(day))}</p>
+    <div class="acts">
+      <a class="btn btn--main" href="${PAGE}${day}" target="_blank" rel="noopener">הדף שהמשפחות יראו</a>
+      <button class="btn" type="button" data-copy>העתקת ההודעה לקבוצה</button>
+      <button class="btn btn--warn" type="button" data-clear>ביטול השאלה</button>
+    </div>
+    <p class="empty">רוצים שאלה אחרת? פשוט בוחרים אותה מהרשימה, והיא מחליפה את זו.</p>`;
+}
+
+function renderCats() {
+  const now = picks[day] && picks[day].question;
+  $("cats").innerHTML = bank.cats.map((c) => `
+    <section class="cat">
+      <div class="cat__head"><img src="sheela/icons/${esc(c.icon)}.webp" alt="" width="40" height="40"><h3>${esc(c.name)}</h3></div>
+      <ul>${c.qs.map((q, i) => `<li><button type="button" class="qbtn${q === now ? " is-now" : ""}" data-cat="${esc(c.id)}" data-i="${i}">
+        <span>${esc(q)}</span>${used[q] ? `<span class="used">נשאלה ${esc(used[q])}</span>` : ""}</button></li>`).join("")}</ul>
+    </section>`).join("");
+}
+
+function renderRecent(list) {
+  const rows = list.filter((r) => r.day <= ilDate(new Date()));
+  $("recent").hidden = !rows.length;
+  $("recent-body").innerHTML = rows.map((r) => `<tr><td>${esc(dayName(r.day))}</td><td>${esc(r.question)}</td>
+    <td>${r.answers} (${r.families} משפחות, ${r.consent} מותר לפרסם)</td></tr>`).join("");
+}
+
+function render() { renderDays(); renderChosen(); renderCats(); }
+
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { t.hidden = true; }, 4200);
+}
+
+async function refresh() {
+  const { data, error } = await supabase.rpc("admin_bedtime_list");
+  if (error) { toast("לא הצלחתי לטעון את השאלות שנבחרו."); return; }
+  picks = {}; used = {};
+  for (const r of data || []) {
+    picks[r.day] = r;
+    const t = new Date(`${r.day}T12:00:00`);
+    if (!used[r.question]) used[r.question] = `${t.getDate()}.${t.getMonth() + 1}`;
+  }
+  renderRecent(data || []);
+  render();
+}
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  const ok = document.execCommand("copy"); ta.remove();
+  return ok;
+}
+
+function openSheet(c, i) {
+  pending = { c, q: c.qs[i] };
+  $("sheet-day").textContent = `השאלה של ${dayName(day)}:`;
+  $("sheet-q").textContent = pending.q;
+  $("sheet").hidden = false;
+  $("sheet-ok").focus();
+}
+function closeSheet() { $("sheet").hidden = true; pending = null; }
+
+async function init() {
+  if (!isSupabaseConfigured()) return;
+  const session = await getSession();
+  if (!session) {
+    try { sessionStorage.setItem("zkb_after_login", "sheelot.html"); } catch (e) {}
+    location.replace("login.html");
+    return;
+  }
+  supabase = getSupabaseClient();
+  const { data: isAdmin, error } = await supabase.rpc("is_admin");
+  if (error || !isAdmin) { $("denied").hidden = false; revealPage(); return; }
+  bank = await (await fetch("sheela/qbank.json", { cache: "no-cache" })).json();
+  day = ilDate(new Date());
+  $("root").hidden = false;
+  revealPage();
+  await refresh();
+
+  $("days").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-day]");
+    if (!b) return;
+    day = b.dataset.day;
+    render();
+  });
+  $("cats").addEventListener("click", (e) => {
+    const b = e.target.closest(".qbtn");
+    if (!b) return;
+    openSheet(bank.cats.find((c) => c.id === b.dataset.cat), Number(b.dataset.i));
+  });
+  $("chosen").addEventListener("click", async (e) => {
+    if (e.target.closest("[data-copy]")) {
+      toast((await copy(message(picks[day].question, day))) ? "ההודעה הועתקה." : "לא הצלחתי להעתיק.");
+    }
+    if (e.target.closest("[data-clear]")) {
+      const { error } = await supabase.rpc("admin_bedtime_clear", { p_day: day });
+      toast(error ? "הביטול לא הצליח." : `השאלה של ${dayName(day)} בוטלה.`);
+      await refresh();
+    }
+  });
+  $("sheet-no").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+  $("sheet-ok").addEventListener("click", async () => {
+    if (!pending) return;
+    const { c, q } = pending;
+    $("sheet-ok").disabled = true;
+    const { error } = await supabase.rpc("admin_bedtime_pick", { p_day: day, p_question: q, p_topic: c.name, p_icon: c.icon });
+    $("sheet-ok").disabled = false;
+    closeSheet();
+    if (error) { toast("השמירה לא הצליחה. נסו שוב."); return; }
+    toast(`נבחרה! ${whenText(day)}`);
+    await refresh();
+    $("chosen").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  });
+}
+
+init();
+</script>
+</body>
+</html>

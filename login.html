@@ -97,7 +97,7 @@
       const session = await getSession();
       if (!session) { if (!linkError) revealPage(); return; }
       statusEl.textContent = "בודקים את המנוי שלכם...";
-      // דפי הניהול (admin.html, campaigns.html, menahelim.html, bots.html, inbox.html) ודף הביטול שולחים לכאן כשאין התחברות, ומבקשים לחזור אליהם אחריה.
+      // דפי הניהול (admin.html, campaigns.html, menahelim.html, bots.html, inbox.html, sheelot.html) ודף הביטול שולחים לכאן כשאין התחברות, ומבקשים לחזור אליהם אחריה.
       // קישור ההתחברות במייל נפתח לרוב בלשונית חדשה, ושם sessionStorage ריק. לכן cancel.html שומר את היעד גם ב-localStorage, לשעה.
       let back = null;
       try {
@@ -114,7 +114,7 @@
       const row = await fetchEntitlement();
       if (isEntitled(row)) {
         try { sessionStorage.removeItem("zkb_after_login"); localStorage.removeItem("zkb_after_login_ts"); } catch (e) {}
-        window.location.replace(["campaigns.html", "admin.html", "menahelim.html", "bots.html", "inbox.html"].includes(back) ? back : INDEX_URL);
+        window.location.replace(["campaigns.html", "admin.html", "menahelim.html", "bots.html", "inbox.html", "sheelot.html"].includes(back) ? back : INDEX_URL);
       } else {
         statusEl.textContent = "לא מצאנו מנוי פעיל עבור " + (row ? row.email : session.user.email) + ". אם שילמת עם כתובת אחרת, כתבו לנו ונתקן.";
         revealPage();
