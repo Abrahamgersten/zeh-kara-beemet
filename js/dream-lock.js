@@ -8,6 +8,8 @@
      * פרקים 2 עד 15 נעולים לכל מי שנכנס לאתר, גם במנוי המלא וגם בקישור המתנה, עד שהדפדפן נכנס עם הטלפון שאיתו קנו.
      * הכניסה היא אותה כניסה של כתובת הרוכשים yedani/ (dream/js/gate.js, dream_enter במיגרציה 0039). זה אותו אתר
        ואותו דפדפן: מי שכבר נכנס שם פתוח לו גם כאן, ומי שנכנס כאן לא תופס מכשיר נוסף.
+     * בחשבון של אברהם ומנהלי האתר (zkb_admin, ש-js/staff.js מסמן אחרי is_admin) כל 15 הפרקים פתוחים, ולכן גם
+       כפתורי השיתוף שלהם (אברהם, 29.12.2026).
      * אחרי פרק 1 יש כרטיס שמזמין לרכוש, וכל פרק נעול פותח את אותו כרטיס בחלון. הקישור: דף המכירה chalom/buy/ עם
        ?c=main-site, כדי שיהיה אפשר לספור קונים שבאו מהאתר.
      * הנוסחים ב-TEXT. המחיר נלקח מ-chalom/js/offer.config.js, כדי שיהיה כתוב במקום אחד.
@@ -79,7 +81,9 @@
     return p ? slugOf(p.dataset.src) : "";
   };
 
-  let unlocked = !!get("yd-phone");
+  // his own account (and the site's admins): everything open, with no purchase (Avraham, 29.12)
+  const owner = () => get("zkb_admin") === "1";
+  let unlocked = owner() || !!get("yd-phone");
   let justOpened = false;
 
   function locked(el) {
@@ -296,12 +300,22 @@
       .then((res) => {
         if (res && res.ok === false) {
           set("yd-phone", null);
-          unlocked = false;
+          unlocked = owner();
           apply();
         }
       })
       .catch(() => {});
   }
+
+  // js/staff.js has asked is_admin: the first visit of an admin on a device opens at once, and another account that
+  // signs in on his device is locked again
+  window.addEventListener("zkb:admin", (e) => {
+    const next = !!e.detail || !!get("yd-phone");
+    if (next === unlocked) return;
+    unlocked = next;
+    if (next) closeInvite();
+    apply();
+  });
 
   window.ZkbDream = { locked, invite, open: () => unlocked };
   // the cards are built by js/app.js on DOMContentLoaded, in a listener that is registered after this one

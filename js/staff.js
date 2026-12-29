@@ -127,6 +127,8 @@ export async function initStaff() {
         return;
       }
     } catch (e) { /* private mode: he sees the site as everyone does */ }
+    // js/dream-lock.js opens "ידעני והחלום הגדול" for him (Avraham 29.12)
+    window.dispatchEvent(new CustomEvent("zkb:admin", { detail: !!data }));
   }
   if (error || !data) return;
   const run = () => {
