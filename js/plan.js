@@ -33,13 +33,14 @@
   // Two weeks' trial of the subscription plan (Avraham, 28.12: "שהסיפורים יהיו מוגבלים ויהיה כתוב שהם זמינים למנויים -
   // וכל שאר התכנים שיהיו פתוחים"). js/trial.js calls trial() once the server says the cohort's link is valid. Only these
   // sections are locked; "ידעני והחלום הגדול" (OWN) stays with js/dream-lock.js, as for everyone.
+  // 29.12, Avraham: "רק הסיפורים בהמשכים סגורים הסיפורי צדיקים צריכים להיות פתוחים" - "זה קרה באמת" is open in the trial.
   let trialMode = false;
-  const TRIAL_LOCKED = ["#cat-tzadikim", "#cat-serials"];
+  const TRIAL_LOCKED = ["#cat-serials"];
   const T = (window.ZKB_PLANS && window.ZKB_PLANS.trial) || {
     chip: "פתוח למנויים",
-    note: "הסיפורים במדור הזה פתוחים למנויים.",
-    title: "הסיפורים פתוחים למנויים",
-    text: "בשבועיים ההתנסות פתוחים לכם באתר כל שאר התכנים. במנוי, ב-{price} ₪ לחודש לכל המשפחה, נפתחים לכם גם כל הסיפורים: \"זה קרה באמת\" והסיפורים בהמשכים.",
+    note: "הסיפורים בהמשכים פתוחים למנויים.",
+    title: "הסיפורים בהמשכים פתוחים למנויים",
+    text: "בשבועיים ההתנסות פתוחים לכם באתר כל התכנים, חוץ מהסיפורים בהמשכים. במנוי, ב-{price} ₪ לחודש לכל המשפחה, נפתחים לכם גם כל הסיפורים בהמשכים.",
     button: "לפרטים על המנוי",
     link: "לפרטים על המנוי",
     offer: "offer.html?c=trial#plans",
