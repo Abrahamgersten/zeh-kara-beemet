@@ -175,9 +175,9 @@ function whenText(iso) {
   const today = ilDate(new Date());
   const hm = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).replace(":", ""));
   if (t.getDay() === 6) return "יוצאת ביום שישי ב-12:00, עם הפרק של מוצאי שבת.";
-  const at = t.getDay() === 5 ? 1200 : 1700;
+  const at = t.getDay() === 5 ? 1200 : 1400;
   if (iso === today && hm >= at) return "הפרק של היום כבר יצא, אז השאלה תגיע ל\"מה שולחים היום\" לבד, בתוך כ-10 דקות.";
-  return `יוצאת ל"מה שולחים היום" ${iso === today ? "היום" : "ב" + dayName(iso).replace(/ \d.*/, "")} ב-${at === 1200 ? "12:00" : "17:00"}, עם הפרק.`;
+  return `יוצאת ל"מה שולחים היום" ${iso === today ? "היום" : "ב" + dayName(iso).replace(/ \d.*/, "")} ב-${at === 1200 ? "12:00" : "14:00"}, עם הפרק.`;
 }
 
 function renderDays() {

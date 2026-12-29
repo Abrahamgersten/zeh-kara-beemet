@@ -1731,7 +1731,7 @@ const CATEGORIES = [
         image: "assets/images/what-is-muktze.jpeg",
         audio: "assets/audio/what-is-muktze-sfx5.mp3",
         releaseDay: "2026-12-30",
-        releaseAt: "2026-12-30T17:00:00+02:00",
+        releaseAt: "2026-12-30T14:00:00+02:00",
         niche: "shabbat",
         quiz: [
           {
@@ -1775,7 +1775,7 @@ const CATEGORIES = [
         image: "assets/images/kli-shemelachto-leisur.jpeg",
         audio: "assets/audio/kli-shemelachto-leisur-sfx4.mp3",
         releaseDay: "2027-01-06",
-        releaseAt: "2027-01-06T17:00:00+02:00",
+        releaseAt: "2027-01-06T14:00:00+02:00",
         niche: "shabbat",
         quiz: [
           {
@@ -1935,7 +1935,7 @@ const CATEGORIES = [
         images: ["assets/images/glasswing-butterfly.jpeg", "assets/images/glasswing-butterfly-photo.jpeg"],
         audio: "assets/audio/glasswing-butterfly-sfx4.mp3",
         releaseDay: "2027-01-05",
-        releaseAt: "2027-01-05T17:00:00+02:00",
+        releaseAt: "2027-01-05T14:00:00+02:00",
       },
       {
         title: "כבשים: לא רק מההה",
@@ -1960,7 +1960,7 @@ const CATEGORIES = [
         images: ["assets/images/hippo-food.jpeg", "assets/images/hippo-food-photo.jpeg"],
         audio: "assets/audio/hippo-food-sfx4.mp3",
         releaseDay: "2027-01-12",
-        releaseAt: "2027-01-12T17:00:00+02:00",
+        releaseAt: "2027-01-12T14:00:00+02:00",
       },
     ],
   },
@@ -2063,7 +2063,7 @@ const CATEGORIES = [
         image: "assets/images/parasha-shemot.jpeg",
         audio: "assets/audio/parasha-shemot-sfx4.mp3",
         releaseDay: "2026-12-31",
-        releaseAt: "2026-12-31T17:00:00+02:00",
+        releaseAt: "2026-12-31T14:00:00+02:00",
       },
       {
         title: "פרשת וארא",
@@ -2072,7 +2072,7 @@ const CATEGORIES = [
         image: "assets/images/parasha-vaera-v2.jpeg",
         audio: "assets/audio/parasha-vaera-sfx4.mp3",
         releaseDay: "2027-01-07",
-        releaseAt: "2027-01-07T17:00:00+02:00",
+        releaseAt: "2027-01-07T14:00:00+02:00",
       },
     ],
   },
@@ -2328,7 +2328,7 @@ const CATEGORIES = [
         image: "assets/images/canned-food.jpeg",
         audio: "assets/audio/canned-food-sfx4.mp3",
         releaseDay: "2027-01-03",
-        releaseAt: "2027-01-03T17:00:00+02:00",
+        releaseAt: "2027-01-03T14:00:00+02:00",
       },
       {
         title: "מהפכת התחבורה: מסוס ועגלה למכוניות ומטוסים",
@@ -2336,7 +2336,7 @@ const CATEGORIES = [
         image: "assets/images/transport-revolution.jpeg",
         audio: "assets/audio/transport-revolution-sfx4.mp3",
         releaseDay: "2027-01-10",
-        releaseAt: "2027-01-10T17:00:00+02:00",
+        releaseAt: "2027-01-10T14:00:00+02:00",
       },
     ],
   },
