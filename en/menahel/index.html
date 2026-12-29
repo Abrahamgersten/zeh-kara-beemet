@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your stories for parents - It Really Happened</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f8793">
+<meta property="og:title" content="Your stories for parents - It Really Happened">
+<meta property="og:description" content="Stories to send to parents, and how many parents listened">
+<link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the fonts do not hold the page back: on a slow line the text shows at once in the phone's font (Avraham 19.12: loading speed first) -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../../css/style.css">
+<!-- the light copies of the recordings, as on the site (js/tier.js); without it the recording itself plays -->
+<script src="../../js/tier.js" defer></script>
+<style>
+  /* The English principal's page (en/menahel/?k=<stats_key>). The twin of menahel/index.html (Hebrew): the same page, the
+     same numbers (campaign_public_story_listens, migrations 0040 and 0048), the same trial and the same locked screen,
+     with the English stories (en/s/index.json, en/s/media.json) and English links (en/s/<slug>/?c=<code>).
+     A fix in one belongs in the other. The key is the same key: the Hebrew menahel/?k= and this page show one campaign.
+     An English school gets this address from en/mosad/ and from Tools/school_stories/poll.py in Roni. */
+  .mn-page { max-width: 620px; margin: 0 auto; padding: 1.8rem 1rem 1rem; }
+  .mn-eyebrow { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 0.3em; }
+  .mn-page h1 { font-size: 1.7rem; color: var(--teal-heading); margin: 0 0 0.9em; overflow-wrap: anywhere; line-height: 1.25; }
+  .mn-hero { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 1.5rem 1.25rem; text-align: center; margin-bottom: 0.8rem; }
+  .mn-hero__num { display: block; font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--teal-heading); }
+  .mn-hero__label { display: block; margin-top: 0.45em; font-weight: 600; }
+  .mn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6em; margin-bottom: 1rem; }
+  .mn-box { background: #fff; border-radius: var(--radius-sm); padding: 0.8em 0.6em; text-align: center; box-shadow: 0 4px 14px -8px rgba(7, 34, 41, 0.25); }
+  .mn-box b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: var(--teal-heading); line-height: 1.1; }
+  .mn-box span { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.3em; }
+  .mn-card { background: var(--sand-50); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 1.2rem 1.1rem; margin-bottom: 1rem; }
+  .mn-card h2 { font-size: 1.15rem; color: var(--teal-heading); margin: 0 0 0.6em; }
+  .mn-card p { margin: 0 0 0.8em; line-height: 1.6; }
+  .mn-meta { color: var(--ink-soft); font-size: 0.86rem; line-height: 1.6; }
+  .mn-rank { list-style: none; margin: 0; padding: 0; }
+  .mn-rank li { padding: 0.55em 0; border-bottom: 1px solid var(--teal-200); }
+  .mn-rank li:last-child { border-bottom: 0; }
+  .mn-rank b { display: block; font-weight: 600; }
+  .mn-rank span { font-size: 0.88rem; color: var(--ink-soft); }
+  .mn-search { display: block; font-weight: 600; margin: 0.2em 0 0.35em; }
+  .mn-search-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 0.7em 0.9em; border: 2px solid var(--teal-300); border-radius: var(--radius-sm); background: #fff; color: var(--ink); }
+  .mn-search-input:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 2px; border-color: var(--teal-600); }
+  .mn-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mn-empty { text-align: center; padding: 2.5rem 1rem; color: var(--ink-soft); }
+  .mn-actions { text-align: center; margin-top: 1.2rem; }
+  .btn--sm { padding: 0.45em 1em; font-size: 0.9rem; }
+  /* the site's parts, as they are on the site; only what this page adds */
+  .mn-cats { padding-top: 2.2rem; }
+  .mn-cats .cat-pill__icon, .category-section__icon { color: #fff; }
+  .mn-card-art { cursor: default; }
+  .content-card__media .mn-card-art { cursor: default; }
+  .mn-send { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.9rem; }
+  .mn-send .btn { min-height: 46px; }
+  .player__seek:disabled { opacity: 0.5; }
+  .mn-toast { position: fixed; inset-inline: 0; bottom: 1.2rem; margin: 0 auto; width: max-content; max-width: 90vw; background: var(--teal-900); color: #fff; padding: 0.7em 1.2em; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-card); opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; z-index: 50; }
+  .mn-toast.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .mn-toast { transition: none; } }
+  /* play in class and at lunch: choose how long and what, and the stories play one after another through the page's
+     one player. The screen stays on (Wake Lock), and the lock screen shows what is playing. */
+  .mn-class p.mn-class__lead { margin-bottom: 1rem; }
+  .mn-pick { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+  .mn-pick legend { font-weight: 700; margin: 0 0 0.5em; padding: 0; }
+  .mn-pick__opts { display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .mn-pick label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0.4em 1.05em; border: 2px solid var(--teal-300); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+  .mn-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .mn-pick label:has(input:checked) { background: var(--teal-heading); border-color: var(--teal-heading); color: #fff; }
+  .mn-pick label:has(input:focus-visible) { outline: 3px solid var(--gold-300); outline-offset: 2px; }
+  .mn-class__go { width: 100%; min-height: 50px; }
+  .mn-class__note { margin: 0.7em 0 0; }
+  .mn-now { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0.75rem 0.9rem; align-items: center; margin-top: 1rem; padding: 0.95rem; background: var(--teal-heading); color: #fff; border-radius: var(--radius-md); }
+  .mn-now[hidden] { display: none; }
+  .mn-now img { width: 76px; height: 76px; object-fit: cover; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.12); }
+  .mn-now img[hidden] { display: none; }
+  .mn-now img[hidden] + div { grid-column: 1 / -1; } /* no picture (after playback): the words take the whole width */
+  .mn-now__label { display: block; font-size: 0.84rem; opacity: 0.88; }
+  .mn-now__title { display: block; font-size: 1.05rem; line-height: 1.35; margin: 0.1em 0 0.2em; overflow-wrap: anywhere; }
+  .mn-now__left { display: block; font-size: 0.86rem; opacity: 0.88; }
+  .mn-now__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .mn-now__btns .btn { flex: 1 1 8em; min-height: 46px; background: #fff; color: var(--teal-heading); border: 2px solid #fff; }
+  .mn-now__btns .btn[hidden] { display: none; }
+  .mn-now__btns .btn--ghost { background: transparent; color: #fff; }
+  /* the trial of a school that signed up by itself on en/mosad/ (migrations 0048 and 0051): the server returns trial_ends
+     during the trial and ended after it */
+  .mn-trial { display: grid; gap: 0.7rem; margin: -0.3rem 0 1rem; padding: 0.95rem 1.05rem; border: 2px solid var(--teal-300); border-radius: var(--radius-md); background: #fff; }
+  .mn-trial p { margin: 0; line-height: 1.55; }
+  .mn-trial b { color: var(--teal-heading); }
+  .mn-trial .btn { justify-self: start; min-height: 46px; }
+  .mn-trial--soon { border-color: var(--gold-300); background: #fff8e6; }
+  .mn-ended { text-align: center; padding: 1.6rem 1.2rem; }
+  .mn-ended h2 { font-size: 1.35rem; margin-bottom: 0.7em; }
+  .mn-ended p { max-width: 34em; margin-inline: auto; }
+  .mn-ended .btn { min-height: 50px; margin-top: 0.4rem; }
+  .mn-nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <span class="brand">
+      <img class="brand__mark" src="../../icons/brand-mark.png" alt="" width="40" height="40">
+      <span class="brand__name">It Really Happened</span>
+    </span>
+  </div>
+</header>
+<main id="root">
+  <p class="mn-empty">Loading...</p>
+</main>
+<div class="mn-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var RPC = "https://nuadpewhrhpdgznbbqbs.supabase.co/rest/v1/rpc/campaign_public_story_listens";
+  var KEY = "sb_publishable_AcpmlZnxKM4yJxr1OsoSjw_CG6Kt2pz"; // the publishable key, as in campaign/index.html
+  // the English site's sections, in the order of the site, with their icon, colour and line (en/js/app.js CATEGORIES)
+  var CATS = [
+    { id: "tzadikim", name: "It Really Happened", icon: "🕯️", color: "#f0812c", tagline: "Stories from real life, told by storytellers, about the great sages and tzaddikim of the generations - faith, good character, and love of Israel." },
+    { id: "serials", name: "Stories in Chapters", icon: "📜", color: "#c98a2b", tagline: "One long story, chapter after chapter. Pick a story, open it, and listen from beginning to end." },
+    { id: "what-to-do", name: "I've Got a Clue!", icon: "🙋‍♂️", color: "#22bcc7", tagline: "A halachic question for kids, with the answer - all read together in one recording." },
+    { id: "wonders", name: "Wonders of Creation", icon: "🦋", color: "#4caf6d", tagline: "Audio tours through the natural world - animals, plants, and amazing phenomena that show how everything was created with wisdom." },
+    { id: "parasha-what", name: "This Week's Parsha", icon: "📜", color: "#3aa8e0", tagline: "The story of the weekly Torah portion in simple, clear language - a short episode you can listen to on the way to school." },
+    { id: "parasha-idea", name: "An Idea from the Parsha", icon: "💡", color: "#f2c230", tagline: "One deep, practical idea, straight from the weekly Torah portion." },
+    { id: "enlightenment", name: "A Spark of Knowledge", icon: "📚", color: "#9b6fd1", tagline: "General knowledge and science, presented tastefully, to broaden horizons without losing our identity." },
+    { id: "healthy-to-know", name: "Healthy to Know", icon: "🍎", color: "#7cb342", tagline: "Everything worth knowing about our bodies, nutrition, and health - in simple, clear language, so we can grow up healthy and strong." },
+    { id: "jokes", name: "Just for Laughs", icon: "😂", color: "#ffa000", tagline: "A good joke for the whole family, with a big smile at the end." }
+  ];
+  var VISIBLE = 4; // cards shown in each section before "show more", as on the site (INITIAL_VISIBLE_EPISODES)
+  // a light copy of each picture (WebP, 800 wide), as on the site (js/app.js imgSrc); if it is missing, the original
+  var IMG_COPY = "https://abrahamgersten.github.io/zeh-kara-beemet-audio-mid-en/img/";
+  // play in class: what each choice plays. Serial chapters (out of order) and jokes are not in these mixes.
+  var MIX = {
+    torah: ["tzadikim", "parasha-what", "parasha-idea", "what-to-do"],
+    know: ["wonders", "enlightenment", "healthy-to-know"],
+    all: ["tzadikim", "parasha-what", "parasha-idea", "what-to-do", "wonders", "enlightenment", "healthy-to-know"]
+  };
+  var root = document.getElementById("root");
+  var toast = document.getElementById("toast");
+  var k = null;
+  try { k = new URLSearchParams(location.search).get("k"); } catch (e) {}
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fail(text, retry) {
+    root.innerHTML = '<p class="mn-empty">' + esc(text) + "</p>" +
+      (retry ? '<div class="mn-actions"><button type="button" class="btn btn--outline" id="again">Try again</button></div>' : "");
+    if (retry) document.getElementById("again").addEventListener("click", function () { location.reload(); });
+  }
+  function ago(d) {
+    if (!d) return "";
+    var mins = Math.max(0, Math.round((Date.now() - new Date(d).getTime()) / 60000));
+    var hours = Math.round(mins / 60), days = Math.round(mins / 1440);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins === 1 ? "a minute ago" : mins + " minutes ago";
+    if (mins < 1440) return hours === 1 ? "an hour ago" : hours + " hours ago";
+    return days === 1 ? "yesterday" : days + " days ago";
+  }
+  function flash(text) {
+    toast.textContent = text;
+    toast.classList.add("is-on");
+    clearTimeout(flash.t);
+    flash.t = setTimeout(function () { toast.classList.remove("is-on"); }, 2600);
+  }
+  function copy(text) {
+    function old() {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(old);
+    else old();
+    flash("The message was copied. You can paste it in the parents' group.");
+  }
+  // en/s/media.json gives the picture relative to en/ ("../assets/images/en/x.jpeg"), and the recording as a full address
+  function imgHtml(src, alt) {
+    if (!src) return "";
+    var orig = "../" + src;
+    var m = /(?:^|\/)assets\/images\/((?:serials\/|en\/|jokes\/)?[^\/?#"']+\.(?:jpe?g|png))$/i.exec(src);
+    return '<img class="content-card__main-img mn-card-art" src="' + esc(m ? IMG_COPY + m[1] + ".webp" : orig) + '"' +
+      (m ? ' data-orig="' + esc(orig) + '"' : "") + ' alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+  }
+  function audioSrc(a) { return /^https?:\/\//.test(a) ? a : "../" + a; }
+  // a missing light copy of a picture falls back to the original (the error event does not bubble, so it is caught here)
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (img && img.tagName === "IMG" && img.getAttribute("data-orig")) {
+      var o = img.getAttribute("data-orig");
+      img.removeAttribute("data-orig");
+      img.src = o;
+    }
+  }, true);
+
+  if (!k || !/^[a-f0-9]{16}$/.test(k)) { fail("This link is incomplete. Ask whoever sent it to you for the full link."); return; }
+
+  function post(url) {
+    return fetch(url, {
+      method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_key: k }),
+      cache: "no-store"
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+  Promise.all([
+    post(RPC),
+    fetch("../s/index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }),
+    fetch("../s/media.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (res) {
+    var s = res[0], index = res[1];
+    if (!s) { fail("We couldn't find a page for this link. Ask whoever sent it to you for the full link."); return; }
+    if (s.ended) { renderEnded(s); return; }
+    render(s, ((index && index.stories) || []).filter(allowed), res[2] || {});
+  }).catch(function () { fail("We couldn't load the page right now. Check your internet connection and try again.", true); });
+
+  // On the English site every chapter is open (no map campaign, no "dream" series in English). A new episode that has a
+  // release time waits for it, as on the Hebrew page (Avraham 24.12).
+  function allowed(st) {
+    return !(st.releaseAt && Date.parse(st.releaseAt) > Date.now());
+  }
+
+  // The trial of a school that signed up by itself (migrations 0048, 0051). Payment is arranged with us on WhatsApp, on the
+  // business number: what people write there that the bots do not take reaches Avraham ("מענה"). The bots on that number
+  // start only on a whole message "Story" or "Status" in English, so these prefilled words never start one.
+  var WA = "972559186168", WA_SHOWN = "+972-55-918-6168";
+  var DAY = 86400000;
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function hebDate(d) {
+    try {
+      var h = {};
+      new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long" }).formatToParts(d).forEach(function (x) { h[x.type] = x.value; });
+      return +h.day && h.month ? " (" + h.day + " " + h.month + ")" : "";
+    } catch (e) { return ""; } // an old browser: the date alone
+  }
+  function dayNum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
+  // trial_ends is the start of the day after the last free day, in Israel. In the reader's own time: in Israel that is
+  // "through Wednesday, January 28"; where the day ends earlier (the US) the page closes in the afternoon of that day,
+  // and the sentence says the hour instead of promising the whole day.
+  function lastFree(iso) {
+    var end = new Date(iso), d = new Date(end.getTime() - 1000);
+    var day = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() + hebDate(d);
+    var whole = end.getHours() === 0 && end.getMinutes() === 0;
+    return {
+      n: dayNum(d),
+      day: day,
+      until: whole ? "through " + day : "until " + end.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + " (your time) on " + day
+    };
+  }
+  function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  function trialHtml(s) {
+    var last = lastFree(s.trial_ends), left = last.n - dayNum(new Date());
+    var when = left <= 0 ? "Today is the last day of your trial." : left === 1 ? "Tomorrow is the last day of your trial." : left + " days are left in your trial.";
+    return '<section class="mn-trial' + (left <= 3 ? " mn-trial--soon" : "") + '" aria-label="Your trial">' +
+      "<p><b>" + when + "</b> Your page is free " + esc(last.until) + ".</p>" +
+      "<p>Want to keep going after that? Message us on WhatsApp, and we'll set up payment. The page keeps going without a break, with all the numbers.</p>" +
+      '<a class="btn btn--outline" href="' + esc(waLink("Hi, we opened a page for \"It Really Happened\" stories for " + s.name + ", and we'd like to continue after the month. How do we set up payment?")) +
+        '" target="_blank" rel="noopener">Message us on WhatsApp</a>' +
+      "</section>";
+  }
+  function renderEnded(s) {
+    document.title = s.name + " - It Really Happened";
+    var last = s.trial_ends ? lastFree(s.trial_ends).day : "";
+    root.innerHTML =
+      '<div class="mn-page">' +
+        '<p class="mn-eyebrow">Stories for parents · It Really Happened</p>' +
+        "<h1>" + esc(s.name) + "</h1>" +
+        '<section class="mn-card mn-ended" aria-labelledby="end-h">' +
+          (s.closed
+            ? '<h2 id="end-h">This page is closed for now</h2><p>To open it again, message us on WhatsApp.</p>'
+            : '<h2 id="end-h">Your trial has ended</h2>' +
+              "<p>Your free month ended" + (last ? " on " + esc(last) : "") + ". To open the page again, message us on WhatsApp and we'll set up payment. " +
+              "Right after that the page opens again, with all the stories, playback in class and the parents' numbers.</p>") +
+          "<p>The stories you sent to parents keep working. Parents who open them now are counted too, and the numbers are saved for you.</p>" +
+          '<a class="btn btn--primary" href="' + esc(waLink("Hi, the month for " + s.name + " with \"It Really Happened\" stories has ended, and we'd like to continue. How do we set up payment?")) +
+            '" target="_blank" rel="noopener">Message us on WhatsApp</a>' +
+          '<p class="mn-meta" style="margin:0.9em auto 0">Or call: <a class="mn-nowrap" href="tel:+' + WA + '">' + WA_SHOWN + "</a></p>" +
+        "</section>" +
+      "</div>";
+  }
+
+  function render(s, stories, media) {
+    var code = s.code;
+    var t = s.total || {};
+    var plays = t.plays || 0;
+    var bySlug = {};
+    stories.forEach(function (st) { bySlug[st.slug] = st; });
+    function info(slug) { var m = media[slug]; return m && typeof m === "object" ? m : { i: typeof m === "string" ? m : "" }; }
+    // every link in the message carries the code, so each parent who comes through it is counted here
+    function withCode(text) {
+      return String(text).replace(/https:\/\/abrahamgersten\.github\.io\/zeh-kara-beemet\/[^\s]*/g, function (u) {
+        return /[?&]c=/.test(u) ? u : u + (u.indexOf("?") < 0 ? "?" : "&") + "c=" + code;
+      });
+    }
+    function waHref(st) { return "https://wa.me/?text=" + encodeURIComponent(withCode(st.shareText)); }
+    document.title = s.name + " - It Really Happened";
+
+    // the five most listened to; the rest behind a button, so the stories stay close to the top.
+    // A Hebrew story sent from the Hebrew page of the same campaign has no English title, so it is not listed here.
+    var rows = (s.stories || []).filter(function (x) { return bySlug[x.slug] && (x.opens || x.plays); });
+    var ranked = rows.map(function (x, i) {
+      return "<li" + (i >= 5 ? " hidden" : "") + "><b>" + esc(bySlug[x.slug].title) + "</b><span>Opened " + x.opens +
+        " · Pressed play " + x.plays + " · Listened to the end " + x.finishes + "</span></li>";
+    }).join("");
+    var more = rows.length > 5
+      ? '<div class="mn-actions" style="margin-top:0.6em"><button type="button" class="btn btn--outline btn--sm" id="more">Show all ' + rows.length + " stories</button></div>"
+      : "";
+
+    // the sections and their cards, in the markup of the site (js/app.js renderCatNav, audioCardHTML)
+    var cats = CATS.map(function (c) {
+      return { c: c, items: stories.filter(function (st) { return st.category === c.id && st.shareText && st.url; }) };
+    }).filter(function (g) { return g.items.length; });
+
+    function cardHtml(st, i, c) {
+      var m = info(st.slug);
+      var player = m.a
+        ? '<div class="player-wrap"><div class="player" data-src="' + esc(audioSrc(m.a)) + '" data-title="' + esc(st.title) + '" data-slug="' + esc(st.slug) + '">' +
+            '<button class="player__btn" type="button" aria-label="Play the recording of ' + esc(st.title) + '">▶</button>' +
+            '<div class="player__body"><input class="player__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progress of the recording of ' + esc(st.title) + '">' +
+            '<div class="player__times"><span class="player__current">0:00</span><span class="player__duration">--:--</span></div></div>' +
+          "</div></div>"
+        : "";
+      return '<article class="content-card is-visible' + (i % 2 ? " content-card--reverse" : "") + '" data-title="' + esc(st.title) + '"' + (i >= VISIBLE ? " hidden" : "") + ">" +
+        (m.i ? '<div class="content-card__media">' + imgHtml(m.i, st.title) + "</div>" : "") +
+        '<div class="content-card__body">' +
+          '<span class="content-card__eyebrow">' + esc(c.name) + "</span>" +
+          '<h3 class="content-card__title">' + esc(st.title) + "</h3>" +
+          (m.d ? '<p class="content-card__desc"><strong>About this episode: </strong>' + esc(m.d) + "</p>" : "") +
+          player +
+          '<div class="mn-send">' +
+            '<a class="btn btn--primary" href="' + esc(waHref(st)) + '" target="_blank" rel="noopener" aria-label="Send on WhatsApp to parents: ' + esc(st.title) + '">Send on WhatsApp</a>' +
+            '<button type="button" class="btn btn--outline" data-copy="' + esc(st.slug) + '" aria-label="Copy the message for ' + esc(st.title) + '">Copy the message</button>' +
+          "</div>" +
+        "</div></article>";
+    }
+    function moreHtml(id, n) {
+      var text = n === 1 ? "Show 1 more episode" : "Show " + n + " more episodes";
+      return '<button class="btn category-section__more" type="button" data-show-more="' + id + '"><span>' + text + "</span>" +
+        '<span class="category-section__more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false">' +
+        '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+    }
+    var pills = cats.map(function (g) {
+      return '<a class="cat-pill" href="#cat-' + g.c.id + '">' +
+        '<span class="cat-pill__icon" aria-hidden="true" style="background:' + g.c.color + '">' + g.c.icon + "</span>" +
+        '<span><span class="cat-pill__title">' + esc(g.c.name) + '</span><p class="cat-pill__desc">' + g.items.length + (g.items.length === 1 ? " item" : " items") + "</p></span></a>";
+    }).join("");
+    var sections = cats.map(function (g) {
+      return '<section class="category-section" id="cat-' + g.c.id + '"><div class="category-section__inner">' +
+        '<div class="category-section__head"><span class="category-section__icon" aria-hidden="true" style="background:' + g.c.color + '">' + g.c.icon + "</span>" +
+        '<h2 class="category-section__title">' + esc(g.c.name) + "</h2></div>" +
+        '<p class="category-section__tagline">' + esc(g.c.tagline) + "</p>" +
+        '<div class="cards-list">' + g.items.map(function (st, i) { return cardHtml(st, i, g.c); }).join("") + "</div>" +
+        (g.items.length > VISIBLE ? moreHtml(g.c.id, g.items.length - VISIBLE) : "") +
+        "</div></section>";
+    }).join("");
+
+    root.innerHTML =
+      '<div class="mn-page">' +
+        '<p class="mn-eyebrow">Stories for parents · It Really Happened' + (s.archived ? " (this page has been archived)" : "") + "</p>" +
+        "<h1>" + esc(s.name) + "</h1>" +
+        (s.trial_ends ? trialHtml(s) : "") +
+        '<section aria-labelledby="nums-h"><h2 id="nums-h" class="mn-hidden">How many parents listened</h2>' +
+          '<div class="mn-hero"><span class="mn-hero__num">' + plays + '</span><span class="mn-hero__label">' +
+            (plays === 1 ? "parent pressed play on a story you sent" : "parents pressed play on stories you sent") + "</span></div>" +
+          '<div class="mn-grid">' +
+            '<div class="mn-box"><b>' + (t.opens || 0) + "</b><span>opened a story</span></div>" +
+            '<div class="mn-box"><b>' + (t.finishes || 0) + "</b><span>listened to the end</span></div>" +
+            '<div class="mn-box"><b>' + (s.plays_today || 0) + "</b><span>listened today</span></div>" +
+            '<div class="mn-box"><b>' + (s.plays_7d || 0) + "</b><span>listened in the last 7 days</span></div>" +
+          "</div></section>" +
+        (ranked
+          ? '<section class="mn-card" aria-labelledby="rank-h"><h2 id="rank-h">By story</h2><ul class="mn-rank">' + ranked + "</ul>" + more +
+            (s.last ? '<p class="mn-meta" style="margin:0.6em 0 0">Last visit: ' + esc(ago(s.last)) + ".</p>" : "") + "</section>"
+          : '<section class="mn-card"><p style="margin:0">No parents have opened a story yet. Send a story from the list below, and the numbers will show up here as soon as parents open it.</p></section>') +
+        '<section class="mn-card mn-class" id="cm" aria-labelledby="class-h"><h2 id="class-h">Play in class and at lunch</h2>' +
+          '<p class="mn-class__lead">Connect your phone to a speaker, choose how long and what to hear, and the stories play one after another. No screen needed.</p>' +
+          '<fieldset class="mn-pick"><legend>How long?</legend><div class="mn-pick__opts">' +
+            '<label><input type="radio" name="cm-min" value="10" checked>10 minutes, for a lesson</label>' +
+            '<label><input type="radio" name="cm-min" value="20">20 minutes, for lunch</label>' +
+            '<label><input type="radio" name="cm-min" value="30">30 minutes</label>' +
+          "</div></fieldset>" +
+          '<fieldset class="mn-pick"><legend>What to hear?</legend><div class="mn-pick__opts">' +
+            '<label><input type="radio" name="cm-mix" value="torah" checked>Tzaddikim, parsha and halacha</label>' +
+            '<label><input type="radio" name="cm-mix" value="know">Wonders of creation, knowledge and health</label>' +
+            '<label><input type="radio" name="cm-mix" value="all">From every section</label>' +
+          "</div></fieldset>" +
+          '<button type="button" class="btn btn--primary mn-class__go" id="cm-go">Start playing</button>' +
+          '<p class="mn-meta mn-class__note">Different stories each time, and nothing you heard recently on this phone comes back. The last story plays to the end, even if the time runs over by a minute or two.</p>' +
+          '<div class="mn-now" id="cm-now" hidden aria-live="polite">' +
+            '<img id="cm-pic" alt="" hidden>' +
+            '<div><span class="mn-now__label" id="cm-label">Playing now</span><b class="mn-now__title" id="cm-title"></b><span class="mn-now__left" id="cm-left"></span></div>' +
+            '<div class="mn-now__btns">' +
+              '<button type="button" class="btn" id="cm-pause">Pause</button>' +
+              '<button type="button" class="btn" id="cm-next">Next story</button>' +
+              '<button type="button" class="btn btn--ghost" id="cm-stop">Stop playing</button>' +
+            "</div></div>" +
+        "</section>" +
+        '<section class="mn-card" aria-labelledby="how-h"><h2 id="how-h">How to send a story to parents</h2>' +
+          "<p>Listen to a story here, then tap \"Send on WhatsApp\" under it, and choose the parents' group. You can also copy the message and paste it anywhere.</p>" +
+          '<label class="mn-search" for="q">Search for a story by name</label>' +
+          '<input class="mn-search-input" id="q" type="search" autocomplete="off" placeholder="For example: Water in the Desert">' +
+        "</section>" +
+      "</div>" +
+      '<section class="cat-nav mn-cats" id="categories" aria-labelledby="cats-h"><div class="cat-nav__inner">' +
+        '<div class="chapters__head" style="text-align:center; margin-bottom:2rem;"><span class="section-eyebrow">Ready to start?</span>' +
+        '<h2 class="section-title" id="cats-h">All categories</h2></div>' +
+        '<div class="cat-nav__grid">' + pills + "</div></div></section>" +
+      '<div id="sections">' + sections + "</div>" +
+      '<p class="mn-empty" id="none" hidden>We couldn\'t find a story by that name. Try a different word.</p>' +
+      '<div class="mn-page" style="padding-bottom:3.5rem">' +
+        '<p class="mn-meta">Each phone is counted once, even if it opens a story several times. No details about parents are saved, not a name and not a phone number. A parent who passes the story on is counted here too, because your link goes with it. Your own listening on this page is not counted.</p>' +
+        '<div class="mn-actions"><button type="button" class="btn btn--outline" id="refresh">Refresh the numbers</button></div>' +
+      "</div>";
+
+    document.getElementById("refresh").addEventListener("click", function () { location.reload(); });
+    var moreBtn = document.getElementById("more");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      root.querySelectorAll(".mn-rank li[hidden]").forEach(function (li) { li.hidden = false; });
+      moreBtn.parentNode.remove();
+    });
+    root.addEventListener("click", function (e) {
+      var sm = e.target.closest("[data-show-more]");
+      if (sm) {
+        var sec = sm.closest(".category-section");
+        sec.setAttribute("data-open", "1");
+        sec.querySelectorAll(".content-card[hidden]").forEach(function (c) { c.hidden = false; });
+        var next = sec.querySelectorAll(".content-card")[VISIBLE];
+        sm.hidden = true;
+        if (next) { var b = next.querySelector(".player__btn"); if (b) b.focus({ preventScroll: true }); }
+        return;
+      }
+      var b2 = e.target.closest("[data-copy]");
+      if (b2) { var st = bySlug[b2.getAttribute("data-copy")]; if (st) copy(withCode(st.shareText)); }
+    });
+
+    // search: every section shows the cards whose name matches (any case); an empty search goes back to the first cards
+    var q = document.getElementById("q");
+    var none = document.getElementById("none");
+    var pillsBox = root.querySelector(".mn-cats");
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase();
+      var shown = 0;
+      root.querySelectorAll(".category-section").forEach(function (sec) {
+        var any = 0;
+        var open = sec.getAttribute("data-open") === "1";
+        sec.querySelectorAll(".content-card").forEach(function (card, i) {
+          var hit = !v || card.getAttribute("data-title").toLowerCase().indexOf(v) >= 0;
+          card.hidden = v ? !hit : (!open && i >= VISIBLE);
+          if (hit) any++;
+        });
+        sec.hidden = !any;
+        var sm = sec.querySelector("[data-show-more]");
+        if (sm) sm.hidden = !!v || open;
+        shown += v ? any : 0;
+      });
+      pillsBox.hidden = !!v;
+      none.hidden = !v || shown > 0;
+    });
+
+    setupClass(setupPlayers());
+  }
+
+  // play in class and at lunch: a queue of the page's own players, played one after another until the chosen time has
+  // passed. The time counts real listening (not pauses); the last story always plays to its end.
+  function setupClass(api) {
+    var box = document.getElementById("cm");
+    if (!box) return;
+    function $(id) { return document.getElementById(id); }
+    var go = $("cm-go"), now = $("cm-now"), pic = $("cm-pic"), label = $("cm-label"), title = $("cm-title"), left = $("cm-left");
+    var pauseB = $("cm-pause"), nextB = $("cm-next"), stopB = $("cm-stop");
+    var on = false, queue = [], target = 0, played = 0, lastT = 0, waitT = 0, lock = null;
+    var KEY_RECENT = "zkb_class_recent_en";
+    function val(name) { var r = box.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+    function recent() { try { return JSON.parse(localStorage.getItem(KEY_RECENT) || "[]"); } catch (e) { return []; } }
+    function remember(slug) {
+      var r = recent().filter(function (x) { return x !== slug; });
+      r.unshift(slug);
+      try { localStorage.setItem(KEY_RECENT, JSON.stringify(r.slice(0, 80))); } catch (e) {}
+    }
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function build(mix) {
+      var ids = MIX[mix] || MIX.all, all = [];
+      ids.forEach(function (id) {
+        var sec = document.getElementById("cat-" + id);
+        if (sec) all = all.concat([].slice.call(sec.querySelectorAll(".player")));
+      });
+      var seen = recent();
+      var fresh = all.filter(function (p) { return seen.indexOf(p.getAttribute("data-slug")) < 0; });
+      return shuffle(fresh.length >= 4 ? fresh : all); // everything was heard lately: start the circle again
+    }
+    function minutes(sec) {
+      var n = Math.floor(sec / 60);
+      return n < 1 ? "less than a minute" : n === 1 ? "1 minute" : n + " minutes";
+    }
+    function status() { left.textContent = "So far: " + minutes(played) + " of " + (target / 60) + "."; }
+    function lockScreen() {
+      if (!navigator.wakeLock || lock) return;
+      navigator.wakeLock.request("screen").then(function (l) {
+        lock = l;
+        l.addEventListener("release", function () { lock = null; });
+      }).catch(function () {});
+    }
+    function unlock() { if (lock) { lock.release().catch(function () {}); lock = null; } }
+    document.addEventListener("visibilitychange", function () { if (on && document.visibilityState === "visible") lockScreen(); });
+    function show(p) {
+      var card = p.closest(".content-card");
+      var img = card && card.querySelector("img");
+      pic.hidden = !img;
+      if (img) pic.src = img.currentSrc || img.src;
+      label.textContent = "Playing now";
+      title.textContent = p.getAttribute("data-title");
+      pauseB.textContent = "Pause";
+      pauseB.hidden = nextB.hidden = false;
+      stopB.textContent = "Stop playing";
+      if ("mediaSession" in navigator && window.MediaMetadata) {
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: p.getAttribute("data-title"), artist: "It Really Happened" }); } catch (e) {}
+      }
+    }
+    function next() {
+      clearTimeout(waitT);
+      if (!on) return;
+      if (played >= target - 45) { finish("Playback is over"); return; }
+      var p = queue.shift();
+      if (!p) { finish("You've heard all the stories you chose"); return; }
+      remember(p.getAttribute("data-slug"));
+      p.setAttribute("data-at", "0");
+      lastT = 0;
+      show(p);
+      status();
+      api.start(p);
+    }
+    function finish(text) {
+      on = false;
+      clearTimeout(waitT);
+      unlock();
+      if (!api.audio.paused) api.audio.pause();
+      label.textContent = text;
+      title.textContent = played >= 60 ? "You listened for " + minutes(played) + ". You can start again anytime." : "You can start again anytime.";
+      left.textContent = "";
+      pic.hidden = true;
+      pauseB.hidden = nextB.hidden = true;
+      stopB.textContent = "Close";
+      go.textContent = "Start playing";
+    }
+    go.addEventListener("click", function () {
+      queue = build(val("cm-mix"));
+      if (!queue.length) { flash("We couldn't find stories for this choice. Try a different one."); return; }
+      on = true;
+      target = (parseInt(val("cm-min"), 10) || 10) * 60;
+      played = 0;
+      now.hidden = false;
+      go.textContent = "Start over";
+      lockScreen();
+      next();
+    });
+    pauseB.addEventListener("click", function () {
+      if (!on) return;
+      if (api.audio.paused) api.audio.play().catch(function () {}); else api.audio.pause();
+    });
+    nextB.addEventListener("click", function () { if (on) next(); });
+    stopB.addEventListener("click", function () {
+      if (on) finish("You stopped playback");
+      else now.hidden = true;
+    });
+    api.audio.addEventListener("pause", function () { if (on) pauseB.textContent = "Resume"; });
+    api.audio.addEventListener("play", function () { if (on) pauseB.textContent = "Pause"; });
+    api.hooks.time = function (t) {
+      if (!on) return;
+      var d = t - lastT;
+      if (d > 0 && d < 2) played += d;
+      lastT = t;
+      status();
+    };
+    api.hooks.ended = function () {
+      if (!on) return;
+      label.textContent = "The next story starts in a moment";
+      if (document.hidden) next(); // timers sleep in a hidden tab; the next story starts right away
+      else waitT = setTimeout(next, 2500);
+    };
+    api.hooks.error = function () { if (on) waitT = setTimeout(next, 1500); };
+    api.hooks.manual = function () { if (on) finish("Playback stopped because you picked a story yourself"); };
+    if ("mediaSession" in navigator) {
+      try { navigator.mediaSession.setActionHandler("nexttrack", function () { if (on) next(); }); } catch (e) {}
+    }
+  }
+
+  // One player for the whole page, in the look of the site's player. It plays the recording itself (as on the site),
+  // so the principal's own listening here is never counted as a parent. The lighter copy when there is one (js/tier.js).
+  function setupPlayers() {
+    var audio = new Audio();
+    audio.preload = "none";
+    var cur = null;      // the .player that owns the sound now
+    var base = "";       // its recording, before the lighter copy is chosen
+    var watching = false;
+    var seeking = false;
+    var hooks = { time: null, ended: null, error: null, manual: null }; // play in class (setupClass) listens here
+    function fmt(t) {
+      if (!isFinite(t) || t < 0) return "--:--";
+      t = Math.floor(t);
+      return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2);
+    }
+    function part(p, sel) { return p.querySelector(sel); }
+    function ui(p, playing) {
+      var b = part(p, ".player__btn");
+      b.textContent = playing ? "⏸" : "▶";
+      b.classList.toggle("is-playing", playing);
+      b.setAttribute("aria-label", (playing ? "Pause" : "Play") + " the recording of " + p.getAttribute("data-title"));
+    }
+    function tierUrl(src) { return (window.ZkbTier && window.ZkbTier.pick(src)) || src; }
+    var backTo = 0;
+    function load(at) {
+      backTo = at || 0;
+      audio.src = tierUrl(base);
+      var go = audio.play();
+      if (go && go.catch) go.catch(function (e) { if (e && e.name !== "AbortError" && cur) ui(cur, false); });
+    }
+    function swap() { // a lighter or a heavier copy, from the same second
+      if (!cur) return;
+      var going = !audio.paused;
+      backTo = audio.currentTime || 0;
+      audio.src = tierUrl(base);
+      if (going) audio.play().catch(function () {});
+    }
+    function start(p, pct) {
+      if (cur && cur !== p) {
+        cur.setAttribute("data-at", String(audio.currentTime || 0));
+        audio.pause();
+        ui(cur, false);
+      }
+      cur = p;
+      base = p.getAttribute("data-src");
+      if (!watching && window.ZkbTier) { window.ZkbTier.watch(audio, swap); watching = true; }
+      p.setAttribute("data-pct", pct == null ? "" : String(pct));
+      load(parseFloat(p.getAttribute("data-at")) || 0);
+      ui(p, true);
+    }
+    audio.addEventListener("loadedmetadata", function () {
+      if (!cur) return;
+      var pct = parseFloat(cur.getAttribute("data-pct"));
+      if (isFinite(pct) && audio.duration) { audio.currentTime = pct / 100 * audio.duration; cur.setAttribute("data-pct", ""); }
+      else if (backTo) audio.currentTime = backTo;
+      backTo = 0;
+      part(cur, ".player__duration").textContent = fmt(audio.duration);
+    });
+    audio.addEventListener("play", function () { if (cur) ui(cur, true); });
+    audio.addEventListener("pause", function () { if (cur) ui(cur, false); });
+    audio.addEventListener("timeupdate", function () {
+      if (cur && hooks.time) hooks.time(audio.currentTime);
+      if (!cur || seeking || !audio.duration) return;
+      part(cur, ".player__seek").value = String(audio.currentTime / audio.duration * 100);
+      part(cur, ".player__current").textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener("ended", function () {
+      if (!cur) return;
+      ui(cur, false);
+      cur.setAttribute("data-at", "0");
+      part(cur, ".player__seek").value = "0";
+      part(cur, ".player__current").textContent = "0:00";
+      if (hooks.ended) hooks.ended(cur);
+    });
+    audio.addEventListener("error", function () {
+      if (!cur) return;
+      if (audio.error && audio.error.code >= 3 && window.ZkbTier && window.ZkbTier.failed(audio.currentSrc)) { swap(); return; } // no lighter copy: one step up
+      ui(cur, false);
+      flash("We couldn't play the story. Check your internet connection and try again.");
+      if (hooks.error) hooks.error(cur);
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest(".player__btn");
+      if (!b) return;
+      var p = b.closest(".player");
+      if (hooks.manual) hooks.manual();
+      if (p !== cur) { start(p); return; }
+      if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+    });
+    root.addEventListener("input", function (e) {
+      if (!e.target.classList.contains("player__seek")) return;
+      var p = e.target.closest(".player");
+      seeking = true;
+      if (p === cur && audio.duration) part(p, ".player__current").textContent = fmt(e.target.value / 100 * audio.duration);
+    });
+    root.addEventListener("change", function (e) {
+      if (!e.target.classList.contains("player__seek")) return;
+      var p = e.target.closest(".player");
+      seeking = false;
+      if (p !== cur && hooks.manual) hooks.manual();
+      var pct = parseFloat(e.target.value) || 0;
+      if (p === cur && audio.duration) audio.currentTime = pct / 100 * audio.duration;
+      else start(p, pct); // moving the bar of a story that is not playing starts it from there
+    });
+    return { start: start, audio: audio, hooks: hooks };
+  }
+})();
+</script>
+</body>
+</html>

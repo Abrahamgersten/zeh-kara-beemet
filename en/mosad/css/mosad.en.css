@@ -1,0 +1,93 @@
+/* The English page for schools (en/mosad/). It loads the Hebrew page's world as it is (../../mosad/css/mosad.css), so
+   every change there reaches this page too, and here only what English needs:
+   1. Latin type of the English brand, as on the English site (css/style.css html[lang="en"]): Fredoka for headings,
+      Heebo for text. On the Hebrew page that role is Suez One.
+   2. The mirror for left to right: the sun rises on the start side (left) and sets on the end side, the timeline and its
+      dots are on the left, bars fill from the left, the play triangle points right, the "for illustration" tag and the
+      plan flag sit on the end side.
+   3. Three facts instead of four (the Hebrew page counts members of the Hebrew WhatsApp groups and says "new recordings
+      every week"; neither is true for English yet, so they are not on this page). */
+
+/* ---- 1. type ---- */
+.ms-page { font-family: "Heebo", system-ui, sans-serif; }
+.ms-page h1, .ms-page h2, .ms-page h3, .ms-brand, .ms-promise__line, .ms-fact b, .ms-scene__clock time, .ms-player__title,
+.ms-sample__title, .ms-board__boxes b, .ms-plan__price, .ms-end h2 {
+  font-family: "Fredoka", "Heebo", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.ms-hero__title { line-height: 1.12; }
+.ms-hero .kin { padding-bottom: 0.2em; }
+.ms-promise__line { line-height: 1.35; }
+.ms-scene__clock time small { font-size: 0.55em; font-weight: 600; letter-spacing: 0.02em; color: var(--ms-ink-soft); }
+.ms-plan__price small { font-family: "Heebo", sans-serif; font-weight: 600; }
+
+/* ---- 2. the mirror ---- */
+.ms-sky__sun { right: auto; left: 0; transform: translate(-60px, 9vh); }
+html[data-time="noon"] .ms-sky__sun { transform: translate(calc(50vw - 75px), 6vh) scale(0.85); }
+html[data-time="evening"] .ms-sky__sun { transform: translate(calc(100vw - 140px), 74vh) scale(1.25); }
+html[data-time="night"] .ms-sky__sun { transform: translate(calc(100vw - 120px), 92vh); }
+.ms-sky__moon { right: auto; left: 3vw; box-shadow: inset 16px 6px 0 0 #fff1c4; }
+
+.ms-scene::before { right: auto; left: calc(0.9rem - 1.5px); }
+.ms-scene__clock time::before { right: auto; left: 0.35rem; }
+
+.ms-disc__icon { transform: none; }
+
+.ms-queue__item .ms-queue__bar { transform-origin: left center; }
+.ms-queue__item.is-on { transform: translateX(4px); }
+
+.ms-chat__time { left: auto; right: 0.6rem; }
+.ms-motion .ms-chat__bubble { transform-origin: left top; }
+
+.ms-board__tag { left: auto; right: 1rem; }
+.ms-board__rank li { grid-template-columns: 9.6rem minmax(0, 1fr) 2rem; }
+.ms-board__rank b { text-align: right; }
+.ms-bar::after { right: auto; left: 0; transform-origin: left center; }
+
+.ms-free__list { padding: 0 0 0 1.6rem; }
+.ms-plan__flag { right: auto; left: 1.2rem; }
+.ms-hero .kin--mark::after { transform-origin: left center; }
+
+/* the main button shines once, sweeping in the reading direction */
+@media (prefers-reduced-motion: no-preference) {
+  .ms-motion .ms-hero .btn--primary::after {
+    background: linear-gradient(80deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation-name: ms-shine-ltr;
+  }
+}
+@keyframes ms-shine-ltr { to { transform: translateX(120%); } }
+
+/* a phone number never breaks in the middle */
+.ms-phone { white-space: nowrap; }
+
+/* ---- 3. three facts ---- */
+.ms-facts { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.4fr); }
+
+/* ---- the form: errors that hold a button (a number from outside Israel, before it can open a page by itself) ---- */
+.ms-form__err p { margin: 0 0 0.7rem; }
+.ms-form__err .btn { min-height: 48px; }
+
+/* ---- the video (Bezalel's English video; hidden while js/mosad.config.js has no video.src) ---- */
+.ms-video { margin: -1.5rem auto 4.5rem; }
+.ms-video[hidden] { display: none; }
+.ms-video__frame { border-radius: var(--ms-r); overflow: hidden; background: #0b2233; box-shadow: var(--ms-shadow); }
+.ms-video__frame video { display: block; width: 100%; height: auto; max-height: 78vh; background: #0b2233; }
+
+@media (max-width: 860px) {
+  .ms-sky__moon { box-shadow: inset 11px 4px 0 0 #fff1c4; }
+  .ms-free__list { padding: 0; }
+  .ms-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-fact--word { grid-column: 1 / -1; }
+  .ms-video { margin: -0.8rem auto 3rem; }
+}
+/* full white on the board labels: at 92% they fall just under 4.5:1 on the teal box */
+.ms-board__boxes span { opacity: 1; }
+@media (max-width: 420px) {
+  .ms-board__rank li { grid-template-columns: 7.8rem minmax(0, 1fr) 1.6rem; }
+  /* the English labels are longer than the Hebrew ones: two short lines each, not four */
+  .ms-board__boxes { gap: 0.45rem; }
+  .ms-board__boxes p { padding: 0.7rem 0.3rem; }
+  .ms-board__boxes span { display: block; font-size: 0.8rem; line-height: 1.3; }
+}
