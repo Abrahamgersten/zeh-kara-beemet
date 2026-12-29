@@ -44,11 +44,11 @@
   .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.4rem auto 2rem; }
   .cat { --c: #ff8a65; --c-soft: #fff0eb; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -20px rgba(7, 34, 41, 0.5); }
-  .cat:nth-child(6n+2) { --c: #ffb627; --c-soft: #fff5dc; }
-  .cat:nth-child(6n+3) { --c: #34c38f; --c-soft: #e3f8ef; }
-  .cat:nth-child(6n+4) { --c: #4aa8ff; --c-soft: #e6f3ff; }
-  .cat:nth-child(6n+5) { --c: #a57cff; --c-soft: #f1ebff; }
-  .cat:nth-child(6n+6) { --c: #ef6fa6; --c-soft: #fdeaf3; }
+  .cat:nth-of-type(6n+2) { --c: #ffb627; --c-soft: #fff5dc; }
+  .cat:nth-of-type(6n+3) { --c: #34c38f; --c-soft: #e3f8ef; }
+  .cat:nth-of-type(6n+4) { --c: #4aa8ff; --c-soft: #e6f3ff; }
+  .cat:nth-of-type(6n+5) { --c: #a57cff; --c-soft: #f1ebff; }
+  .cat:nth-of-type(6n+6) { --c: #ef6fa6; --c-soft: #fdeaf3; }
   .cat__head { display: flex; align-items: center; gap: 0.6rem; background: var(--c-soft); padding: 0.75rem 1rem; border-bottom: 3px solid var(--c); }
   .cat__head img { width: 40px; height: 40px; flex: none; }
   .cat__head h3 { margin: 0; font-size: 1.08rem; }
@@ -59,6 +59,18 @@
   .qbtn:focus-visible { outline: 3px solid var(--c); }
   .qbtn .used { flex: none; font-size: 0.75rem; color: var(--ink-soft); background: #eef0f4; border-radius: 999px; padding: 0.05em 0.6em; align-self: center; }
   .qbtn.is-now { background: var(--c-soft); font-weight: 700; }
+  .group { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; font-size: 1.45rem; margin: 0.8rem 0 -0.3rem; }
+  .own { margin: 1.2rem auto 0; background: linear-gradient(135deg, #fff7dd, #ffeef6); border-radius: 20px; padding: 1.1rem 1.2rem;
+         box-shadow: 0 14px 30px -20px rgba(7, 34, 41, 0.5); border: 2px dashed #e9b949; }
+  .own h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
+  .own p { margin: 0.2rem 0 0.6rem; color: var(--ink-soft); }
+  .own textarea { width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.5; color: var(--ink); background: #fff; border: 2px solid #e6d3a3;
+                  border-radius: 14px; padding: 0.65rem 0.8rem; resize: vertical; min-height: 4.2rem; }
+  .own textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: #c98f00; }
+  .own__row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.55rem; flex-wrap: wrap; }
+  .own__count { font-size: 0.85rem; color: var(--ink-soft); }
+  .own__err { color: #b3261e; font-weight: 700; margin: 0.4rem 0 0; min-height: 1.2em; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .recent { margin: 0 auto 3rem; }
   .recent h2 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; margin: 0 0 0.6rem; }
   .recent table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; font-size: 0.95rem; }
@@ -84,7 +96,7 @@
   <div class="head__in">
     <a href="admin.html">למסך הניהול</a>
     <h1>🌙 שאלה לפני השינה</h1>
-    <p>בוחרים יום, ואז שאלה מהרשימה שלך. השאלה יוצאת ל"מה שולחים היום" עם הפרק של אותו יום, ולמחרת בבוקר מגיעות עד 15 תשובות נבחרות.</p>
+    <p>בוחרים יום, ואז שאלה מהרשימה שלך או שאלה שאתה כותב. השאלה יוצאת ל"מה שולחים היום" עם הפרק של אותו יום, ולמחרת בבוקר מגיעות עד 15 תשובות נבחרות.</p>
     <div class="days" id="days" role="group" aria-label="בחירת היום"></div>
   </div>
 </header>
@@ -92,6 +104,18 @@
 <main id="root" hidden>
   <div class="in">
     <section class="chosen" id="chosen" aria-live="polite"></section>
+    <!-- 29.12 (אברהם): "בממשק שאני יכול להזין את השאלות שאני אוכל גם לכתוב שאלה" -->
+    <section class="own" aria-labelledby="own-h">
+      <h2 id="own-h">✍️ שאלה שאתה כותב</h2>
+      <p>כותבים כאן שאלה משלך, והיא יוצאת למשפחות בדיוק כמו שאלה מהרשימה.</p>
+      <label class="sr" for="own-q">השאלה שלך</label>
+      <textarea id="own-q" rows="2" maxlength="300" placeholder="כתוב כאן את השאלה"></textarea>
+      <div class="own__row">
+        <span class="own__count" id="own-count">0 מתוך 300 תווים</span>
+        <button class="btn btn--main" type="button" id="own-go">זו השאלה שלי</button>
+      </div>
+      <p class="own__err" id="own-err" role="alert"></p>
+    </section>
     <div class="cats" id="cats"></div>
     <section class="recent" id="recent" hidden>
       <h2>שאלות שנבחרו ומה ענו</h2>
@@ -125,6 +149,8 @@ const ilDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusal
 const message = (q, day) => `🌙 *שאלה לפני השינה*\n\n*${q}*\n\nכשהילדים כבר במיטה, קראו להם את השאלה והקשיבו לתשובות. גם אבא ואמא עונים 😊\nכתבו כאן את התשובות של כל המשפחה, וכל מי שעונה מקבל עמוד קומיקס במתנה 🎁\nמחר בבוקר נפרסם כאן חלק מהתשובות.\n${PAGE}${day}`;
 
 let supabase = null, bank = null, picks = {}, used = {}, day = null, pending = null;
+// a question he writes himself: the chip on the family page says "שאלה לפני השינה", with the moon
+const OWN = { id: "own", name: "שאלה לפני השינה", icon: "crescent-moon" };
 
 function days() {
   const out = [], now = new Date();
@@ -179,7 +205,7 @@ function renderChosen() {
 
 function renderCats() {
   const now = picks[day] && picks[day].question;
-  $("cats").innerHTML = bank.cats.map((c) => `
+  $("cats").innerHTML = bank.cats.map((c, ci) => `${c.group && (ci === 0 || bank.cats[ci - 1].group !== c.group) ? `<h2 class="group">${esc(c.group)}</h2>` : ""}
     <section class="cat">
       <div class="cat__head"><img src="sheela/icons/${esc(c.icon)}.webp" alt="" width="40" height="40"><h3>${esc(c.name)}</h3></div>
       <ul>${c.qs.map((q, i) => `<li><button type="button" class="qbtn${q === now ? " is-now" : ""}" data-cat="${esc(c.id)}" data-i="${i}">
@@ -226,8 +252,8 @@ async function copy(text) {
   return ok;
 }
 
-function openSheet(c, i) {
-  pending = { c, q: c.qs[i] };
+function openSheet(c, i, text) {
+  pending = { c, q: text || c.qs[i] };
   $("sheet-day").textContent = `השאלה של ${dayName(day)}:`;
   $("sheet-q").textContent = pending.q;
   $("sheet").hidden = false;
@@ -273,6 +299,20 @@ async function init() {
       await refresh();
     }
   });
+  const ownQ = $("own-q");
+  ownQ.addEventListener("input", () => {
+    $("own-count").textContent = `${ownQ.value.trim().length} מתוך 300 תווים`;
+    $("own-err").textContent = "";
+  });
+  $("own-go").addEventListener("click", () => {
+    const text = ownQ.value.replace(/\s+/g, " ").trim();
+    if (text.length < 5) {
+      $("own-err").textContent = text ? "השאלה קצרה מדי. צריך לפחות 5 תווים." : "עוד לא כתבת שאלה.";
+      ownQ.focus();
+      return;
+    }
+    openSheet(OWN, 0, text);
+  });
   $("sheet-no").addEventListener("click", closeSheet);
   $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
@@ -284,6 +324,7 @@ async function init() {
     $("sheet-ok").disabled = false;
     closeSheet();
     if (error) { toast("השמירה לא הצליחה. נסו שוב."); return; }
+    if (c === OWN) { ownQ.value = ""; $("own-count").textContent = "0 מתוך 300 תווים"; }
     toast(`נבחרה! ${whenText(day)}`);
     await refresh();
     $("chosen").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });

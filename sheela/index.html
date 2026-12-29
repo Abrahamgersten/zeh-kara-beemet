@@ -110,6 +110,17 @@
   .done p { margin: 0 0 0.8rem; color: #e8edff; }
   .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
   .names li { background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 0.2em 0.9em; font-weight: 700; }
+  .gifts { display: grid; gap: 1.8rem; margin: 0.4rem 0 0.4rem; }
+  .gift-item { margin: 0; }
+  .gift-item figcaption { font-weight: 800; color: var(--gold); margin: 0 0 0.45rem; font-size: 1.05rem; }
+  .gift-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .wa { display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-weight: 800; font-size: 1.08rem; color: #fff; cursor: pointer;
+        border: 0; border-radius: 999px; padding: 0.8rem 1.4rem; background: #0e7a3f; box-shadow: 0 12px 26px -12px rgba(14, 122, 63, 0.9); }
+  .wa svg { width: 1.35em; height: 1.35em; fill: currentColor; flex: none; }
+  .wa:disabled, .gift-acts .ghost:disabled { opacity: 0.7; cursor: progress; }
+  .wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .gift-acts .ghost { margin-top: 0; }
+  .gift-note { min-height: 1.3em; margin: 0.55rem 0 0; font-size: 0.92rem; color: #ffe3a3; }
   .gift { margin: 0.4rem auto 0.6rem; border-radius: var(--r-md); overflow: hidden; background: var(--cream); aspect-ratio: 1200 / 1697;
           width: min(100%, 420px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6); }
   .gift img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -180,9 +191,21 @@
     <h2>תודה, משפחה! 🎉</h2>
     <p id="done-text"></p>
     <ul class="names" id="done-names"></ul>
-    <p>והנה עמוד קומיקס במתנה, לקרוא יחד:</p>
-    <div class="gift"><img id="comic" src="data:," alt="עמוד קומיקס מתוך החוברת חיוך עם משמעות"></div>
-    <p class="tip">כדי לשמור את הקומיקס, לוחצים עליו לחיצה ארוכה ובוחרים "שמירת תמונה".</p>
+    <p id="gift-h">והנה עמוד קומיקס במתנה, לקרוא יחד:</p>
+    <!-- 29.12 (אברהם): "שיהיה אפשרות להוריד את עמוד הקומיקס הזה ולשלוח לעצמי בוואטסאפ כתמונה". כל מי שענה מקבל עמוד משלו -->
+    <div class="gifts" id="gifts"></div>
+    <p class="tip">"שליחה בוואטסאפ" פותחת את רשימת האפליקציות בטלפון. בוחרים וואטסאפ, ואז את מי ששולחים לו, ואפשר גם לעצמכם.</p>
+    <template id="gift-tpl">
+      <figure class="gift-item">
+        <figcaption></figcaption>
+        <div class="gift"><img src="data:," alt="עמוד קומיקס מתוך החוברת חיוך עם משמעות"></div>
+        <div class="gift-acts">
+          <button class="wa" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg><span>שליחה בוואטסאפ</span></button>
+          <button class="ghost" type="button" data-save>הורדת התמונה</button>
+        </div>
+        <p class="gift-note" aria-live="polite"></p>
+      </figure>
+    </template>
     <button class="ghost" type="button" id="again">עוד מישהו במשפחה רוצה לענות</button>
   </section>
 
@@ -228,6 +251,65 @@ const $ = (id) => document.getElementById(id);
 const API = `${SUPABASE_URL}/rest/v1/rpc/`;
 const H = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" };
 const COMIC = (n) => `${SUPABASE_URL}/storage/v1/object/public/wa-media/promo/comics/comic-${String(n).padStart(2, "0")}.jpg`;
+// the comic as a file, fetched as soon as the thank-you screen shows, so that "שליחה בוואטסאפ" opens the share sheet at once
+// (Safari refuses navigator.share after a slow fetch inside the click)
+const comicFiles = {};
+function comicFile(n) {
+  if (!comicFiles[n]) {
+    comicFiles[n] = fetch(COMIC(n)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
+      .then((b) => (comicFiles[n].file = new File([b], `zeh-kara-beemet-comic-${String(n).padStart(2, "0")}.jpg`, { type: "image/jpeg" })));
+    comicFiles[n].catch(() => { delete comicFiles[n]; });
+  }
+  return comicFiles[n];
+}
+function saveFile(file) {
+  const url = URL.createObjectURL(file);
+  const a = Object.assign(document.createElement("a"), { href: url, download: file.name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const SAVED = "שמרנו את התמונה. עכשיו פותחים את וואטסאפ ומצרפים אותה מהגלריה או מהקבצים.";
+async function comicAction(n, kind, btn, note) {
+  note.textContent = "";
+  const ready = comicFiles[n] && comicFiles[n].file;
+  btn.disabled = true;
+  try {
+    const file = ready || await comicFile(n);
+    if (kind === "share" && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        saveFile(file);
+        note.textContent = SAVED;
+      }
+    } else {
+      saveFile(file);
+      note.textContent = kind === "share" ? SAVED : "התמונה נשמרה.";
+    }
+  } catch {
+    note.textContent = "לא הצלחנו להכין את התמונה. בדקו שיש אינטרנט ונסו שוב.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+function showGifts(list) {
+  $("gift-h").textContent = list.length > 1 ? "והנה עמוד קומיקס במתנה לכל מי שענה, לקרוא יחד:" : "והנה עמוד קומיקס במתנה, לקרוא יחד:";
+  $("gifts").replaceChildren(...list.map(({ n, name }) => {
+    const node = $("gift-tpl").content.firstElementChild.cloneNode(true);
+    const cap = node.querySelector("figcaption");
+    if (list.length > 1) cap.textContent = `המתנה של ${name}`;
+    else cap.remove();
+    node.querySelector("img").src = COMIC(n);
+    const note = node.querySelector(".gift-note");
+    node.querySelector("[data-share]").addEventListener("click", (e) => comicAction(n, "share", e.currentTarget, note));
+    node.querySelector("[data-save]").addEventListener("click", (e) => comicAction(n, "save", e.currentTarget, note));
+    comicFile(n).catch(() => {});
+    return node;
+  }));
+}
 const AVATARS = ["🦁", "🐻", "🦊", "🐰", "🐼", "🦉", "🐯", "🐨", "🐧", "🦒"];
 const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");
@@ -326,7 +408,7 @@ async function load() {
   slug = "bq-" + day.replace(/-/g, "");
   $("qtext").textContent = q.question;
   $("date").textContent = dateText(day);
-  const cat = bank && bank.cats.find((c) => c.name === q.topic || c.icon === q.icon);
+  const cat = bank && (bank.cats.find((c) => c.name === q.topic) || (!q.topic && bank.cats.find((c) => c.icon === q.icon)));
   $("topic-name").textContent = (cat && cat.head) || q.topic || "שאלה לפני השינה";
   const icon = q.icon || (cat && cat.icon);
   if (icon) $("topic-icon").src = `icons/${icon}.webp`;
@@ -363,7 +445,7 @@ $("form").addEventListener("submit", async (e) => {
   const comics = [], sent = [];
   try {
     for (const f of filled) {
-      if (DEMO) { comics.push(1); sent.push(f); continue; }
+      if (DEMO) { comics.push(sent.length + 1); sent.push(f); continue; }
       const r = await fetch(API + "kid_answer_submit", {
         method: "POST", headers: H,
         body: JSON.stringify({ p_slug: slug, p_name: f.name, p_age: f.age, p_answer: f.answer, p_consent: $("consent").checked, p_visitor: visitor() }),
@@ -388,7 +470,7 @@ $("form").addEventListener("submit", async (e) => {
     ? " אולי נבחר חלק מהן, ואז הן יופיעו מחר בבוקר בקבוצה."
     : " בלי הסכמה לפרסם, הן נשארות רק אצלנו.");
   $("done-names").replaceChildren(...sent.map((f) => Object.assign(document.createElement("li"), { textContent: f.name })));
-  $("comic").src = COMIC(comics[0] || 1);
+  showGifts(sent.map((f, i) => ({ n: comics[i] || 1, name: f.name })));
   show("done");
   window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 });
