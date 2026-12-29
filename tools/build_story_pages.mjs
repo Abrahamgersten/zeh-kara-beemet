@@ -465,7 +465,16 @@ ${invite ? `<script src="${root}js/plans.config.js" defer></script>
 let stale = 0;
 let written = 0;
 
+// Avraham's rule for English: only "Hashem", never "God" / "G-d" (30.12: one teaser from Berele's registry still had
+// "G-d-fearing"). The English pages are cleaned here, whatever the source says.
+const EN_DIR = `${path.sep}en${path.sep}`;
+function hashemOnly(s) {
+  return s.replace(/\bG-d-fearing\b/g, "in awe of Hashem").replace(/\bGod-fearing\b/g, "in awe of Hashem")
+    .replace(/\bG-d\b/g, "Hashem").replace(/\bGod\b/g, "Hashem");
+}
+
 function emit(file, content) {
+  if (file.includes(EN_DIR)) content = hashemOnly(content);
   // git on Windows (autocrlf) may hand the files back with CRLF - that is not a content change
   const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") : null;
   if (current === content) return;

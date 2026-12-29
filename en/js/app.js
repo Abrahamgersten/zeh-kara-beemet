@@ -58,7 +58,7 @@ const CATEGORIES = [
       },
       {
         title: "Water in the Desert",
-        description: "A true story about the holy Baal Shem Tov and a thirsty student who learned, in the middle of the desert, that G-d takes care of us long before we even know we need help.",
+        description: "A true story about the holy Baal Shem Tov and a thirsty student who learned, in the middle of the desert, that Hashem takes care of us long before we even know we need help.",
         image: "../assets/images/en/baal-shem-tov-water.jpeg",
         audio: "../assets/audio/en/baal-shem-tov-water-sfx3.mp3",
       },
@@ -88,7 +88,7 @@ const CATEGORIES = [
       },
       {
         title: "The Boy and the Flute",
-        description: "A true story about the Baal Shem Tov and a simple village boy who didn't know how to pray or learn Torah - and what he did to show G-d how much he loved Him.",
+        description: "A true story about the Baal Shem Tov and a simple village boy who didn't know how to pray or learn Torah - and what he did to show Hashem how much he loved Him.",
         image: "../assets/images/en/besht-flute-boy.jpeg",
         audio: "../assets/audio/en/besht-flute-boy-sfx3.mp3",
       },
@@ -1075,7 +1075,7 @@ const CATEGORIES = [
       {
         title: "A Thought on Parashat Bereishit",
         parasha: "בראשית",
-        description: "What does it mean that man was created \"in the image of G-d\"? An idea about the tremendous power that every single Jew holds - and why we should never take it for granted.",
+        description: "What does it mean that man was created \"in the image of Hashem\"? An idea about the tremendous power that every single Jew holds - and why we should never take it for granted.",
         image: "../assets/images/en/parasha-idea-bereishit.jpeg",
         audio: "../assets/audio/en/parasha-idea-bereishit-sfx3.mp3",
         pdf: "../assets/pdf/parasha-idea-bereishit-en.pdf",
