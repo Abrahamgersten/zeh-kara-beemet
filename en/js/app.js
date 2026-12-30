@@ -1063,6 +1063,13 @@ const CATEGORIES = [
         audio: "../assets/audio/en/parasha-vayeshev-sfx4.mp3",
       },
       {
+        title: "Parashat Vayigash",
+        parasha: "ויגש",
+        description: "Yehuda steps up to Yosef and offers to stay in Egypt as a slave in place of Binyamin. Yosef tells his brothers who he really is and calms them down, the wagons he sends bring Yaakov's spirit back to life, and Yaakov and his whole family, seventy people, go down to Egypt and settle in the land of Goshen.",
+        image: "../assets/images/en/parasha-vayigash.jpeg",
+        audio: "../assets/audio/en/parasha-vayigash-sfx3.mp3",
+      },
+      {
         title: "Parashat Vayechi",
         parasha: "ויחי",
         description: "Yaakov Avinu blesses Efraim and Menashe with the words \"May Hashem make you like Efraim and Menashe\", blesses all of his sons before he passes away, and is buried in the Cave of Machpelah as he asked. Yosef calms his brothers' fears, and here the book of Bereishit comes to an end.",
