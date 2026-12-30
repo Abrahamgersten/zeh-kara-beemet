@@ -1062,6 +1062,13 @@ const CATEGORIES = [
         image: "../assets/images/en/parasha-vayeshev-v3.jpeg",
         audio: "../assets/audio/en/parasha-vayeshev-sfx4.mp3",
       },
+      {
+        title: "Parashat Vayechi",
+        parasha: "ויחי",
+        description: "Yaakov Avinu blesses Efraim and Menashe with the words \"May Hashem make you like Efraim and Menashe\", blesses all of his sons before he passes away, and is buried in the Cave of Machpelah as he asked. Yosef calms his brothers' fears, and here the book of Bereishit comes to an end.",
+        image: "../assets/images/en/parasha-vayechi.jpeg",
+        audio: "../assets/audio/en/parasha-vayechi-sfx3.mp3",
+      },
     ],
   },
   {
