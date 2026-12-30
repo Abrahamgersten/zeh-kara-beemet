@@ -1069,6 +1069,13 @@ const CATEGORIES = [
         image: "../assets/images/en/parasha-vayechi.jpeg",
         audio: "../assets/audio/en/parasha-vayechi-sfx3.mp3",
       },
+      {
+        title: "Parashat Shemot",
+        parasha: "שמות",
+        description: "The children of Israel are made slaves in Egypt, and baby Moshe is hidden in a basket among the reeds and saved by Pharaoh's daughter. Moshe runs away to Midian and meets Yitro, Hashem calls to him from the burning bush and sends him to take the children of Israel out of Egypt, and Pharaoh refuses to let them go.",
+        image: "../assets/images/en/parasha-shemot.jpeg",
+        audio: "../assets/audio/en/parasha-shemot-sfx3.mp3",
+      },
     ],
   },
   {
