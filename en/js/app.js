@@ -1063,6 +1063,13 @@ const CATEGORIES = [
         audio: "../assets/audio/en/parasha-vayeshev-sfx4.mp3",
       },
       {
+        title: "Parashat Miketz",
+        parasha: "מקץ",
+        description: "Pharaoh dreams two strange dreams, and Yosef is brought out of prison to explain them. Yosef becomes second to the king of Egypt, the seven years of plenty and the seven years of famine come, the brothers go down to Egypt to buy food and do not recognize him, and the silver goblet is found in Binyamin's sack.",
+        image: "../assets/images/en/parasha-miketz.jpeg",
+        audio: "../assets/audio/en/parasha-miketz-sfx3.mp3",
+      },
+      {
         title: "Parashat Vayigash",
         parasha: "ויגש",
         description: "Yehuda steps up to Yosef and offers to stay in Egypt as a slave in place of Binyamin. Yosef tells his brothers who he really is and calms them down, the wagons he sends bring Yaakov's spirit back to life, and Yaakov and his whole family, seventy people, go down to Egypt and settle in the land of Goshen.",
