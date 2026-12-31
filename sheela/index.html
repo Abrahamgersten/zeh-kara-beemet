@@ -246,6 +246,7 @@
 
 <script type="module">
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../js/supabase-config.js";
+import { giftFor, ORDER } from "../js/comic-gift.js";
 
 const $ = (id) => document.getElementById(id);
 const API = `${SUPABASE_URL}/rest/v1/rpc/`;
@@ -445,14 +446,13 @@ $("form").addEventListener("submit", async (e) => {
   const comics = [], sent = [];
   try {
     for (const f of filled) {
-      if (DEMO) { comics.push(sent.length + 1); sent.push(f); continue; }
+      if (DEMO) { comics.push(ORDER[sent.length % ORDER.length]); sent.push(f); continue; }
       const r = await fetch(API + "kid_answer_submit", {
         method: "POST", headers: H,
         body: JSON.stringify({ p_slug: slug, p_name: f.name, p_age: f.age, p_answer: f.answer, p_consent: $("consent").checked, p_visitor: visitor() }),
       });
       if (!r.ok) throw new Error(String(r.status));
-      const { comic } = await r.json();
-      comics.push(comic);
+      comics.push(giftFor(slug, f.name, (await r.json()).comic));
       sent.push(f);
       f.card.remove();
     }
