@@ -143,6 +143,8 @@
   .add:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .add span { font-size: 1.4rem; line-height: 1; }
 
+  .from { margin-top: 1.2rem; }
+  .from .lbl { color: #e8edff; }
   .consent { display: flex; gap: 0.65rem; align-items: flex-start; margin: 1.3rem 0 0.3rem; color: #e8edff; font-size: 0.95rem; cursor: pointer; }
   .consent input { width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; flex: none; accent-color: var(--gold); }
   .send { width: 100%; margin-top: 0.9rem; font: inherit; font-weight: 800; font-size: 1.15rem; color: #3a2200; cursor: pointer; border: 0;
@@ -242,8 +244,13 @@
       <div class="members" id="members"></div>
       <button class="add" type="button" id="add"><span aria-hidden="true">＋</span> עוד מישהו מהמשפחה עונה</button>
 
+      <div class="from">
+        <label class="lbl" for="family">שם המשפחה או העיר (לא חובה)</label>
+        <input class="in" id="family" maxlength="40" autocomplete="off" placeholder="למשל: משפחת כהן, או בני ברק">
+      </div>
+
       <label class="consent"><input type="checkbox" id="consent">
-        <span>אנחנו מסכימים שהתשובות יתפרסמו באתר ובקבוצות שלנו, עם השם הפרטי והגיל.</span></label>
+        <span>אנחנו מסכימים שהתשובות יתפרסמו באתר ובקבוצות שלנו, עם השם הפרטי, הגיל, ושם המשפחה או העיר אם כתבנו.</span></label>
       <button class="send" type="submit" id="send">שולחים את התשובות 🌙</button>
       <p class="status" id="status" aria-live="polite"></p>
     </form>
@@ -544,13 +551,14 @@ $("form").addEventListener("submit", async (e) => {
   const btn = $("send");
   btn.disabled = true;
   status.textContent = "שולחים...";
+  try { localStorage.setItem("zk_family_from", $("family").value.trim()); } catch {}
   const comics = [], sent = [];
   try {
     for (const f of filled) {
       if (DEMO) { comics.push(ORDER[sent.length % ORDER.length]); sent.push(f); continue; }
       const r = await fetch(API + "kid_answer_submit", {
         method: "POST", headers: H,
-        body: JSON.stringify({ p_slug: slug, p_name: f.name, p_age: f.age, p_answer: f.answer, p_consent: $("consent").checked, p_visitor: visitor() }),
+        body: JSON.stringify({ p_slug: slug, p_name: f.name, p_age: f.age, p_answer: f.answer, p_consent: $("consent").checked, p_visitor: visitor(), p_family: $("family").value.trim() || null }),
       });
       if (!r.ok) throw new Error(String(r.status));
       comics.push(giftFor(slug, f.name, (await r.json()).comic));
@@ -584,6 +592,7 @@ $("again").addEventListener("click", () => {
   $("members").querySelector("input").focus();
 });
 
+try { $("family").value = localStorage.getItem("zk_family_from") || ""; } catch {}
 load();
 </script>
 </body>

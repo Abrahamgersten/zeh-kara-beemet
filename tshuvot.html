@@ -160,6 +160,7 @@ function render() {
       const a = el("article", "a");
       const top = el("div", "a-top");
       top.append(el("span", "name", r.name));
+      if (r.family) top.append(el("span", "age", r.family));
       if (r.age) top.append(el("span", "age", `גיל ${r.age}`));
       if (admin) {
         const [cls, label] = !r.consent ? ["no", "ההורים לא הסכימו לפרסם"] : r.approved ? ["ok", "מוצגת לכולם"]
@@ -180,7 +181,7 @@ function render() {
       const b = el("button", "copy", "העתקת התשובות של השאלה הזו");
       b.type = "button";
       b.addEventListener("click", async () => {
-        const txt = g.question + "\n\n" + rows.map((r) => `${r.name}${r.age ? " (" + r.age + ")" : ""}: ${r.answer}`).join("\n");
+        const txt = g.question + "\n\n" + rows.map((r) => `${r.name}${r.age ? " (" + r.age + ")" : ""}${r.family ? ", " + r.family : ""}: ${r.answer}`).join("\n");
         try { await navigator.clipboard.writeText(txt); b.textContent = "הועתק"; }
         catch { b.textContent = "ההעתקה לא הצליחה"; }
         setTimeout(() => { b.textContent = "העתקת התשובות של השאלה הזו"; }, 2000);

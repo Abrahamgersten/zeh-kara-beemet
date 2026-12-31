@@ -83,13 +83,15 @@
       <form id="q-form" class="auth-card__form" novalidate>
         <label class="auth-card__label" for="q-name">השם הפרטי של הילד או הילדה</label>
         <input id="q-name" class="auth-card__input" maxlength="30" autocomplete="off" required>
+        <label class="auth-card__label" for="q-family">שם המשפחה או העיר (לא חובה)</label>
+        <input id="q-family" class="auth-card__input" maxlength="40" autocomplete="off" placeholder="למשל: משפחת כהן, או בני ברק">
         <label class="auth-card__label" for="q-age">בן או בת כמה?</label>
         <select id="q-age" class="auth-card__input"></select>
         <label class="auth-card__label" for="q-answer">התשובה</label>
         <textarea id="q-answer" class="auth-card__input" maxlength="400" required aria-describedby="q-hint"></textarea>
         <p class="q-hint" id="q-hint">אפשר שההורים יכתבו את מה שהילד אומר, במילים שלו.</p>
         <label class="q-consent"><input type="checkbox" id="q-consent">
-          <span>אנחנו מסכימים שהתשובה תתפרסם באתר ובקבוצות שלנו, עם השם הפרטי והגיל.</span></label>
+          <span>אנחנו מסכימים שהתשובה תתפרסם באתר ובקבוצות שלנו, עם השם הפרטי, הגיל, ושם המשפחה או העיר אם כתבנו.</span></label>
         <button class="btn btn--primary" type="submit" id="q-send">שליחה, וקומיקס במתנה 🎁</button>
         <p class="auth-card__status" id="q-status" aria-live="polite"></p>
       </form>
@@ -201,12 +203,13 @@ $("q-form").addEventListener("submit", async (e) => {
   if (answer.length < 2) { status.textContent = "חסרה התשובה. כתבו אותה בתיבה."; status.classList.add("q-error"); $("q-answer").focus(); return; }
   const btn = $("q-send");
   btn.disabled = true; status.textContent = "שולחים...";
+  try { localStorage.setItem("zk_family_from", $("q-family").value.trim()); } catch {}
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/kid_answer_submit`, {
       method: "POST",
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ p_slug: slug, p_name: name, p_age: Number($("q-age").value) || null, p_answer: answer,
-                             p_consent: $("q-consent").checked, p_visitor: visitor() }),
+                             p_consent: $("q-consent").checked, p_visitor: visitor(), p_family: $("q-family").value.trim() || null }),
     });
     if (!r.ok) throw new Error(String(r.status));
     const comic = giftFor(slug, name, (await r.json()).comic);
@@ -237,6 +240,7 @@ $("q-again").addEventListener("click", () => {
   show("q-ask"); $("q-name").focus();
 });
 
+try { $("q-family").value = localStorage.getItem("zk_family_from") || ""; } catch {}
 load();
 </script>
 </body>
