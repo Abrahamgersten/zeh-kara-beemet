@@ -1,0 +1,22 @@
+name: Refresh the limited public site
+on:
+  schedule:
+    - cron: "0 22 * * 6"   # Saturday night in Israel: last week's parasha moves on
+    - cron: "30 13 * * *"  # daily, after 14:00 releases
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build_open_site.mjs
+      - run: |
+          git config user.name "open-site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add sipurim sitemap.xml
+          git diff --cached --quiet || (git commit -m "Refresh the limited public site" && git push)
