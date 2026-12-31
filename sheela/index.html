@@ -52,6 +52,51 @@
   .topic img { width: 28px; height: 28px; }
   .qtext { font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 6vw, 1.8rem); line-height: 1.38; margin: 0.8rem 0 0; text-wrap: balance; }
 
+  /* 31.12 (אברהם): "שיציג את זה בצורה מעניינת כמו איזה קלף שמתהפך" - the question waits face down, a tap turns it over */
+  .flip { position: relative; perspective: 1200px; }
+  .flip__inner { display: grid; transform-style: preserve-3d; transform: rotateY(0deg) rotateX(var(--tx, 0deg));
+                 transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .flip.is-open .flip__inner { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; min-width: 0; min-height: 21rem; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .face.qcard { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+                border: 6px solid var(--gold); }
+  .qtext:focus { outline: none; }
+  .back { font: inherit; color: var(--cream); cursor: pointer; border: 6px solid var(--gold); border-radius: var(--r-lg); padding: 1.4rem 1rem;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; position: relative; overflow: hidden;
+          background: radial-gradient(90% 70% at 50% 38%, #3a57b0, #1c2f73 60%, #14215a); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+          touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .back::before { content: ""; position: absolute; inset: 10px; border: 2px dashed rgba(255, 203, 92, 0.55); border-radius: 16px; pointer-events: none; }
+  .back:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .back__mark { font-family: var(--display); font-size: 6.2rem; line-height: 1; color: var(--gold); text-shadow: 0 0 28px rgba(255, 215, 110, 0.55); }
+  .back__title { font-family: var(--display); font-size: 1.6rem; line-height: 1.25; }
+  .back__cta { background: linear-gradient(180deg, #ffd97a, #ffb627); color: #3a2200; font-weight: 800; border-radius: 999px; padding: 0.55rem 1.3rem; }
+  .back__star { position: absolute; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+  .spark { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 1.4rem; line-height: 1; color: var(--gold); z-index: 2; }
+  .close-card { display: block; margin: 0.7rem auto 0; font: inherit; font-size: 0.95rem; color: #c9d4ff; background: transparent; border: 0;
+                cursor: pointer; text-decoration: underline; text-underline-offset: 4px; padding: 0.5rem 0.8rem; min-height: 44px; }
+  .close-card:focus-visible { outline: 3px solid var(--gold); border-radius: 10px; }
+  .w { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flip:not(.is-open) { animation: float 4.5s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(-9px) rotate(0.8deg); } }
+    .back { transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
+    .back:active { transform: scale(0.97); }
+    .back__star { animation: twinkle 2.4s ease-in-out infinite; }
+    .back__mark { animation: peek 4.5s ease-in-out infinite; }
+    @keyframes peek { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-12deg) scale(1.08); } 84% { transform: rotate(10deg) scale(1.08); } 92% { transform: rotate(-4deg); } }
+    .flip.is-open .w { animation: word 0.4s cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(0.5s + var(--i) * 70ms); }
+    @keyframes word { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: none; } }
+    #after:not([hidden]) > * { animation: word 0.45s cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: 0.6s; }
+    #after:not([hidden]) > form { animation-delay: 0.68s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flip__inner, .flip.is-open .flip__inner { transform: none; transition: none; }
+    .face { transition: opacity 0.25s ease, visibility 0.25s; }
+    .face.qcard { transform: none; opacity: 0; visibility: hidden; }
+    .flip.is-open .face.qcard { opacity: 1; visibility: visible; }
+    .flip.is-open .back { opacity: 0; visibility: hidden; }
+  }
+
   .how { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
   .how li { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-md);
             padding: 0.8rem 0.5rem; text-align: center; font-size: 0.9rem; line-height: 1.4; color: #e8edff; }
@@ -160,12 +205,27 @@
   <p id="loading" class="status" role="status">טוענים את השאלה...</p>
 
   <main id="ask" hidden>
-    <section class="qcard" aria-labelledby="qtext">
-      <span class="topic" id="topic"><img id="topic-icon" src="data:," alt="" width="28" height="28"><span id="topic-name"></span></span>
-      <h2 class="qtext" id="qtext"></h2>
-    </section>
+    <div class="flip" id="flip">
+      <div class="flip__inner">
+        <button type="button" class="face back" id="back">
+          <span class="back__star" style="top:1.6rem;right:2rem" aria-hidden="true">✦</span>
+          <span class="back__star" style="top:4.5rem;left:2.4rem;animation-delay:.8s" aria-hidden="true">✧</span>
+          <span class="back__star" style="bottom:3.2rem;right:2.8rem;animation-delay:1.5s" aria-hidden="true">✧</span>
+          <span class="back__star" style="bottom:1.8rem;left:2rem;animation-delay:.4s" aria-hidden="true">✦</span>
+          <span class="back__mark" aria-hidden="true">?</span>
+          <span class="back__title">הקלף של הערב</span>
+          <span class="back__cta">לוחצים והופכים</span>
+        </button>
+        <section class="face qcard" id="front" aria-labelledby="qtext" inert>
+          <span class="topic" id="topic"><img id="topic-icon" src="data:," alt="" width="28" height="28"><span id="topic-name"></span></span>
+          <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+        </section>
+      </div>
+    </div>
     <p class="demo" id="demo-note" hidden>זו דוגמה: כך המשפחות יראו את הדף. מה שכותבים כאן לא נשמר.</p>
 
+    <div id="after" hidden>
+    <button type="button" class="close-card" id="close-card">להחזיר את הקלף ולהפוך שוב</button>
     <ol class="how" aria-label="איך עושים את זה">
       <li><b aria-hidden="true">🛏️</b>כשהילדים במיטה, קוראים להם את השאלה</li>
       <li><b aria-hidden="true">👂</b>כל אחד עונה, גם אבא ואמא</li>
@@ -185,6 +245,7 @@
       <button class="send" type="submit" id="send">שולחים את התשובות 🌙</button>
       <p class="status" id="status" aria-live="polite"></p>
     </form>
+    </div>
   </main>
 
   <section id="done" class="done" hidden aria-live="polite">
@@ -407,7 +468,12 @@ async function load() {
   if (!q || !q.question) { show("none"); return; }
   day = q.day;
   slug = "bq-" + day.replace(/-/g, "");
-  $("qtext").textContent = q.question;
+  // one span per word, so the question writes itself in after the card turns
+  $("qtext").replaceChildren(...q.question.trim().split(/\s+/).flatMap((word, i) => {
+    const s = Object.assign(document.createElement("span"), { className: "w", textContent: word });
+    s.style.setProperty("--i", i);
+    return i ? [" ", s] : [s];
+  }));
   $("date").textContent = dateText(day);
   const cat = bank && (bank.cats.find((c) => c.name === q.topic) || (!q.topic && bank.cats.find((c) => c.icon === q.icon)));
   $("topic-name").textContent = (cat && cat.head) || q.topic || "שאלה לפני השינה";
@@ -419,6 +485,39 @@ async function load() {
 }
 
 $("add").addEventListener("click", () => addMember(true));
+
+function sparks() {
+  if (reduce) return;
+  for (let i = 0; i < 16; i++) {
+    const s = Object.assign(document.createElement("span"), { className: "spark", textContent: i % 3 ? "✦" : "★" });
+    s.setAttribute("aria-hidden", "true");
+    $("flip").appendChild(s);
+    const a = (i / 16) * Math.PI * 2, r = 150 + Math.random() * 60;
+    s.animate([
+      { transform: "translate(-50%, -50%) scale(0.5)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r * 1.15}px)) scale(1.1) rotate(120deg)`, opacity: 0 },
+    ], { duration: 900, delay: 250, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }).onfinish = () => s.remove();
+  }
+}
+function turnCard(open) {
+  $("flip").classList.toggle("is-open", open);
+  $("front").inert = !open;
+  $("back").inert = open;
+  if (!open) { $("back").focus({ preventScroll: true }); return; }
+  $("after").hidden = false;
+  $("qtext").focus({ preventScroll: true });
+  sparks();
+  if (navigator.vibrate) navigator.vibrate(20);
+}
+$("back").addEventListener("click", () => turnCard(true));
+// a sideways swipe on the card turns it too
+let swipeX = null;
+$("back").addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+$("back").addEventListener("pointerup", (e) => { if (swipeX !== null && Math.abs(e.clientX - swipeX) > 45) turnCard(true); swipeX = null; });
+$("close-card").addEventListener("click", () => {
+  turnCard(false);
+  $("flip").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+});
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
