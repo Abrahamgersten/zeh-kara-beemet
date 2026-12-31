@@ -61,10 +61,12 @@ const name = (cat, ep) => {
 };
 const images = (ep) => ep.imageA ? [ep.imageA, ep.imageB] : (ep.images || (ep.image ? [ep.image] : [])).slice(0, 1);
 
+const slugOf = (ep) => path.basename(ep.audio || images(ep)[0] || "").replace(/\.[a-z0-9]+$/i, "").replace(/-sfx\d*$/i, "");
+
 function openCard(cat, ep, up) {
   const pics = images(ep).map((src, i) => `<img src="${up}${esc(src)}" alt="${esc(name(cat, ep))}${i ? " - תמונה ב" : ""}" loading="lazy">`).join("");
   const audio = ep.audio ? `<audio controls preload="none" src="${up}${esc(ep.audio)}">הדפדפן לא תומך בהשמעה.</audio>` : "";
-  return `<article class="card">${pics}<h3>${esc(name(cat, ep))}</h3><p>${esc(ep.description)}</p>${audio}</article>`;
+  return `<article class="card">${pics}<h3><a href="${up}${OUT}/${cat.id}/${slugOf(ep)}/">${esc(name(cat, ep))}</a></h3><p>${esc(ep.description)}</p>${audio}</article>`;
 }
 const lockedList = (cat, eps, up) => !eps.length ? "" : `
 <h3 class="more">🔒 עוד ${eps.length} פרקים פתוחים למנויים</h3>
@@ -93,6 +95,7 @@ const page = ({ url, title, desc, image, up, body, ld }) => `<!DOCTYPE html>
 <body>
 ${body}
 <footer><a href="${up}${OUT}/">זה קרה באמת</a> · <a href="${up}about.html">אודות</a> · <a href="${up}${OFFER}">מנוי</a></footer>
+<script src="${up}js/marketing.js" defer></script>
 <script>document.addEventListener("play",function(e){document.querySelectorAll("audio").forEach(function(a){if(a!==e.target)a.pause()})},true)</script>
 </body>
 </html>
@@ -106,6 +109,15 @@ const write = (rel, text) => {
 };
 
 const urls = [`${SITE}${OUT}/`];
+// what one episode is searched for (Google autocomplete), after its own name
+const EPISODE = {
+  tzadikim: "סיפור צדיקים לילדים להאזנה", serials: "סיפור בהמשכים לילדים", "what-to-do": "הלכה לילדים",
+  wonders: "נפלאות הבריאה לילדים", "parasha-what": "פרשת השבוע לילדים", "parasha-idea": "דבר תורה לילדים",
+  enlightenment: "ידע כללי לילדים", "spot-diff": "מצא את ההבדלים להדפסה", "healthy-to-know": "בריאות לילדים",
+  jokes: "בדיחות לילדים",
+};
+// rebuilt from scratch: an episode that is no longer open must not keep a public page
+fs.rmSync(path.join(REPO, OUT), { recursive: true, force: true });
 for (const { cat, open, locked, seo } of sections) {
   const url = `${SITE}${OUT}/${cat.id}/`;
   urls.push(url);
@@ -119,8 +131,8 @@ ${join("../../")}${lockedList(cat, locked, "../../")}</main>`,
 }
 
 const home = `${SITE}${OUT}/`;
-const homeTitle = "זה קרה באמת: סיפורי צדיקים לילדים להאזנה לפני השינה";
-const homeDesc = "סיפורי צדיקים, פרשת השבוע, בדיחות ומשחקים לילדים בהקלטה. בכל מדור שני פרקים פתוחים בחינם.";
+const homeTitle = "סיפורי צדיקים לילדים להאזנה לפני השינה | זה קרה באמת";
+const homeDesc = "סיפורים מוקלטים לילדים להאזנה בחינם: סיפורי צדיקים לפני השינה, פרשת השבוע, בדיחות ומצא את ההבדלים.";
 write(`${OUT}/index.html`, page({
   url: home, up: "../", title: homeTitle, desc: homeDesc, image: images(sections[0].open[0])[0],
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: "זה קרה באמת", description: homeDesc, url: home, inLanguage: "he" },
@@ -151,8 +163,26 @@ footer{text-align:center;padding:24px}footer a{color:#0b6670}
 a:focus-visible,audio:focus-visible{outline:3px solid #e8780c;outline-offset:2px}
 `);
 
-const map = read("sitemap.xml");
-const missing = urls.filter((u) => !map.includes(`<loc>${u}</loc>`));
-if (missing.length) write("sitemap.xml", map.replace("</urlset>", missing.map((u) => `  <url><loc>${u}</loc></url>\n`).join("") + "</urlset>"));
+for (const { cat, open } of sections) {
+  for (const ep of open) {
+    const slug = slugOf(ep);
+    if (!/^[a-z0-9-]+$/i.test(slug)) continue;
+    const url = `${SITE}${OUT}/${cat.id}/${slug}/`;
+    urls.push(url);
+    const title = `${name(cat, ep)} - ${EPISODE[cat.id] || cat.name}`;
+    const desc = ep.description || title;
+    write(`${OUT}/${cat.id}/${slug}/index.html`, page({
+      url, up: "../../../", title: `${title} | זה קרה באמת`, desc, image: images(ep)[0],
+      ld: { "@context": "https://schema.org", "@type": ep.audio ? "AudioObject" : "CreativeWork", name: title, description: desc, url,
+        inLanguage: "he", ...(ep.audio ? { contentUrl: SITE + ep.audio } : {}) },
+      body: `<header><a href="../">→ ${esc(cat.name)}</a><h1>${esc(name(cat, ep))}</h1><p>${esc(EPISODE[cat.id] || cat.tagline)}</p></header>
+<main><div class="cards">${openCard(cat, ep, "../../../")}</div>
+${join("../../../")}</main>`,
+    }));
+  }
+}
+// the sitemap holds exactly the sipurim/ pages of this build
+const map = read("sitemap.xml").replace(/[ \t]*<url><loc>[^<]*\/sipurim\/[^<]*<\/loc><\/url>\r?\n/g, "");
+write("sitemap.xml", map.replace("</urlset>", urls.map((u) => `  <url><loc>${u}</loc></url>\n`).join("") + "</urlset>"));
 
 for (const s of sections) console.log(s.cat.id, "open:", s.open.map((e) => e.title).join(" | "), "locked:", s.locked.length);
