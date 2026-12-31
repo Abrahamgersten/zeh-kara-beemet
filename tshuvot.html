@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>התשובות של המשפחות - זה קרה באמת</title>
+<meta name="theme-color" content="#0e1a40">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  דף התשובות. אברהם, 31.12: "תיצור לי קישור ששם ניתן יהיה לראות את התשובות שאנשים ענו".
+  tshuvot.html?k=<key>: כל התשובות לשאלה לפני השינה (sheela/) ולשאלות מתוך הסיפורים (q/), לפי שאלה, החדשה למעלה.
+  הנתונים: הפונקציה answers_view (מיגרציה 0053); בלי מפתח נכון לא חוזר כלום. מפתח חדש: שורה ב-answers_view_keys.
+  שאלות הסיפורים (הנוסח והכותרת) מגיעות מ-q/questions.json.
+-->
+<style>
+  :root {
+    --night: #0e1a40; --night-2: #1a2c66; --night-3: #243b80;
+    --cream: #fff8ea; --ink: #1f2b3d; --ink-soft: #55627a;
+    --gold: #ffcb5c; --gold-deep: #9a5b00; --ok: #17694a; --ok-bg: #dff4ea; --no: #8a4a1c; --no-bg: #fbe6d4;
+    --display: "Suez One", "David Libre", serif; --body: "Heebo", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; background: var(--night); }
+  body {
+    margin: 0; min-height: 100dvh; font-family: var(--body); color: var(--cream); line-height: 1.55;
+    background: radial-gradient(140% 900px at 85% 0%, var(--night-3) 0%, var(--night-2) 40%, var(--night) 100%) no-repeat, var(--night);
+  }
+  .wrap { width: min(100% - 2rem, 720px); margin: 0 auto; padding: 1.4rem 0 4rem; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.15; margin: 0 0 0.3rem; }
+  .sub { color: #c9d4ff; margin: 0 0 1.2rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.4rem; }
+  .bar button, .copy {
+    font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 0.55em 1.1em; min-height: 44px;
+    background: rgba(255, 255, 255, 0.1); color: var(--cream); border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .bar button[aria-pressed="true"] { background: var(--gold); color: #2b1d00; border-color: var(--gold); }
+  .bar button:focus-visible, .copy:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .total { margin-inline-start: auto; color: #c9d4ff; font-size: 0.95rem; }
+
+  .q { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 1.1rem 1.1rem 1.2rem; margin-bottom: 1.2rem;
+       box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.6); }
+  .q-head { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: baseline; }
+  .tag { background: #ffeec6; color: var(--gold-deep); font-weight: 700; border-radius: 999px; padding: 0.15em 0.8em; font-size: 0.88rem; }
+  .when { color: var(--ink-soft); font-size: 0.92rem; }
+  .q h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.2rem, 5vw, 1.45rem); line-height: 1.35; margin: 0.5rem 0 0.2rem; text-wrap: balance; }
+  .count { color: var(--ink-soft); margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .none { color: var(--ink-soft); margin: 0.4rem 0 0; }
+  .a { border-top: 1px solid #ecdfc4; padding: 0.75rem 0 0.7rem; }
+  .a-top { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
+  .name { font-weight: 800; font-size: 1.05rem; }
+  .age { color: var(--ink-soft); }
+  .pill { font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 0.1em 0.7em; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.no { background: var(--no-bg); color: var(--no); }
+  .time { color: var(--ink-soft); font-size: 0.82rem; margin-inline-start: auto; }
+  .text { margin: 0.3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; }
+  .q .copy { background: #fff; color: var(--ink); border-color: #d9c9a3; margin-top: 0.6rem; font-size: 0.92rem; }
+  .msg { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 1.2rem; text-align: center; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>התשובות של המשפחות</h1>
+  <p class="sub">כל מה שהמשפחות כתבו, לפי שאלה. השאלה האחרונה למעלה.</p>
+
+  <div class="bar" id="bar" hidden>
+    <button type="button" id="onlyOk" aria-pressed="false">רק תשובות שמותר לפרסם</button>
+    <button type="button" id="reload">רענון</button>
+    <span class="total" id="total" role="status"></span>
+  </div>
+
+  <p class="msg" id="msg" role="status">טוען את התשובות…</p>
+  <div id="list"></div>
+</main>
+
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./js/supabase-config.js";
+
+const $ = (id) => document.getElementById(id);
+const key = new URLSearchParams(location.search).get("k") || "";
+const H = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" };
+let data = null, stories = { items: {}, days: {} }, onlyOk = false;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const heb = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { day: "numeric", month: "long", timeZone: "Asia/Jerusalem" });
+const greg = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" });
+const clock = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" });
+const dayText = (iso) => { const d = new Date(iso + "T12:00:00+02:00"); return `${heb.format(d)} (${greg.format(d)})`; };
+const countText = (n, ok) => n === 0 ? "עוד לא הגיעו תשובות לשאלה הזו."
+  : (n === 1 ? "הגיעה תשובה אחת" : `הגיעו ${n} תשובות`) + (ok === n ? ", ואת כולן מותר לפרסם." : ok === 0 ? ", ואף אחת מהן לא אושרה לפרסום." : `, ומתוכן מותר לפרסם ${ok}.`);
+
+function groups() {
+  const by = {};
+  for (const a of data.answers) (by[a.slug] ||= []).push(a);
+  const out = [];
+  for (const q of data.bedtime) {
+    const slug = "bq-" + q.day.replaceAll("-", "");
+    out.push({ slug, day: q.day, tag: "שאלה לפני השינה" + (q.topic && q.topic !== "שאלה לפני השינה" ? " · " + q.topic : ""), question: q.question, rows: by[slug] || [] });
+    delete by[slug];
+  }
+  const dayOf = {};
+  for (const [d, s] of Object.entries(stories.days || {})) dayOf[s] = d;
+  const slugs = new Set([...Object.keys(stories.items || {}), ...Object.keys(by)]);
+  for (const slug of slugs) {
+    const it = (stories.items || {})[slug] || {};
+    const rows = by[slug] || [];
+    const day = dayOf[slug] || (rows[0] ? rows[0].at.slice(0, 10) : "");
+    out.push({ slug, day, tag: it.title ? "שאלה מהסיפור · " + it.title : "שאלה מסיפור", question: it.q || "השאלה של הסיפור הזה", rows });
+  }
+  return out.sort((a, b) => (b.day || "").localeCompare(a.day || ""));
+}
+
+function render() {
+  const list = $("list");
+  list.replaceChildren();
+  const gs = groups();
+  const all = data.answers.length;
+  $("total").textContent = all === 0 ? "" : all === 1 ? "תשובה אחת בסך הכול" : `${all} תשובות בסך הכול`;
+  if (!gs.length) {
+    $("msg").textContent = "עוד לא נבחרה שאלה. כשתיבחר שאלה והמשפחות יענו, התשובות יופיעו כאן.";
+    $("msg").hidden = false; $("bar").hidden = true;
+    return;
+  }
+  $("msg").hidden = true; $("bar").hidden = false;
+  for (const g of gs) {
+    const ok = g.rows.filter((r) => r.consent).length;
+    const rows = onlyOk ? g.rows.filter((r) => r.consent) : g.rows;
+    const card = el("section", "q");
+    const head = el("div", "q-head");
+    head.append(el("span", "tag", g.tag));
+    if (g.day) head.append(el("span", "when", dayText(g.day)));
+    card.append(head, el("h2", "", g.question), el("p", "count", countText(g.rows.length, ok)));
+    for (const r of rows) {
+      const a = el("article", "a");
+      const top = el("div", "a-top");
+      top.append(el("span", "name", r.name));
+      if (r.age) top.append(el("span", "age", `גיל ${r.age}`));
+      top.append(el("span", "pill " + (r.consent ? "ok" : "no"), r.consent ? "מותר לפרסם" : "לא לפרסום"));
+      top.append(el("span", "time", clock.format(new Date(r.at))));
+      a.append(top, el("p", "text", r.answer));
+      card.append(a);
+    }
+    if (g.rows.length && !rows.length) card.append(el("p", "none", "אין כאן תשובות שמותר לפרסם."));
+    if (rows.length) {
+      const b = el("button", "copy", "העתקת התשובות של השאלה הזו");
+      b.type = "button";
+      b.addEventListener("click", async () => {
+        const txt = g.question + "\n\n" + rows.map((r) => `${r.name}${r.age ? " (" + r.age + ")" : ""}: ${r.answer}`).join("\n");
+        try { await navigator.clipboard.writeText(txt); b.textContent = "הועתק"; }
+        catch { b.textContent = "ההעתקה לא הצליחה"; }
+        setTimeout(() => { b.textContent = "העתקת התשובות של השאלה הזו"; }, 2000);
+      });
+      card.append(b);
+    }
+    list.append(card);
+  }
+}
+
+async function load() {
+  $("msg").hidden = false; $("msg").textContent = "טוען את התשובות…";
+  if (!/^[a-f0-9]{16}$/i.test(key)) { $("msg").textContent = "הקישור הזה לא שלם. צריך לפתוח את הקישור המלא שקיבלתם."; return; }
+  try {
+    const [r, s] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/answers_view`, { method: "POST", headers: H, body: JSON.stringify({ p_key: key }) }),
+      fetch("q/questions.json", { cache: "no-cache" }).then((x) => (x.ok ? x.json() : null)).catch(() => null),
+    ]);
+    if (!r.ok) throw new Error(String(r.status));
+    const d = await r.json();
+    if (!d || !d.valid) { $("list").replaceChildren(); $("bar").hidden = true; $("msg").textContent = "הקישור הזה כבר לא פעיל."; return; }
+    data = d; if (s) stories = s;
+    render();
+  } catch {
+    $("msg").textContent = "לא הצלחנו לטעון את התשובות. בדקו את החיבור לאינטרנט ולחצו שוב על רענון.";
+    $("bar").hidden = false;
+  }
+}
+
+$("onlyOk").addEventListener("click", () => {
+  onlyOk = !onlyOk; $("onlyOk").setAttribute("aria-pressed", String(onlyOk));
+  if (data) render();
+});
+$("reload").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>
