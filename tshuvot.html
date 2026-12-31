@@ -13,8 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   דף התשובות. אברהם, 31.12: "תיצור לי קישור ששם ניתן יהיה לראות את התשובות שאנשים ענו".
-  tshuvot.html?k=<key>: כל התשובות לשאלה לפני השינה (sheela/) ולשאלות מתוך הסיפורים (q/), לפי שאלה, החדשה למעלה.
-  הנתונים: הפונקציה answers_view (מיגרציה 0053); בלי מפתח נכון לא חוזר כלום. מפתח חדש: שורה ב-answers_view_keys.
+  שני מצבים (31.12):
+  tshuvot.html          לכולם: רק תשובות שאברהם אישר וההורים הסכימו לפרסם (answers_public).
+  tshuvot.html?k=<key>  רק אברהם: כל התשובות, עם אישור והסתרה (answers_view + answers_approve, מיגרציה 0054).
+  לפי שאלה, החדשה למעלה. מפתח חדש: שורה ב-answers_view_keys.
   שאלות הסיפורים (הנוסח והכותרת) מגיעות מ-q/questions.json.
 -->
 <style>
@@ -61,16 +63,24 @@
   .time { color: var(--ink-soft); font-size: 0.82rem; margin-inline-start: auto; }
   .text { margin: 0.3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; }
   .q .copy { background: #fff; color: var(--ink); border-color: #d9c9a3; margin-top: 0.6rem; font-size: 0.92rem; }
+  .pill.wait { background: #ffeec6; color: var(--gold-deep); }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.55rem; }
+  .acts button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 0.45em 1.2em; min-height: 44px;
+    background: #fff; color: var(--ink); border: 1px solid #d9c9a3; }
+  .acts button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .acts button:disabled { opacity: 0.55; cursor: default; }
+  .acts button:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
   .msg { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 1.2rem; text-align: center; }
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>התשובות של המשפחות</h1>
-  <p class="sub">כל מה שהמשפחות כתבו, לפי שאלה. השאלה האחרונה למעלה.</p>
+  <p class="sub" id="sub">מה שהמשפחות ענו, לפי שאלה.</p>
 
   <div class="bar" id="bar" hidden>
-    <button type="button" id="onlyOk" aria-pressed="false">רק תשובות שמותר לפרסם</button>
+    <button type="button" id="onlyWait" aria-pressed="false" hidden>רק מה שמחכה לאישור</button>
+    <button type="button" id="share" hidden>העתקת הקישור לכולם</button>
     <button type="button" id="reload">רענון</button>
     <span class="total" id="total" role="status"></span>
   </div>
@@ -84,16 +94,23 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./js/supabase-config.js";
 
 const $ = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("k") || "";
+const admin = key !== "";
 const H = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" };
-let data = null, stories = { items: {}, days: {} }, onlyOk = false;
+let data = null, stories = { items: {}, days: {} }, onlyWait = false;
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const heb = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", { day: "numeric", month: "long", timeZone: "Asia/Jerusalem" });
 const greg = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" });
 const clock = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" });
 const dayText = (iso) => { const d = new Date(iso + "T12:00:00+02:00"); return `${heb.format(d)} (${greg.format(d)})`; };
-const countText = (n, ok) => n === 0 ? "עוד לא הגיעו תשובות לשאלה הזו."
-  : (n === 1 ? "הגיעה תשובה אחת" : `הגיעו ${n} תשובות`) + (ok === n ? ", ואת כולן מותר לפרסם." : ok === 0 ? ", ואף אחת מהן לא אושרה לפרסום." : `, ומתוכן מותר לפרסם ${ok}.`);
+const waiting = (r) => r.consent && r.approved == null;
+const countText = (rows) => {
+  const n = rows.length;
+  if (!admin) return n === 1 ? "תשובה אחת" : `${n} תשובות`;
+  if (!n) return "עוד לא הגיעו תשובות לשאלה הזו.";
+  const w = rows.filter(waiting).length, on = rows.filter((r) => r.approved).length;
+  return `${n === 1 ? "תשובה אחת" : n + " תשובות"} · ממתינות לאישור: ${w} · מוצגות לכולם: ${on}`;
+};
 
 function groups() {
   const by = {};
@@ -122,31 +139,43 @@ function render() {
   const gs = groups();
   const all = data.answers.length;
   $("total").textContent = all === 0 ? "" : all === 1 ? "תשובה אחת בסך הכול" : `${all} תשובות בסך הכול`;
-  if (!gs.length) {
-    $("msg").textContent = "עוד לא נבחרה שאלה. כשתיבחר שאלה והמשפחות יענו, התשובות יופיעו כאן.";
-    $("msg").hidden = false; $("bar").hidden = true;
+  if (!admin) $("total").textContent = "";
+  const shown = gs.filter((g) => admin ? !onlyWait || g.rows.some(waiting) : g.rows.length);
+  if (!shown.length) {
+    $("msg").textContent = !admin ? "עוד אין תשובות להצגה. כדאי לחזור בקרוב."
+      : onlyWait ? "אין כרגע תשובות שמחכות לאישור."
+      : "עוד לא נבחרה שאלה. כשתיבחר שאלה והמשפחות יענו, התשובות יופיעו כאן.";
+    $("msg").hidden = false; $("bar").hidden = !admin;
     return;
   }
   $("msg").hidden = true; $("bar").hidden = false;
-  for (const g of gs) {
-    const ok = g.rows.filter((r) => r.consent).length;
-    const rows = onlyOk ? g.rows.filter((r) => r.consent) : g.rows;
+  for (const g of shown) {
+    const rows = onlyWait ? g.rows.filter(waiting) : g.rows;
     const card = el("section", "q");
     const head = el("div", "q-head");
     head.append(el("span", "tag", g.tag));
     if (g.day) head.append(el("span", "when", dayText(g.day)));
-    card.append(head, el("h2", "", g.question), el("p", "count", countText(g.rows.length, ok)));
+    card.append(head, el("h2", "", g.question), el("p", "count", countText(g.rows)));
     for (const r of rows) {
       const a = el("article", "a");
       const top = el("div", "a-top");
       top.append(el("span", "name", r.name));
       if (r.age) top.append(el("span", "age", `גיל ${r.age}`));
-      top.append(el("span", "pill " + (r.consent ? "ok" : "no"), r.consent ? "מותר לפרסם" : "לא לפרסום"));
-      top.append(el("span", "time", clock.format(new Date(r.at))));
+      if (admin) {
+        const [cls, label] = !r.consent ? ["no", "ההורים לא הסכימו לפרסם"] : r.approved ? ["ok", "מוצגת לכולם"]
+          : r.approved === false ? ["no", "הוסתרה"] : ["wait", "ממתינה לאישור"];
+        top.append(el("span", "pill " + cls, label));
+        top.append(el("span", "time", clock.format(new Date(r.at))));
+      }
       a.append(top, el("p", "text", r.answer));
+      if (admin && r.consent) {
+        const acts = el("div", "acts");
+        if (r.approved !== true) acts.append(actButton("מאשרים", "yes", r, true));
+        if (r.approved !== false) acts.append(actButton(r.approved ? "להוריד מהדף" : "להסתיר", "", r, false));
+        a.append(acts);
+      }
       card.append(a);
     }
-    if (g.rows.length && !rows.length) card.append(el("p", "none", "אין כאן תשובות שמותר לפרסם."));
     if (rows.length) {
       const b = el("button", "copy", "העתקת התשובות של השאלה הזו");
       b.type = "button";
@@ -162,12 +191,33 @@ function render() {
   }
 }
 
+function actButton(label, cls, row, ok) {
+  const b = el("button", cls, label);
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/answers_approve`,
+        { method: "POST", headers: H, body: JSON.stringify({ p_key: key, p_id: row.id, p_ok: ok }) });
+      const d = r.ok ? await r.json() : null;
+      if (!d || !d.saved) throw new Error("save");
+      row.approved = ok;
+      render();
+    } catch {
+      b.disabled = false;
+      b.textContent = "לא נשמר, לנסות שוב";
+    }
+  });
+  return b;
+}
+
 async function load() {
   $("msg").hidden = false; $("msg").textContent = "טוען את התשובות…";
-  if (!/^[a-f0-9]{16}$/i.test(key)) { $("msg").textContent = "הקישור הזה לא שלם. צריך לפתוח את הקישור המלא שקיבלתם."; return; }
+  if (admin && !/^[a-f0-9]{16}$/i.test(key)) { $("msg").textContent = "הקישור הזה לא שלם. צריך לפתוח את הקישור המלא שקיבלתם."; return; }
   try {
     const [r, s] = await Promise.all([
-      fetch(`${SUPABASE_URL}/rest/v1/rpc/answers_view`, { method: "POST", headers: H, body: JSON.stringify({ p_key: key }) }),
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/${admin ? "answers_view" : "answers_public"}`,
+        { method: "POST", headers: H, body: JSON.stringify(admin ? { p_key: key } : {}) }),
       fetch("q/questions.json", { cache: "no-cache" }).then((x) => (x.ok ? x.json() : null)).catch(() => null),
     ]);
     if (!r.ok) throw new Error(String(r.status));
@@ -181,9 +231,18 @@ async function load() {
   }
 }
 
-$("onlyOk").addEventListener("click", () => {
-  onlyOk = !onlyOk; $("onlyOk").setAttribute("aria-pressed", String(onlyOk));
+if (admin) {
+  $("sub").textContent = "המסך שלך לאישור. רק תשובה שתאשר תופיע לכולם. את הקישור של הדף הזה לא מעבירים.";
+  $("onlyWait").hidden = false; $("share").hidden = false;
+}
+$("onlyWait").addEventListener("click", () => {
+  onlyWait = !onlyWait; $("onlyWait").setAttribute("aria-pressed", String(onlyWait));
   if (data) render();
+});
+$("share").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.origin + location.pathname); $("share").textContent = "הועתק"; }
+  catch { $("share").textContent = "ההעתקה לא הצליחה"; }
+  setTimeout(() => { $("share").textContent = "העתקת הקישור לכולם"; }, 2000);
 });
 $("reload").addEventListener("click", load);
 load();
