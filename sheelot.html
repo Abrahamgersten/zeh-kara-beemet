@@ -96,7 +96,7 @@
   <div class="head__in">
     <a href="admin.html">למסך הניהול</a>
     <h1>🌙 שאלה לפני השינה</h1>
-    <p>בוחרים יום, ואז שאלה מהרשימה שלך או שאלה שאתה כותב. השאלה יוצאת ל"מה שולחים היום" עם הפרק של אותו יום, ולמחרת בבוקר מגיעות עד 15 תשובות נבחרות.</p>
+    <p>בוחרים יום, ואז שאלה מהרשימה שלך או שאלה שאתה כותב. השאלה נשארת קבועה עד שתבחרו אחרת. היא יוצאת ל"מה שולחים היום" עם הפרק של כל יום, ולמחרת בבוקר מגיעות עד 15 תשובות נבחרות.</p>
     <div class="days" id="days" role="group" aria-label="בחירת היום"></div>
   </div>
 </header>
@@ -189,7 +189,11 @@ function renderChosen() {
   const p = picks[day];
   const box = $("chosen");
   if (!p) {
-    box.innerHTML = `<h2>${esc(dayName(day))}</h2><p class="empty">עוד לא נבחרה שאלה ליום הזה. בחרו שאלה מהרשימה למטה.</p>`;
+    const last = Object.keys(picks).filter((d) => d < day).sort().pop();
+    box.innerHTML = last
+      ? `<h2>השאלה של ${esc(dayName(day))}</h2><p class="q">${esc(picks[last].question)}</p>
+         <p class="empty">זו השאלה הקבועה. היא ממשיכה מיום ליום עד שתבחרו שאלה אחרת מהרשימה.</p>`
+      : `<h2>${esc(dayName(day))}</h2><p class="empty">עוד לא נבחרה שאלה. בחרו שאלה מהרשימה למטה.</p>`;
     return;
   }
   box.innerHTML = `<h2>השאלה של ${esc(dayName(day))}</h2>
@@ -200,7 +204,7 @@ function renderChosen() {
       <button class="btn" type="button" data-copy>העתקת ההודעה לקבוצה</button>
       <button class="btn btn--warn" type="button" data-clear>ביטול השאלה</button>
     </div>
-    <p class="empty">רוצים שאלה אחרת? פשוט בוחרים אותה מהרשימה, והיא מחליפה את זו.</p>`;
+    <p class="empty">השאלה הזו נשארת גם בימים הבאים. רוצים אחרת? בוחרים אותה מהרשימה, והיא מחליפה את זו.</p>`;
 }
 
 function renderCats() {
