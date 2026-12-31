@@ -92,10 +92,20 @@
      ?mode=sub too. */
   const MODE = (() => {
     const q = new URLSearchParams(location.search).get("mode");
-    if (q === "gift" || q === "status" || q === "sub") return q;
+    if (q === "gift" || q === "status" || q === "sub" || q === "trial") return q;
     return CAMPAIGN && CAMPAIGN.indexOf("horim-") === 0 ? "status" : "sub";
   })();
-  const SUB = MODE === "sub" && !!(STORY.invite && STORY.invite.sub && STORY.invite.offer);
+  const SUB = (MODE === "sub" || MODE === "trial") && !!(STORY.invite && STORY.invite.sub && STORY.invite.offer);
+  /* 31.12 (Avraham), the week before a trial cohort: until the date in js/plans.config.js (trialInvite.until) the
+     recording after the story is his invitation to the two free weeks, and the window invites to the trial WhatsApp
+     group. After the date the subscription invitation is back by itself. Read when the story ends, not now. */
+  function trialNow() {
+    const T = (window.ZKB_PLANS || {}).trialInvite;
+    if (!SUB || !T || !T.clip || !T.group) return null;
+    const q = new URLSearchParams(location.search).get("mode");
+    if (q === "sub") return null;
+    return q === "trial" || Date.now() < Date.parse(T.until) ? T : null;
+  }
   const INVITE = !FROM_STATUS && (MODE === "gift" || SUB) && STORY.invite && STORY.invite.plain ? STORY.invite : null;
   const ARM = INVITE && !SUB ? "b" : null; // the gift invitation always comes after the story; the letter stays for the counter
   const abSent = new Set();
@@ -159,7 +169,8 @@
     function startClip(kind) {
       clip = kind;
       seek.disabled = true;
-      audio.src = kind === "intro" ? INVITE.before : SUB ? INVITE.sub : INVITE.after;
+      const T = kind === "outro" ? trialNow() : null;
+      audio.src = kind === "intro" ? INVITE.before : T ? INVITE.sub.slice(0, INVITE.sub.indexOf("assets/")) + T.clip : SUB ? INVITE.sub : INVITE.after;
       audio.play().catch((e) => {
         if (e && e.name !== "AbortError") endClip(false);
       });
@@ -597,6 +608,26 @@
       });
     }
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const T = trialNow();
+    if (T) {
+      // the week before a trial cohort (31.12): the trial WhatsApp group instead of the sales page
+      giftRoot.innerHTML = `<div class="share-sheet__card" role="dialog" aria-modal="true" aria-labelledby="sub-invite-title">
+      <button class="share-sheet__close" type="button" data-gift-close aria-label="סגירה">✕</button>
+      <h2 class="share-sheet__title" id="sub-invite-title">${esc(T.title)}</h2>
+      <p class="gift-sheet__text">${esc(T.text)}</p>
+      ${T.text2 ? `<p class="gift-sheet__text"><strong>${esc(T.text2)}</strong></p>` : ""}
+      <div class="share-sheet__actions">
+        <a class="btn btn--primary share-sheet__primary" href="${esc(T.group)}" target="_blank" rel="noopener" data-gift-go>${esc(T.button)}</a>
+        <button class="share-sheet__link" type="button" data-gift-close>לא עכשיו</button>
+      </div>
+    </div>`;
+      giftRoot.querySelector("[data-gift-go]").addEventListener("click", () => track("join"));
+      giftLastFocus = document.activeElement;
+      giftRoot.hidden = false;
+      document.body.style.overflow = "hidden";
+      giftRoot.querySelector("[data-gift-go]").focus();
+      return;
+    }
     const price = J.price ? J.price.replace("{first}", P.firstMonth != null ? P.firstMonth : 1).replace("{price}", (P.full && P.full.price) || 34) : "";
     giftRoot.innerHTML = `<div class="share-sheet__card" role="dialog" aria-modal="true" aria-labelledby="sub-invite-title">
       <button class="share-sheet__close" type="button" data-gift-close aria-label="סגירה">✕</button>

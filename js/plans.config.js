@@ -20,6 +20,22 @@ window.ZKB_PLANS = {
     button: "להצטרפות, שבועיים בשקל",
     anchor: "#plans", // Hebrew only: the English site keeps its phone window until en/offer.html can take payment
   },
+  /* The week before a trial cohort (Avraham, 31.12: "בכל הסיפורים שיוצגו השבוע עד יום ראשון (חוץ מסיפורים באתר של
+     המנויים) שבסוף הסיפור יכנס האודיו הבא... ושהחלון שקופץ יהיה זה שמזמין לקבוצת הווצאפ של השבועיים התנסות. ושבוע הבא
+     שהאודיו שיצורף יחזור להיות כמו השבוע"). Until `until`, wherever the subscription invitation (sub-join) plays after
+     a story (the story pages s/<slug>/ and the gift/status links, js/story.js + js/guest.js), `clip` plays instead and
+     the window invites to the trial WhatsApp group. After `until` everything is as before, by itself. The recording
+     says "ביום ראשון הקרוב", so it stops when that Sunday begins. A next cohort: a new recording (build_invites.py),
+     new dates here. ?mode=trial on a story page shows it after the date, ?mode=sub shows the usual one before it. */
+  trialInvite: {
+    until: "2027-01-03T00:00:00+02:00",
+    clip: "assets/audio/invites/trial-join-1.mp3",
+    group: "https://chat.whatsapp.com/INbNom3KTQF61iCtllv0vg",
+    title: "נהניתם מהסיפור? דמיינו שבכל יום מחכה לכם סיפור חדש!",
+    text: "ביום ראשון, 3.1, מתחילים שבועיים של התנסות חינם בתוכנית המנויים של \"זה קרה באמת\": שבועיים מלאים בסיפורים, הפתעות ומתנות.",
+    text2: "כדי להשתתף מצטרפים לקבוצת הוואטסאפ של ההתנסות.",
+    button: "להצטרפות לקבוצת ההתנסות",
+  },
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
   subscribersGroup: {

@@ -820,8 +820,27 @@
         <button class="share-sheet__link" type="button" data-gift-close>${L(`לא עכשיו`, `Not now`)}</button>
       </div>`;
   }
+  // 31.12 (Avraham), the week before a trial cohort: until js/plans.config.js trialInvite.until the recording after the
+  // episode is his invitation to the two free weeks, and the window at its end invites to the trial WhatsApp group.
+  function trialNow() {
+    const T = (window.ZKB_PLANS || {}).trialInvite;
+    return !EN && T && T.clip && T.group && Date.now() < Date.parse(T.until) ? T : null;
+  }
   function offer(o, s, atEnd) {
     if (EN) return leadOffer(o, s, atEnd);
+    const T = atEnd ? trialNow() : null;
+    if (T) {
+      track("offer", o.slug);
+      show(`
+      <h2 class="share-sheet__title" id="gift-title">${esc(T.title)}</h2>
+      <p class="gift-sheet__text">${esc(T.text)}</p>
+      ${T.text2 ? `<p class="gift-sheet__text"><strong>${esc(T.text2)}</strong></p>` : ""}
+      <div class="share-sheet__actions">
+        <a class="btn btn--primary share-sheet__primary" href="${esc(T.group)}" target="_blank" rel="noopener" data-gift-join data-gift-first>${esc(T.button)}</a>
+        <button class="share-sheet__link" type="button" data-gift-close>לא עכשיו</button>
+      </div>`);
+      return;
+    }
     track("offer", o.slug);
     if (atEnd) ab("gift", giftArm, "popup", o.slug);
     const t = s.today ? titleOf(s.today) : "";
@@ -911,7 +930,7 @@
     active: () => on,
     play,
     // for js/app.js: the invitation to play before ("intro") or after ("outro") the gift episode, or nothing
-    clip: (kind) => (on && !EN ? CLIPS[kind] || null : null),
+    clip: (kind) => (on && !EN ? (kind === "outro" && trialNow() ? trialNow().clip : CLIPS[kind]) || null : null),
     clipDone: (kind, slug, played) => { if (played) ab("gift", giftArm, "invite", slug); },
     ended,
     // a logged-in subscriber opened the link: the full site
