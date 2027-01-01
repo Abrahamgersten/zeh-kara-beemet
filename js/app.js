@@ -2219,7 +2219,7 @@ const CATEGORIES = [
         image: "assets/images/parasha-idea-beshalach.jpeg",
         audio: "assets/audio/parasha-idea-beshalach-sfx5.mp3",
         releaseDay: "2027-01-22",
-        releaseAt: "2027-01-22T12:00:00+02:00",
+        releaseAt: "2027-01-22T10:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-beshalach.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
