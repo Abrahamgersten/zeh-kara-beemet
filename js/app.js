@@ -2230,7 +2230,7 @@ const CATEGORIES = [
         image: "assets/images/parasha-idea-yitro.jpeg",
         audio: "assets/audio/parasha-idea-yitro-sfx5.mp3",
         releaseDay: "2027-01-29",
-        releaseAt: "2027-01-29T12:00:00+02:00",
+        releaseAt: "2027-01-29T10:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-yitro.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
