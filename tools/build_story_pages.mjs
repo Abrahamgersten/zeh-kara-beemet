@@ -491,7 +491,9 @@ function emit(file, content) {
 // sitemap.xml (8.11, for Google Search Console): indexable pages only. Story pages are noindex, so not listed (24.12);
 // sipurim/ adds its own pages (tools/build_open_site.mjs) and they are kept here. No <lastmod>, so the file only
 // changes when a page is added or removed. Admin pages are left out (and carry noindex).
-const sitemap = ["", "about.html", "en/", "fr/"].map((p) => new URL(p, SITE_URL).href);
+// The three home pages ("", en/, fr/) send a visitor who is not logged in to login.html (noindex), and Google reports
+// them as blocked (1.1.2027): not listed. The public pages for search are sipurim/.
+const sitemap = ["about.html"].map((p) => new URL(p, SITE_URL).href);
 
 for (const [lang, L] of Object.entries(LANGS)) {
   const outDir = path.join(REPO, L.langRoot, "s");
