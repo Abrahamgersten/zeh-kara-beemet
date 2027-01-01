@@ -2208,7 +2208,7 @@ const CATEGORIES = [
         image: "assets/images/parasha-idea-bo.jpeg",
         audio: "assets/audio/parasha-idea-bo-sfx5.mp3",
         releaseDay: "2027-01-15",
-        releaseAt: "2027-01-15T12:00:00+02:00",
+        releaseAt: "2027-01-15T10:00:00+02:00",
         pdf: "assets/pdf/parasha-idea-bo.pdf",
         pointsItemKey: "parasha-report-weekly",
       },
