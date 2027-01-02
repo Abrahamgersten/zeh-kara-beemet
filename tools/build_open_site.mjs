@@ -63,43 +63,80 @@ const images = (ep) => ep.imageA ? [ep.imageA, ep.imageB] : (ep.images || (ep.im
 
 const slugOf = (ep) => path.basename(ep.audio || images(ep)[0] || "").replace(/\.[a-z0-9]+$/i, "").replace(/-sfx\d*$/i, "");
 
-function openCard(cat, ep, up) {
-  const pics = images(ep).map((src, i) => `<img src="${up}${esc(src)}" alt="${esc(name(cat, ep))}${i ? " - תמונה ב" : ""}" loading="lazy">`).join("");
-  const audio = ep.audio ? `<audio controls preload="none" src="${up}${esc(ep.audio)}">הדפדפן לא תומך בהשמעה.</audio>` : "";
-  return `<article class="card">${pics}<h3><a href="${up}${OUT}/${cat.id}/${slugOf(ep)}/">${esc(name(cat, ep))}</a></h3><p>${esc(ep.description)}</p>${audio}</article>`;
+// ---- the pages are the site itself (index.html + js/app.js) in its public mode (js/public.js) ----
+// Avraham, 2.1.2027: "אני רוצה שהאתר יראה ממש כמו האתר הרגיל רק עם ... מה לא זמין וסימון שזה זמין למנויים".
+// What is written into the page here is only what a search engine reads before the scripts run: js/app.js draws the
+// real cards over it. Every change below must find its place in index.html, or the build stops.
+const TEMPLATE = read("index.html").replace(/\r\n/g, "\n");
+function swap(html, from, to, what) {
+  const out = html.replace(from, to);
+  if (out === html) throw new Error(`build_open_site: index.html changed, cannot find: ${what}`);
+  return out;
 }
-const lockedList = (cat, eps, up) => !eps.length ? "" : `
-<h3 class="more">🔒 עוד ${eps.length} פרקים פתוחים למנויים</h3>
-<ul class="locked">${eps.map((ep) => `<li><a href="${up}${OFFER}"><strong>${esc(name(cat, ep))}</strong><span>${esc(ep.description)}</span></a></li>`).join("")}</ul>`;
+const link = (cat, ep) => `${OUT}/${cat.id}/${slugOf(ep)}/`;
+const hasPage = (ep) => /^[a-z0-9-]+$/i.test(slugOf(ep));
 
-const join = (up) => `<aside class="join"><h2>רוצים את כל הסיפורים?</h2>
-<p>מנוי אחד לכל המשפחה: 34 ₪ לחודש, והשבועיים הראשונים ב-1 ₪.</p>
-<a class="btn" href="${up}${OFFER}">להצטרפות כמנויים</a></aside>`;
+// one section as plain HTML, in the site's own frame
+function plainSection(cat, open, locked, withText) {
+  const item = (ep, isOpen) => {
+    const title = isOpen && hasPage(ep) ? `<a href="${link(cat, ep)}">${esc(name(cat, ep))}</a>` : esc(name(cat, ep));
+    const desc = withText && ep.description ? ` <span>${esc(ep.description)}</span>` : "";
+    return `<li><strong>${isOpen ? "" : "🔒 "}${title}</strong>${desc}${isOpen ? "" : " <em>פתוח למנויים</em>"}</li>`;
+  };
+  return `<section class="category-section" id="cat-${cat.id}"><div class="category-section__inner">
+<div class="category-section__head"><span class="category-section__icon" aria-hidden="true" style="background:${cat.color}">${cat.icon}</span><h2 class="category-section__title">${esc(cat.name)}</h2></div>
+<p class="category-section__tagline">${esc(cat.tagline)}</p>
+<ul class="public-list">${open.map((e) => item(e, true)).join("")}${locked.map((e) => item(e, false)).join("")}</ul>
+</div></section>`;
+}
 
-const page = ({ url, title, desc, image, up, body, ld }) => `<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+function page({ url, title, desc, image, up, ld, cfg, hero, plain, links }) {
+  const sub = !!cfg.only;
+  let h = TEMPLATE;
+  h = swap(h, '<meta charset="UTF-8">', `<meta charset="UTF-8">\n<base href="${up}">`, "charset");
+  h = swap(h, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, "title");
+  h = swap(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`, "description");
+  h = swap(h, /(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*)+/, "", "hreflang");
+  h = swap(h, "</head>", `<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">${image ? `\n<meta property="og:image" content="${SITE}${esc(image)}">` : ""}
-<link rel="icon" href="${up}icons/favicon-32.png" sizes="32x32">
-<link rel="stylesheet" href="${up}${OUT}/open.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
-</head>
-<body>
-${body}
-<footer><a href="${up}${OUT}/">זה קרה באמת</a> · <a href="${up}about.html">אודות</a> · <a href="${up}${OFFER}">מנוי</a></footer>
-<script src="${up}js/marketing.js" defer></script>
-<script>document.addEventListener("play",function(e){document.querySelectorAll("audio").forEach(function(a){if(a!==e.target)a.pause()})},true)</script>
-</body>
-</html>
-`;
+</head>`, "head end");
+  h = swap(h, '<body class="auth-pending">', '<body class="public-site">', "body");
+  h = swap(h, /<script type="module">[\s\S]*?<\/script>\s*/, "", "the login script");
+  h = swap(h, /<a href="en\/index\.html" class="lang-switch">English<\/a>\s*<a href="fr\/index\.html" class="lang-switch">Français<\/a>/,
+    `<a href="${OFFER}">מנוי</a>\n      <a href="login.html">כניסה למנויים</a>`, "language links");
+  h = swap(h, /<div id="points-widget"[^>]*><\/div>\s*<div id="push-optin"[^>]*><\/div>\s*/, "", "points and push");
+  h = swap(h, /<script src="js\/push\.js" defer><\/script>\s*<script src="js\/gift\.js" defer><\/script>\s*<script src="js\/guest\.js" defer><\/script>\s*/, "", "push, gift, guest");
+  h = swap(h, '<script src="js/app.js" defer></script>', `<script>window.ZKB_PUBLIC = ${JSON.stringify(cfg).replace(/</g, "\\u003c")};</script>
+<script src="js/app.js" defer></script>
+<script src="js/public.js" defer></script>
+<script src="js/marketing.js" defer></script>`, "app.js");
+  h = swap(h, "<!-- injected by js/app.js --></div>\n    </div>\n  </section>", `${sub ? "" : sections.map((s) => `<a class="cat-pill" href="#cat-${s.cat.id}"><span class="cat-pill__icon" aria-hidden="true" style="background:${s.cat.color}">${s.cat.icon}</span><span><span class="cat-pill__title">${esc(s.cat.name)}</span></span></a>`).join("")}</div>\n    </div>\n  </section>`, "category grid");
+  h = swap(h, '<div id="category-sections"><!-- injected by js/app.js --></div>', `<div id="category-sections">${plain}</div>`, "sections");
+  h = swap(h, "</nav>\n  </div>\n</footer>", `</nav>
+    <nav class="site-footer__links site-footer__links--public" aria-label="${sub ? "עוד באתר" : "כל המדורים"}">
+      ${links.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join("\n      ")}
+    </nav>
+  </div>
+</footer>`, "footer");
+  if (sub) {
+    h = swap(h, '<a href="#top" class="brand">', `<a href="${OUT}/" class="brand">`, "brand");
+    h = swap(h, /<a href="#about">[^<]*<\/a>\s*<a href="#categories">[^<]*<\/a>/, `<a href="${OUT}/">לכל המדורים</a>`, "nav");
+    h = swap(h, /<p class="hero__eyebrow">[^<]*<\/p>/, `<p class="hero__eyebrow">${esc(hero.eyebrow)}</p>`, "hero eyebrow");
+    h = swap(h, /<h1 class="hero__title">[^<]*<\/h1>/, `<h1 class="hero__title hero__title--page">${esc(hero.title)}</h1>`, "hero title");
+    h = swap(h, /<p class="hero__subtitle">[^<]*<\/p>/, `<p class="hero__subtitle">${esc(hero.sub)}</p>`, "hero subtitle");
+    h = swap(h, /<div class="hero__cta-row">[\s\S]*?<\/div>/, `<div class="hero__cta-row">
+        <a href="#cat-${cfg.only}" class="btn btn--primary">להאזנה 🎧</a>
+        <a href="${OUT}/" class="btn btn--ghost">לכל המדורים</a>
+      </div>`, "hero buttons");
+    h = swap(h, /<section class="about" id="about">[\s\S]*?<\/section>\s*/, "", "about");
+    h = swap(h, '<section class="cat-nav" id="categories">', '<section class="cat-nav" id="categories" hidden>', "categories");
+  }
+  return h;
+}
 
 const sections = CATEGORIES.map((cat) => ({ cat, ...split(cat), seo: SEO[cat.id] || [cat.name, cat.tagline] })).filter((s) => s.open.length);
 
@@ -118,15 +155,19 @@ const EPISODE = {
 };
 // rebuilt from scratch: an episode that is no longer open must not keep a public page
 fs.rmSync(path.join(REPO, OUT), { recursive: true, force: true });
+const openSlugs = sections.flatMap((s) => s.open.map(slugOf));
+const allSections = sections.map((s) => [`${OUT}/${s.cat.id}/`, s.seo[0]]);
+
 for (const { cat, open, locked, seo } of sections) {
   const url = `${SITE}${OUT}/${cat.id}/`;
   urls.push(url);
   write(`${OUT}/${cat.id}/index.html`, page({
     url, up: "../../", title: `${seo[0]} | זה קרה באמת`, desc: seo[1], image: images(open[0])[0],
     ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: seo[0], description: seo[1], url, inLanguage: "he" },
-    body: `<header><a href="../">→ לכל המדורים</a><h1>${esc(seo[0])}</h1><p>${esc(cat.tagline)}</p></header>
-<main><h2>פתוח להאזנה בחינם</h2><div class="cards">${open.map((e) => openCard(cat, e, "../../")).join("")}</div>
-${join("../../")}${lockedList(cat, locked, "../../")}</main>`,
+    cfg: { open: openSlugs, only: cat.id },
+    hero: { eyebrow: "זה קרה באמת", title: seo[0], sub: seo[1] },
+    plain: plainSection(cat, open, locked, true),
+    links: [...open.filter(hasPage).map((e) => [link(cat, e), name(cat, e)]), ...allSections.filter(([href]) => href !== `${OUT}/${cat.id}/`)],
   }));
 }
 
@@ -136,37 +177,15 @@ const homeDesc = "סיפורים מוקלטים לילדים להאזנה בחי
 write(`${OUT}/index.html`, page({
   url: home, up: "../", title: homeTitle, desc: homeDesc, image: images(sections[0].open[0])[0],
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: "זה קרה באמת", description: homeDesc, url: home, inLanguage: "he" },
-  body: `<header><h1>זה קרה באמת</h1><p>${esc(homeDesc)}</p></header>
-<nav>${sections.map((s) => `<a href="#${s.cat.id}">${s.cat.icon} ${esc(s.cat.name)}</a>`).join("")}</nav>
-<main>${sections.map(({ cat, open, locked }) => `<section id="${cat.id}"><h2>${cat.icon} ${esc(cat.name)}</h2><p>${esc(cat.tagline)}</p>
-<div class="cards">${open.map((e) => openCard(cat, e, "../")).join("")}</div>
-${locked.length ? `<p><a class="all" href="${cat.id}/">🔒 עוד ${locked.length} פרקים ב${esc(cat.name)}</a></p>` : ""}</section>`).join("\n")}
-${join("../")}</main>`,
+  cfg: { open: openSlugs },
+  plain: sections.map(({ cat, open, locked }) => plainSection(cat, open, locked, false)).join("\n"),
+  links: allSections,
 }));
-
-write(`${OUT}/open.css`, `*{box-sizing:border-box}
-body{margin:0;font-family:Heebo,Arial,sans-serif;background:#fdf8ee;color:#1f2a37;line-height:1.6}
-header{background:#0f8793;color:#fff;text-align:center;padding:28px 16px}header a{color:#fff}
-h1{margin:.2em 0;font-size:clamp(1.6rem,5vw,2.4rem)}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
-nav a,.all{background:#fff;border:2px solid #0f8793;border-radius:999px;padding:8px 14px;color:#0b6670;text-decoration:none;font-weight:700;display:inline-block}
-main{max-width:860px;margin:auto;padding:0 14px 30px}section{margin-top:34px}
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001}
-.card img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:8px}.card h3{margin:.3em 0}
-audio{width:100%}
-.join{background:#1f2a37;color:#fff;border-radius:18px;text-align:center;padding:22px 16px;margin:30px 0}
-.btn{display:inline-block;background:#ffc94a;color:#1f2a37;font-weight:800;border-radius:999px;padding:12px 26px;text-decoration:none}
-.locked{list-style:none;padding:0}.locked a{display:block;background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;color:inherit;text-decoration:none;border-inline-start:5px solid #c9b98f}
-.locked span{display:block;font-size:.9rem;color:#566}
-footer{text-align:center;padding:24px}footer a{color:#0b6670}
-a:focus-visible,audio:focus-visible{outline:3px solid #e8780c;outline-offset:2px}
-`);
 
 for (const { cat, open } of sections) {
   for (const ep of open) {
     const slug = slugOf(ep);
-    if (!/^[a-z0-9-]+$/i.test(slug)) continue;
+    if (!hasPage(ep)) continue;
     const url = `${SITE}${OUT}/${cat.id}/${slug}/`;
     urls.push(url);
     const title = `${name(cat, ep)} - ${EPISODE[cat.id] || cat.name}`;
@@ -175,9 +194,10 @@ for (const { cat, open } of sections) {
       url, up: "../../../", title: `${title} | זה קרה באמת`, desc, image: images(ep)[0],
       ld: { "@context": "https://schema.org", "@type": ep.audio ? "AudioObject" : "CreativeWork", name: title, description: desc, url,
         inLanguage: "he", ...(ep.audio ? { contentUrl: SITE + ep.audio } : {}) },
-      body: `<header><a href="../">→ ${esc(cat.name)}</a><h1>${esc(name(cat, ep))}</h1><p>${esc(EPISODE[cat.id] || cat.tagline)}</p></header>
-<main><div class="cards">${openCard(cat, ep, "../../../")}</div>
-${join("../../../")}</main>`,
+      cfg: { open: openSlugs, only: cat.id, episode: slug },
+      hero: { eyebrow: EPISODE[cat.id] || cat.name, title: name(cat, ep), sub: desc },
+      plain: plainSection(cat, [ep], [], true),
+      links: [[`${OUT}/${cat.id}/`, `עוד ב${cat.name}`], ...allSections.filter(([href]) => href !== `${OUT}/${cat.id}/`)],
     }));
   }
 }

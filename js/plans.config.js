@@ -36,6 +36,20 @@ window.ZKB_PLANS = {
     text2: "כדי להשתתף מצטרפים לקבוצת הוואטסאפ של ההתנסות.",
     button: "להצטרפות לקבוצת ההתנסות",
   },
+  /* The limited public site for search, sipurim/ (tools/build_open_site.mjs + js/public.js; Avraham 31.12, and 2.1.2027:
+     "שהאתר יראה ממש כמו האתר הרגיל רק עם ... מה לא זמין וסימון שזה זמין למנויים"). The site itself, without login: two
+     episodes of every section are open, every other one carries the chip. {price} and {first} are filled in from above. */
+  publicSite: {
+    chip: "פתוח למנויים",
+    title: "הפרק הזה פתוח למנויים",
+    text: "במנוי פתוחים לכם כל הפרקים באתר, מכל המדורים: {price} ₪ לחודש לכל המשפחה, והשבועיים הראשונים ב-{first} ₪.",
+    button: "לפרטים על המנוי",
+    offer: "offer.html?c=seo#plans",
+    ribbonTitle: "כאן מאזינים בחינם לשני פרקים מכל מדור",
+    ribbonText: "כל שאר הפרקים פתוחים למנויים: {price} ₪ לחודש לכל המשפחה, והשבועיים הראשונים ב-{first} ₪.",
+    login: "כבר מנויים? כניסה",
+    all: "לכל המדורים",
+  },
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
   // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
   subscribersGroup: {

@@ -45,6 +45,25 @@
     link: "לפרטים על המנוי",
     offer: "offer.html?c=trial#plans",
   };
+  // The limited public site, sipurim/ (js/public.js, Avraham 31.12 + 2.1.2027: "שהאתר יראה ממש כמו האתר הרגיל רק עם
+  // השינויים ... של מה לא זמין וסימון שזה זמין למנויים"): the episodes in the list are open, every other one is covered
+  // with "פתוח למנויים". The wording: js/plans.config.js (publicSite).
+  let pubMode = false;
+  const PUB = Object.assign({
+    chip: "פתוח למנויים",
+    title: "הפרק הזה פתוח למנויים",
+    text: "במנוי פתוחים לכם כל הפרקים באתר, מכל המדורים: {price} ₪ לחודש לכל המשפחה, והשבועיים הראשונים ב-{first} ₪.",
+    button: "לפרטים על המנוי",
+    offer: "offer.html?c=seo#plans",
+  }, (window.ZKB_PLANS && window.ZKB_PLANS.publicSite) || {});
+  const fill = (t) => String(t).replace("{price}", P.full.price).replace("{first}", P.firstMonth == null ? 1 : P.firstMonth);
+  // a recording is known by its file, a spot-the-difference card by its first picture
+  function cardSlug(card) {
+    const player = card.querySelector(".player[data-src]");
+    if (player) return slugOf(player.dataset.src);
+    const img = card.querySelector(".spot-card__frame img");
+    return img ? slugOf(img.getAttribute("src")) : "";
+  }
   const inTrialLock = (el) => !!(el.closest && !el.closest(OWN) && TRIAL_LOCKED.some((s) => el.closest(s)));
   const FREE = "#cat-jokes"; // the whole jokes section is open in the daily plan (Avraham, 10.12)
   // "ידעני והחלום הגדול" is sold on its own, in every plan (Avraham, 22.12): js/dream-lock.js decides there, so chapter 1
@@ -59,7 +78,7 @@
   function locked(el) {
     if (trialMode && el) return inTrialLock(el);
     if (!open || !el) return false;
-    if (el.closest && (el.closest(FREE) || el.closest(OWN))) return false;
+    if (el.closest && ((!pubMode && el.closest(FREE)) || el.closest(OWN))) return false;
     const player = el.matches && el.matches(".player") ? el : el.querySelector && el.querySelector(".player[data-src]");
     return !player || !open.has(slugOf(player.dataset.src));
   }
@@ -73,7 +92,8 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function invite() {
-    if (trialMode && !dialog) {
+    if ((trialMode || pubMode) && !dialog) {
+      const X = pubMode ? PUB : T;
       // the trial's own window: the same look, its own words (no "your plan opens the last two weeks")
       dialog = document.createElement("div");
       dialog.className = "plan-invite";
@@ -81,9 +101,9 @@
       dialog.innerHTML = `
         <div class="plan-invite__box" role="dialog" aria-modal="true" aria-labelledby="plan-invite-title">
           <span class="plan-invite__lock" aria-hidden="true">🔒</span>
-          <h2 id="plan-invite-title" class="plan-invite__title">${T.title}</h2>
-          <p class="plan-invite__text">${T.text.replace("{price}", P.full.price)}</p>
-          <a class="btn btn--primary plan-invite__go" href="${T.offer}">${T.button}</a>
+          <h2 id="plan-invite-title" class="plan-invite__title">${X.title}</h2>
+          <p class="plan-invite__text">${fill(X.text)}</p>
+          <a class="btn btn--primary plan-invite__go" href="${X.offer}">${X.button}</a>
           <button class="btn btn--outline plan-invite__close" type="button">לא עכשיו</button>
         </div>`;
       document.body.appendChild(dialog);
@@ -125,13 +145,13 @@
     dialog.querySelector(".plan-invite__go").focus();
   }
 
-  function cover(card, chip) {
+  function coverCard(card, chip) {
     card.classList.add("content-card--locked");
     const title = card.querySelector(".content-card__title");
     const c = document.createElement("button");
     c.type = "button";
     c.className = "plan-lock";
-    c.setAttribute("aria-label", (trialMode ? T.chip + ": " : L("פרק נעול, פתוח במנוי המלא: ", "Locked, open in the full plan: ")) + (title ? title.textContent : ""));
+    c.setAttribute("aria-label", (pubMode ? PUB.chip + ": " : trialMode ? T.chip + ": " : L("פרק נעול, פתוח במנוי המלא: ", "Locked, open in the full plan: ")) + (title ? title.textContent : ""));
     c.innerHTML = `<span class="plan-lock__chip">🔒 ${chip}</span>`;
     card.appendChild(c);
     // what is under the cover is out of the keyboard's way as well
@@ -147,7 +167,7 @@
       const section = host.querySelector(sel);
       if (!section) return;
       section.querySelectorAll(".content-card").forEach((card) => {
-        if (!card.closest(OWN)) cover(card, T.chip);
+        if (!card.closest(OWN)) coverCard(card, T.chip);
       });
       // a line under the section's heading says it in words, not only on the cards
       const head = section.querySelector(".category-section__tagline") || section.querySelector(".category-section__head");
@@ -169,16 +189,16 @@
     if (trialMode && host && !host.dataset.planMarked && host.querySelector(".content-card")) return markTrial(host);
     if (!open || !host || host.dataset.planMarked || !host.querySelector(".content-card")) return;
     host.dataset.planMarked = "1";
-    document.body.classList.add("plan-daily");
+    document.body.classList.add(pubMode ? "plan-public" : "plan-daily");
     const cardOf = new Map();
     host.querySelectorAll(".content-card").forEach((card) => {
-      const player = card.querySelector(".player[data-src]");
-      const slug = player ? slugOf(player.dataset.src) : "";
+      const slug = pubMode ? cardSlug(card) : (card.querySelector(".player[data-src]") ? slugOf(card.querySelector(".player[data-src]").dataset.src) : "");
       if (slug && open.has(slug)) {
         if (!cardOf.has(slug)) cardOf.set(slug, card);
         return;
       }
-      if (card.closest(FREE) || card.closest(OWN)) return;
+      if ((!pubMode && card.closest(FREE)) || card.closest(OWN)) return;
+      if (pubMode) return coverCard(card, PUB.chip);
       card.classList.add("content-card--locked");
       const title = card.querySelector(".content-card__title");
       const cover = document.createElement("button");
@@ -231,7 +251,13 @@
     mark();
   }
 
-  window.ZkbPlan = { set, locked, invite, trial, limited: () => !!open || trialMode };
+  // js/public.js: the limited public site. slugs: the open episodes, in the order they should stand at the top.
+  function pub(slugs) {
+    pubMode = true;
+    set((slugs || []).map((slug) => ({ slug })));
+  }
+
+  window.ZkbPlan = { set, locked, invite, trial, pub, limited: () => !!open || trialMode };
   if (window.zkbDailyPlan) set(window.zkbDailyPlan); // js/auth.js got here first
   // the cards are built by js/app.js on DOMContentLoaded, in a listener that is registered after this one
   document.addEventListener("DOMContentLoaded", () => setTimeout(mark, 0));
