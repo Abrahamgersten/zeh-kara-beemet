@@ -2012,6 +2012,17 @@ body.auth-pending { visibility: hidden; }
 }
 .content-card--held { outline: 2px dashed var(--gold-500); outline-offset: 4px; }
 .player--resume .player__current { color: var(--teal-ink); font-weight: 700; }
+/* the #row-<slug> link of the subscribers' daily message: what one tap on play will do (js/app.js rowLinkCard) */
+.player-row-hint {
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold-400) 22%, white);
+  color: var(--teal-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
 .content-card--flash { animation: card-flash 2.4s ease-out; }
 @keyframes card-flash {
   0%, 40% { box-shadow: 0 0 0 4px var(--gold-400), var(--shadow-card); }

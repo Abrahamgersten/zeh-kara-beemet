@@ -3519,14 +3519,41 @@ function setupHeldTags() {
   });
 }
 
+/* #row-<slug> (Avraham 2.1.2027: "יחד עם כל פרק שנשלח אפשרות ללחוץ על קישור שמזמין להאזין ל3 סיפורים מאותו מדור ברצף
+   מהפרקים האחרונים"): the link in the daily message of the subscribers' group. The card where three episodes in a row
+   start, with "3 פרקים" already chosen in its "נגן ברצף" - that episode and the two after it in the section's order; when
+   fewer than three follow it, the row starts earlier so that it still holds three. One tap on play does the rest
+   (a browser does not start sound without a tap). Returns the card to open, or null. */
+const ROW_LINK_COUNT = 3;
+function rowLinkCard(card) {
+  const section = card.closest(".category-section");
+  const players = section ? Array.from(section.querySelectorAll(".player:not(.player--soon)")) : [];
+  const idx = players.indexOf(card.querySelector(".player:not(.player--soon)"));
+  if (idx < 0) return null;
+  const first = players[Math.max(0, Math.min(idx, players.length - ROW_LINK_COUNT))].closest(".content-card");
+  const dd = first && first.querySelector(".continuous-dd");
+  const list = dd && dd._list;
+  const option = list && (list.querySelector(`[data-value="${ROW_LINK_COUNT}"]`) || list.querySelector('[data-value="all"]'));
+  if (!option) return first || card; // a section with one episode: just that episode
+  option.click();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const wrap = first.querySelector(".player-wrap");
+  if (wrap && !wrap.querySelector(".player-row-hint")) {
+    const n = Math.min(ROW_LINK_COUNT, players.length);
+    wrap.insertAdjacentHTML("afterbegin", `<p class="player-row-hint">${n === 3 ? "שלושה" : "שני"} סיפורים ברצף מחכים לכם. לוחצים על ההפעלה, והם מתנגנים אחד אחרי השני.</p>`);
+  }
+  return first;
+}
+
 /* #ep-<slug> (the link of a "new story" notification): open that episode's card and bring it into view */
 function setupEpisodeLink() {
   const go = () => {
-    const m = /^#ep-([a-z0-9-]+)$/.exec(location.hash);
+    const m = /^#(ep|row)-([a-z0-9-]+)$/.exec(location.hash);
     if (!m) return;
-    const btn = document.querySelector(`[data-share-slug="${m[1]}"]`);
-    const card = btn && btn.closest(".content-card");
+    const btn = document.querySelector(`[data-share-slug="${m[2]}"]`);
+    let card = btn && btn.closest(".content-card");
     if (!card) return;
+    if (m[1] === "row") card = rowLinkCard(card) || card;
     openNiche(card.closest(".niche__body"));
     card.hidden = false;
     card.removeAttribute("data-overflow-card");
@@ -3846,6 +3873,7 @@ function setupContinuousDropdowns() {
     const btn = dd.querySelector(".continuous-dd__btn");
     const list = dd.querySelector(".continuous-dd__list");
     document.body.appendChild(list);
+    dd._list = list; // the #row-<slug> link chooses "3 פרקים" on it (rowLinkCard)
     return { dd, btn, list, options: Array.from(list.querySelectorAll(".continuous-dd__option")) };
   });
   const isRtl = document.documentElement.dir === "rtl";
