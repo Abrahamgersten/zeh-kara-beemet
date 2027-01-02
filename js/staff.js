@@ -9,7 +9,7 @@ import { getSupabaseClient } from "./auth.js";
 
 const SITE = "https://abrahamgersten.github.io/zeh-kara-beemet/";
 const DEFAULTS = {
-  text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
+  text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\n\nרוצים עוד? שלושה סיפורים ברצף מהמדור הזה, בלחיצה אחת:\n{row}\n\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
   messageButton: "לקבוצת המנויים",
   audioButton: "שליחת ההקלטה",
 };
@@ -51,7 +51,8 @@ const safeName = (s) => s.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").tr
 
 async function shareMessage(btn, card) {
   const c = conf(), ep = cardInfo(card);
-  const text = c.text.replace("{title}", ep.title).replace("{description}", ep.description).replace("{link}", SITE) /* the site in general, not this episode: the recording itself follows in the group (Avraham, 16.12) */
+  const text = c.text.replace("{title}", ep.title).replace("{description}", ep.description).replace("{row}", ep.slug ? SITE + "#row-" + ep.slug : "") /* three in a row from this section (Avraham 2.1.2027; js/app.js rowLinkCard) */
+    .replace("{link}", SITE) /* the site in general, not this episode: the recording itself follows in the group (Avraham, 16.12) */
     .replace(/\n{3,}/g, "\n\n");
   const whatsapp = "https://wa.me/?text=" + encodeURIComponent(text);
   if (typeof navigator.share !== "function") { window.open(whatsapp, "_blank", "noopener"); return; }

@@ -51,9 +51,10 @@ window.ZKB_PLANS = {
     all: "לכל המדורים",
   },
   // The two buttons only Avraham and the admins see on every recording (js/staff.js, 2026-12-16): the message for the
-  // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} opens the episode inside the site.
+  // subscribers' WhatsApp group. {title}, {description} and {link} are filled in; {link} is the site;
+  // {row} (Avraham 2.1.2027) is the link that opens this episode with three in a row chosen (js/app.js rowLinkCard).
   subscribersGroup: {
-    text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
+    text: "*{title}*\n\n{description}\n\nההקלטה מחכה לכם כאן למטה 🎧\n\nרוצים עוד? שלושה סיפורים ברצף מהמדור הזה, בלחיצה אחת:\n{row}\n\nוכל שאר התכנים שלכם מחכים באתר:\n{link}",
     messageButton: "לקבוצת המנויים",
     audioButton: "שליחת ההקלטה",
   },
