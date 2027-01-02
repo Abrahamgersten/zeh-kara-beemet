@@ -1,5 +1,6 @@
 // The limited public version of the site, for search engines (Avraham, 2026-12-31): sipurim/ and one page per section.
-// Two episodes open in every section; in the parasha sections the two weeks BEFORE the coming Shabbat; everything else
+// Two episodes open in every section: the two newest; in the parasha sections the two weeks BEFORE the coming Shabbat;
+// in the serials the first two chapters; everything else
 // is listed locked with an invitation to subscribe. Static HTML, so Google reads it without running scripts.
 //   node tools/build_open_site.mjs      (from the site folder; rerun weekly - .github/workflows/open-site.yml does)
 import fs from "node:fs";
@@ -51,8 +52,15 @@ function split(cat) {
     const sorted = [...eps].sort((a, b) => back(a) - back(b));
     return { open: sorted.slice(0, 2), locked: sorted.slice(2) };
   }
-  if (cat.serial) eps = [...eps.filter((e) => e.niche !== "dream"), ...eps.filter((e) => e.niche === "dream")];
-  return { open: eps.slice(0, 2), locked: eps.slice(2) };
+  if (cat.serial) {
+    // a serial story opens from its beginning
+    eps = [...eps.filter((e) => e.niche !== "dream"), ...eps.filter((e) => e.niche === "dream")];
+    return { open: eps.slice(0, 2), locked: eps.slice(2) };
+  }
+  // every other section: the two newest episodes, so the open ones keep changing (Avraham, 2.1.2027: "חוץ מהסיפורים
+  // בהמשכים ומה שקשור לפרשה ש2 הסיפורים הזמינים תמיד יהיהו מהאחרונים"). The newest is the last one in js/app.js.
+  const newest = [...eps].reverse();
+  return { open: newest.slice(0, 2), locked: newest.slice(2) };
 }
 
 const name = (cat, ep) => {
