@@ -59,7 +59,8 @@ function split(cat) {
   }
   // every other section: the two newest episodes, so the open ones keep changing (Avraham, 2.1.2027: "חוץ מהסיפורים
   // בהמשכים ומה שקשור לפרשה ש2 הסיפורים הזמינים תמיד יהיהו מהאחרונים"). The newest is the last one in js/app.js.
-  const newest = [...eps].reverse();
+  // the jokes are written in js/app.js from the newest file (joke-37) down
+  const newest = cat.id === "jokes" ? [...eps] : [...eps].reverse();
   return { open: newest.slice(0, 2), locked: newest.slice(2) };
 }
 
